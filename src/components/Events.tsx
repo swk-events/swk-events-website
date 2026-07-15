@@ -22,10 +22,10 @@ export default function Events({ events, onInquire }: EventsProps) {
             04 / PORTFOLIO
           </span>
           <h2 className="font-serif text-3xl sm:text-5xl font-bold text-black uppercase">
-            Our Curated Offerings
+            Events We Specialize In
           </h2>
           <p className="font-sans text-xs tracking-widest text-black/60 max-w-xl uppercase font-light leading-relaxed mx-auto lg:mx-0">
-            Tailored architecture, production, and direction for high-concept gatherings.
+            From corporate summits to private celebrations — the occasions we plan and deliver.
           </p>
         </div>
 

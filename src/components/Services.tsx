@@ -69,11 +69,10 @@ export default function Services() {
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-16 sm:mb-20">
             <div className="space-y-4">
               <span className="block font-sans text-xs tracking-[0.3em] text-white/40 uppercase">
-                03 / WHAT WE CRAFT
+                03 / OUR SERVICES
               </span>
               <h2 className="font-serif text-3xl sm:text-5xl font-bold uppercase leading-tight">
-                Every Event Is <br className="hidden sm:block" />
-                A Masterpiece
+              WHAT WE CRAFT
               </h2>
             </div>
             <p className="font-sans text-xs tracking-widest text-white/50 max-w-md uppercase font-light leading-relaxed lg:text-right">

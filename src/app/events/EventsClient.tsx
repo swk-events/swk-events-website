@@ -25,8 +25,8 @@ export default function EventsClient({ initialEvents }: EventsClientProps) {
                 THE PORTFOLIO
               </span>
               <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-black uppercase leading-[1.05]">
-                Curated <br />
-                <span className="italic normal-case">Offerings</span>
+                Events We <br />
+                <span className="italic normal-case">Specialize In</span>
               </h1>
             </div>
             <div className="max-w-md space-y-4">
@@ -132,7 +132,7 @@ export default function EventsClient({ initialEvents }: EventsClientProps) {
 
         {initialEvents.length === 0 && (
           <div className="text-center py-24 text-black/40 font-sans text-xs uppercase tracking-widest">
-            Offerings are being curated. Please check back shortly.
+            Our event listings are being updated. Please check back shortly.
           </div>
         )}
       </section>
