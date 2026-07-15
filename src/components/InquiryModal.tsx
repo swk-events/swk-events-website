@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, Check } from 'lucide-react';
 import { EventOffer } from '@/lib/db';
+import { addInquiry } from '@/lib/firestore';
 
 interface InquiryModalProps {
   event: EventOffer;
@@ -50,34 +51,22 @@ export default function InquiryModal({ event, onClose, eventOptions }: InquiryMo
     const eventName = selectedEvent ? selectedEvent.title : 'General Inquiry';
 
     try {
-      const res = await fetch('/api/inquiries', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          phone,
-          event: eventName,
-          message,
-        }),
+      await addInquiry({
+        name,
+        email,
+        phone,
+        event: eventName,
+        message,
       });
-
-      const data = await res.json();
-      if (data.success) {
-        setSuccess(true);
-        setName('');
-        setEmail('');
-        setPhone('');
-        setMessage('');
-        // Auto close after 2 seconds
-        setTimeout(() => {
-          handleClose();
-        }, 2500);
-      } else {
-        setError(data.error || 'Failed to submit inquiry. Please try again.');
-      }
+      setSuccess(true);
+      setName('');
+      setEmail('');
+      setPhone('');
+      setMessage('');
+      // Auto close after 2.5 seconds
+      setTimeout(() => {
+        handleClose();
+      }, 2500);
     } catch {
       setError('An error occurred. Please try again later.');
     } finally {

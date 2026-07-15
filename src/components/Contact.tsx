@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { EventOffer } from '@/lib/db';
+import { addInquiry } from '@/lib/firestore';
 import { Mail, Phone, MapPin, Check } from 'lucide-react';
 
 interface ContactProps {
@@ -29,31 +30,19 @@ export default function Contact({ events }: ContactProps) {
     setError('');
 
     try {
-      const res = await fetch('/api/inquiries', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          phone,
-          event: selectedEventName || 'General Inquiry',
-          message,
-        }),
+      await addInquiry({
+        name,
+        email,
+        phone,
+        event: selectedEventName || 'General Inquiry',
+        message,
       });
-
-      const data = await res.json();
-      if (data.success) {
-        setSuccess(true);
-        setName('');
-        setEmail('');
-        setPhone('');
-        setSelectedEventName('');
-        setMessage('');
-      } else {
-        setError(data.error || 'Something went wrong. Please try again.');
-      }
+      setSuccess(true);
+      setName('');
+      setEmail('');
+      setPhone('');
+      setSelectedEventName('');
+      setMessage('');
     } catch {
       setError('An error occurred. Please try again.');
     } finally {

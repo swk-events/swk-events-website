@@ -1,0 +1,123 @@
+'use client';
+
+/**
+ * Client-side Firestore/Storage helpers used by the admin console and public inquiry forms.
+ * Server-side reads live in src/lib/db.ts (readDb).
+ */
+
+import {
+  collection,
+  getDocs,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  doc,
+} from 'firebase/firestore';
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
+import { getDb, getStorageClient } from './firebase';
+import { Banner, EventOffer, Review, MessageInquiry } from './db';
+
+function requireDb() {
+  const db = getDb();
+  if (!db) {
+    throw new Error('Firebase is not configured. Fill in NEXT_PUBLIC_FIREBASE_* in .env.local');
+  }
+  return db;
+}
+
+function byCreatedAtAsc<T extends { createdAt?: number }>(a: T, b: T) {
+  return (a.createdAt ?? 0) - (b.createdAt ?? 0);
+}
+
+async function listCollection<T>(name: string): Promise<T[]> {
+  const snapshot = await getDocs(collection(requireDb(), name));
+  return snapshot.docs.map((d) => ({ id: d.id, ...d.data() })) as T[];
+}
+
+/* ---------- Storage ---------- */
+
+/** Uploads a media file to Firebase Storage and returns its public download URL. */
+export async function uploadMedia(file: File, folder: 'banners' | 'events'): Promise<string> {
+  const storage = getStorageClient();
+  if (!storage) {
+    throw new Error('Firebase Storage is not configured.');
+  }
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+  const fileRef = ref(storage, `${folder}/${Date.now()}-${safeName}`);
+  await uploadBytes(fileRef, file, { contentType: file.type });
+  return getDownloadURL(fileRef);
+}
+
+/* ---------- Banners ---------- */
+
+export async function listBanners(): Promise<Banner[]> {
+  const banners = await listCollection<Banner>('banners');
+  return banners.sort(byCreatedAtAsc);
+}
+
+export async function addBanner(data: Omit<Banner, 'id' | 'createdAt'>): Promise<void> {
+  await addDoc(collection(requireDb(), 'banners'), { ...data, createdAt: Date.now() });
+}
+
+export async function deleteBanner(id: string): Promise<void> {
+  await deleteDoc(doc(requireDb(), 'banners', id));
+}
+
+/* ---------- Events ---------- */
+
+export async function listEvents(): Promise<EventOffer[]> {
+  const events = await listCollection<EventOffer>('events');
+  return events.sort(byCreatedAtAsc);
+}
+
+export async function addEvent(data: Omit<EventOffer, 'id' | 'createdAt'>): Promise<void> {
+  await addDoc(collection(requireDb(), 'events'), { ...data, createdAt: Date.now() });
+}
+
+export async function updateEvent(id: string, data: Omit<EventOffer, 'id' | 'createdAt'>): Promise<void> {
+  await updateDoc(doc(requireDb(), 'events', id), { ...data });
+}
+
+export async function deleteEvent(id: string): Promise<void> {
+  await deleteDoc(doc(requireDb(), 'events', id));
+}
+
+/* ---------- Reviews ---------- */
+
+export async function listReviews(): Promise<Review[]> {
+  const reviews = await listCollection<Review>('reviews');
+  return reviews.sort(byCreatedAtAsc);
+}
+
+export async function addReview(data: Omit<Review, 'id' | 'createdAt'>): Promise<void> {
+  await addDoc(collection(requireDb(), 'reviews'), { ...data, createdAt: Date.now() });
+}
+
+export async function setReviewApproval(id: string, approved: boolean): Promise<void> {
+  await updateDoc(doc(requireDb(), 'reviews', id), { approved });
+}
+
+export async function deleteReview(id: string): Promise<void> {
+  await deleteDoc(doc(requireDb(), 'reviews', id));
+}
+
+/* ---------- Inquiries ---------- */
+
+export async function listInquiries(): Promise<MessageInquiry[]> {
+  const inquiries = await listCollection<MessageInquiry>('inquiries');
+  return inquiries.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+}
+
+/** Public: submitted from the contact form and inquiry modal. */
+export async function addInquiry(
+  data: Omit<MessageInquiry, 'id' | 'date'>
+): Promise<void> {
+  await addDoc(collection(requireDb(), 'inquiries'), {
+    ...data,
+    date: new Date().toISOString(),
+  });
+}
+
+export async function deleteInquiry(id: string): Promise<void> {
+  await deleteDoc(doc(requireDb(), 'inquiries', id));
+}

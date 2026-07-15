@@ -3,9 +3,11 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { signInWithEmailAndPassword, onAuthStateChanged } from 'firebase/auth';
+import { getAuthClient, isFirebaseConfigured } from '@/lib/firebase';
 
 export default function AdminLogin() {
-  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -13,27 +15,50 @@ export default function AdminLogin() {
 
   // If already authenticated, redirect to admin
   useEffect(() => {
+    if (isFirebaseConfigured) {
+      const auth = getAuthClient();
+      if (!auth) return;
+      const unsubscribe = onAuthStateChanged(auth, (user) => {
+        if (user) router.push('/admin');
+      });
+      return () => unsubscribe();
+    }
+
+    // Legacy mock session (only while Firebase is not configured)
     const token = localStorage.getItem('swk_admin_token');
     if (token === 'authenticated') {
       router.push('/admin');
     }
   }, [router]);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError('');
 
-    // Mock Authentication check
-    setTimeout(() => {
-      if (username === 'admin' && password === 'admin123') {
-        localStorage.setItem('swk_admin_token', 'authenticated');
-        router.push('/admin');
-      } else {
-        setError('INVALID CREDENTIALS PROVIDE BY SYSTEM');
-        setLoading(false);
-      }
-    }, 800);
+    if (!isFirebaseConfigured) {
+      // Mock fallback so the console stays usable before Firebase setup
+      setTimeout(() => {
+        if (email === 'admin' && password === 'admin123') {
+          localStorage.setItem('swk_admin_token', 'authenticated');
+          router.push('/admin');
+        } else {
+          setError('INVALID CREDENTIALS');
+          setLoading(false);
+        }
+      }, 500);
+      return;
+    }
+
+    try {
+      const auth = getAuthClient();
+      if (!auth) throw new Error('Firebase Auth unavailable');
+      await signInWithEmailAndPassword(auth, email, password);
+      router.push('/admin');
+    } catch {
+      setError('INVALID EMAIL OR PASSWORD');
+      setLoading(false);
+    }
   };
 
   return (
@@ -49,8 +74,12 @@ export default function AdminLogin() {
 
       <div className="w-full max-w-md bg-black/2.5 border border-black/10 p-8 sm:p-12 space-y-8">
         
-        <div className="text-center space-y-2">
-          <span className="block font-sans text-[9px] tracking-[0.35em] text-black/50 uppercase">SwK EVENT PLANNER SYSTEM</span>
+        <div className="text-center space-y-3">
+          <img
+            src="/swk-logo.png"
+            alt="SwK Event Planner"
+            className="h-20 w-auto object-contain mx-auto"
+          />
           <h1 className="font-serif text-3xl font-light text-black tracking-widest uppercase">CONSOLE</h1>
         </div>
 
@@ -62,18 +91,18 @@ export default function AdminLogin() {
 
         <form onSubmit={handleLogin} className="space-y-6">
           
-          {/* Username */}
+          {/* Email */}
           <div>
-            <label htmlFor="login-username" className="block font-sans text-[10px] tracking-[0.2em] uppercase text-black/60 mb-2">
-              USERNAME
+            <label htmlFor="login-email" className="block font-sans text-[10px] tracking-[0.2em] uppercase text-black/60 mb-2">
+              {isFirebaseConfigured ? 'EMAIL ADDRESS' : 'USERNAME'}
             </label>
             <input
-              id="login-username"
-              type="text"
+              id="login-email"
+              type={isFirebaseConfigured ? 'email' : 'text'}
               required
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              placeholder="admin"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder={isFirebaseConfigured ? 'admin@swkeventplanner.ae' : 'admin'}
               className="w-full bg-transparent border-b border-black/20 focus:border-black py-2 text-sm font-sans focus:outline-none placeholder:text-black/30 transition-colors"
             />
           </div>
@@ -89,7 +118,7 @@ export default function AdminLogin() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="admin123"
+              placeholder="••••••••"
               className="w-full bg-transparent border-b border-black/20 focus:border-black py-2 text-sm font-sans focus:outline-none placeholder:text-black/30 transition-colors"
             />
           </div>
@@ -101,14 +130,16 @@ export default function AdminLogin() {
               disabled={loading}
               className="w-full bg-black text-white hover:bg-neutral-900 disabled:bg-neutral-800 text-xs font-sans tracking-[0.25em] font-semibold py-4 uppercase transition-all duration-300 border border-black hover:bg-transparent hover:text-black"
             >
-              {loading ? 'AUTHENTICATING LOGINS...' : 'AUTHENTICATE'}
+              {loading ? 'AUTHENTICATING...' : 'AUTHENTICATE'}
             </button>
           </div>
         </form>
 
         <div className="text-center">
           <p className="text-[9px] tracking-widest text-black/40 uppercase">
-            MOCK SYSTEM ACCESS ONLY • admin / admin123
+            {isFirebaseConfigured
+              ? 'SECURED BY FIREBASE AUTHENTICATION'
+              : 'FIREBASE NOT CONFIGURED • MOCK ACCESS: admin / admin123'}
           </p>
         </div>
 

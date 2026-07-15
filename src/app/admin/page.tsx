@@ -3,7 +3,16 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { Banner, EventOffer, Review, MessageInquiry } from '@/lib/db';
+import { getAuthClient, isFirebaseConfigured } from '@/lib/firebase';
+import {
+  listBanners, addBanner, deleteBanner,
+  listEvents, addEvent, updateEvent, deleteEvent,
+  listReviews, addReview, setReviewApproval, deleteReview,
+  listInquiries, deleteInquiry,
+  uploadMedia,
+} from '@/lib/firestore';
 import { 
   Trash2, Plus, LogOut, CheckCircle, XCircle, Eye, 
   Settings, Image as ImageIcon, Briefcase, Star, MessageSquare 
@@ -25,16 +34,20 @@ export default function AdminDashboard() {
 
   // Form States - Banner
   const [bannerUrl, setBannerUrl] = useState('');
+  const [bannerFile, setBannerFile] = useState<File | null>(null);
   const [bannerTitle, setBannerTitle] = useState('');
   const [bannerSubtitle, setBannerSubtitle] = useState('');
   const [bannerType, setBannerType] = useState<'image' | 'video'>('image');
+  const [bannerUploading, setBannerUploading] = useState(false);
   
   // Form States - Event
   const [editEventId, setEditEventId] = useState<string | null>(null);
   const [eventTitle, setEventTitle] = useState('');
   const [eventImage, setEventImage] = useState('');
+  const [eventFile, setEventFile] = useState<File | null>(null);
   const [eventDescription, setEventDescription] = useState('');
   const [eventScope, setEventScope] = useState('');
+  const [eventUploading, setEventUploading] = useState(false);
 
   // Form States - Review
   const [reviewCompany, setReviewCompany] = useState('');
@@ -61,18 +74,11 @@ export default function AdminDashboard() {
   const fetchData = async () => {
     setLoading(true);
     try {
-      const [bannersRes, eventsRes, reviewsRes, inquiriesRes] = await Promise.all([
-        fetch('/api/banners'),
-        fetch('/api/events'),
-        fetch('/api/reviews'),
-        fetch('/api/inquiries')
-      ]);
-
       const [bannersData, eventsData, reviewsData, inquiriesData] = await Promise.all([
-        bannersRes.json(),
-        eventsRes.json(),
-        reviewsRes.json(),
-        inquiriesRes.json()
+        listBanners(),
+        listEvents(),
+        listReviews(),
+        listInquiries(),
       ]);
 
       setBanners(bannersData);
@@ -80,7 +86,7 @@ export default function AdminDashboard() {
       setReviews(reviewsData);
       setMessages(inquiriesData);
     } catch {
-      showStatus('Error pulling fresh state from systems.', true);
+      showStatus('Error pulling fresh state from Firestore.', true);
     } finally {
       setLoading(false);
     }
@@ -88,6 +94,21 @@ export default function AdminDashboard() {
 
   // Auth checking
   useEffect(() => {
+    if (isFirebaseConfigured) {
+      const authClient = getAuthClient();
+      if (!authClient) return;
+      const unsubscribe = onAuthStateChanged(authClient, (user) => {
+        if (!user) {
+          router.push('/admin/login');
+        } else {
+          setAuth(true);
+          fetchData();
+        }
+      });
+      return () => unsubscribe();
+    }
+
+    // Legacy mock session (only while Firebase is not configured)
     const token = localStorage.getItem('swk_admin_token');
     if (token !== 'authenticated') {
       router.push('/admin/login');
@@ -99,7 +120,11 @@ export default function AdminDashboard() {
     }
   }, [router]);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    if (isFirebaseConfigured) {
+      const authClient = getAuthClient();
+      if (authClient) await signOut(authClient);
+    }
     localStorage.removeItem('swk_admin_token');
     router.push('/admin/login');
   };
@@ -107,42 +132,42 @@ export default function AdminDashboard() {
   // CRUD Banner
   const handleAddBanner = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!bannerUrl) return;
+    if (!bannerUrl && !bannerFile) return;
 
     try {
-      const res = await fetch('/api/banners', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          url: bannerUrl,
-          title: bannerTitle,
-          subtitle: bannerSubtitle,
-          type: bannerType
-        })
-      });
-      const data = await res.json();
-      if (data.success) {
-        setBannerUrl('');
-        setBannerTitle('');
-        setBannerSubtitle('');
-        fetchData();
-        showStatus('Banner added successfully.');
+      setBannerUploading(true);
+      let mediaUrl = bannerUrl;
+      if (bannerFile) {
+        mediaUrl = await uploadMedia(bannerFile, 'banners');
       }
-    } catch (err) {
+
+      await addBanner({
+        url: mediaUrl,
+        title: bannerTitle || 'UNRIVALED ELEGANCE',
+        subtitle: bannerSubtitle,
+        type: bannerType,
+      });
+
+      setBannerUrl('');
+      setBannerFile(null);
+      setBannerTitle('');
+      setBannerSubtitle('');
+      fetchData();
+      showStatus('Banner added successfully.');
+    } catch {
       showStatus('Error adding banner.', true);
+    } finally {
+      setBannerUploading(false);
     }
   };
 
   const handleDeleteBanner = async (id: string) => {
     if (!confirm('Are you sure you want to delete this banner?')) return;
     try {
-      const res = await fetch(`/api/banners?id=${id}`, { method: 'DELETE' });
-      const data = await res.json();
-      if (data.success) {
-        fetchData();
-        showStatus('Banner deleted successfully.');
-      }
-    } catch (err) {
+      await deleteBanner(id);
+      fetchData();
+      showStatus('Banner deleted successfully.');
+    } catch {
       showStatus('Error deleting banner.', true);
     }
   };
@@ -153,29 +178,37 @@ export default function AdminDashboard() {
     if (!eventTitle || !eventDescription) return;
 
     try {
-      const res = await fetch('/api/events', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          id: editEventId,
-          title: eventTitle,
-          image: eventImage,
-          description: eventDescription,
-          scope: eventScope
-        })
-      });
-      const data = await res.json();
-      if (data.success) {
-        setEditEventId(null);
-        setEventTitle('');
-        setEventImage('');
-        setEventDescription('');
-        setEventScope('');
-        fetchData();
-        showStatus(editEventId ? 'Event updated successfully.' : 'Event created successfully.');
+      setEventUploading(true);
+      let imageUrl = eventImage;
+      if (eventFile) {
+        imageUrl = await uploadMedia(eventFile, 'events');
       }
-    } catch (err) {
+
+      const payload = {
+        title: eventTitle,
+        image: imageUrl || 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80',
+        description: eventDescription,
+        scope: eventScope,
+      };
+
+      if (editEventId) {
+        await updateEvent(editEventId, payload);
+      } else {
+        await addEvent(payload);
+      }
+
+      setEditEventId(null);
+      setEventTitle('');
+      setEventImage('');
+      setEventFile(null);
+      setEventDescription('');
+      setEventScope('');
+      fetchData();
+      showStatus(editEventId ? 'Event updated successfully.' : 'Event created successfully.');
+    } catch {
       showStatus('Error saving event details.', true);
+    } finally {
+      setEventUploading(false);
     }
   };
 
@@ -193,13 +226,10 @@ export default function AdminDashboard() {
   const handleDeleteEvent = async (id: string) => {
     if (!confirm('Are you sure you want to delete this event? This will remove it from the public directory.')) return;
     try {
-      const res = await fetch(`/api/events?id=${id}`, { method: 'DELETE' });
-      const data = await res.json();
-      if (data.success) {
-        fetchData();
-        showStatus('Event removed successfully.');
-      }
-    } catch (err) {
+      await deleteEvent(id);
+      fetchData();
+      showStatus('Event removed successfully.');
+    } catch {
       showStatus('Error removing event.', true);
     }
   };
@@ -210,43 +240,27 @@ export default function AdminDashboard() {
     if (!reviewCompany || !reviewText) return;
 
     try {
-      const res = await fetch('/api/reviews', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          company: reviewCompany,
-          rating: reviewRating,
-          text: reviewText
-        })
+      await addReview({
+        company: reviewCompany,
+        rating: reviewRating,
+        text: reviewText,
+        approved: true,
       });
-      const data = await res.json();
-      if (data.success) {
-        setReviewCompany('');
-        setReviewText('');
-        fetchData();
-        showStatus('Testimonial cataloged successfully.');
-      }
-    } catch (err) {
+      setReviewCompany('');
+      setReviewText('');
+      fetchData();
+      showStatus('Testimonial cataloged successfully.');
+    } catch {
       showStatus('Error cataloging testimonial.', true);
     }
   };
 
   const handleToggleReviewApproval = async (review: Review) => {
     try {
-      const res = await fetch('/api/reviews', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...review,
-          approved: !review.approved
-        })
-      });
-      const data = await res.json();
-      if (data.success) {
-        fetchData();
-        showStatus(`Testimonial ${!review.approved ? 'approved' : 'hidden'} successfully.`);
-      }
-    } catch (err) {
+      await setReviewApproval(review.id, !review.approved);
+      fetchData();
+      showStatus(`Testimonial ${!review.approved ? 'approved' : 'hidden'} successfully.`);
+    } catch {
       showStatus('Error changing approval state.', true);
     }
   };
@@ -254,13 +268,10 @@ export default function AdminDashboard() {
   const handleDeleteReview = async (id: string) => {
     if (!confirm('Delete this review permanently?')) return;
     try {
-      const res = await fetch(`/api/reviews?id=${id}`, { method: 'DELETE' });
-      const data = await res.json();
-      if (data.success) {
-        fetchData();
-        showStatus('Review removed successfully.');
-      }
-    } catch (err) {
+      await deleteReview(id);
+      fetchData();
+      showStatus('Review removed successfully.');
+    } catch {
       showStatus('Error deleting review.', true);
     }
   };
@@ -269,14 +280,11 @@ export default function AdminDashboard() {
   const handleDeleteMessage = async (id: string) => {
     if (!confirm('Archive and delete this message submission?')) return;
     try {
-      const res = await fetch(`/api/inquiries?id=${id}`, { method: 'DELETE' });
-      const data = await res.json();
-      if (data.success) {
-        if (activeMessage?.id === id) setActiveMessage(null);
-        fetchData();
-        showStatus('Message archived.');
-      }
-    } catch (err) {
+      await deleteInquiry(id);
+      if (activeMessage?.id === id) setActiveMessage(null);
+      fetchData();
+      showStatus('Message archived.');
+    } catch {
       showStatus('Error deleting message.', true);
     }
   };
@@ -401,10 +409,20 @@ export default function AdminDashboard() {
                     </div>
 
                     <div>
-                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Media URL *</label>
+                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Upload Media File</label>
+                      <input 
+                        type="file"
+                        accept={bannerType === 'video' ? 'video/mp4,video/webm' : 'image/*'}
+                        onChange={(e) => setBannerFile(e.target.files?.[0] || null)}
+                        className="w-full text-xs text-black/70 file:mr-4 file:py-2 file:px-4 file:border file:border-black/20 file:bg-transparent file:text-[10px] file:tracking-widest file:uppercase file:cursor-pointer hover:file:border-black transition-colors"
+                      />
+                      <p className="mt-1 text-[9px] text-black/40 tracking-wide uppercase">Stored in Firebase Storage</p>
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Or Media URL</label>
                       <input 
                         type="url" 
-                        required
                         placeholder="https://images.unsplash.com/..." 
                         value={bannerUrl}
                         onChange={(e) => setBannerUrl(e.target.value)}
@@ -436,9 +454,10 @@ export default function AdminDashboard() {
 
                     <button 
                       type="submit"
-                      className="w-full bg-black text-white hover:bg-neutral-900 border border-black hover:bg-transparent hover:text-black py-3 px-6 text-xs tracking-widest uppercase transition-all font-semibold"
+                      disabled={bannerUploading}
+                      className="w-full bg-black text-white hover:bg-neutral-900 disabled:bg-neutral-700 border border-black hover:bg-transparent hover:text-black py-3 px-6 text-xs tracking-widest uppercase transition-all font-semibold"
                     >
-                      Add Slide
+                      {bannerUploading ? 'Uploading...' : 'Add Slide'}
                     </button>
                   </form>
                 </div>
@@ -507,7 +526,18 @@ export default function AdminDashboard() {
                     </div>
 
                     <div>
-                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Cover Image URL</label>
+                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Upload Cover Image</label>
+                      <input 
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => setEventFile(e.target.files?.[0] || null)}
+                        className="w-full text-xs text-black/70 file:mr-4 file:py-2 file:px-4 file:border file:border-black/20 file:bg-transparent file:text-[10px] file:tracking-widest file:uppercase file:cursor-pointer hover:file:border-black transition-colors"
+                      />
+                      <p className="mt-1 text-[9px] text-black/40 tracking-wide uppercase">Stored in Firebase Storage</p>
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Or Cover Image URL</label>
                       <input 
                         type="url" 
                         placeholder="https://images.unsplash.com/..." 
@@ -543,9 +573,10 @@ export default function AdminDashboard() {
                     <div className="flex space-x-4">
                       <button 
                         type="submit"
-                        className="flex-1 bg-black text-white hover:bg-neutral-900 border border-black hover:bg-transparent hover:text-black py-3 px-6 text-xs tracking-widest uppercase transition-all font-semibold"
+                        disabled={eventUploading}
+                        className="flex-1 bg-black text-white hover:bg-neutral-900 disabled:bg-neutral-700 border border-black hover:bg-transparent hover:text-black py-3 px-6 text-xs tracking-widest uppercase transition-all font-semibold"
                       >
-                        {editEventId ? 'Save Edits' : 'Publish Offering'}
+                        {eventUploading ? 'Saving...' : editEventId ? 'Save Edits' : 'Publish Offering'}
                       </button>
                       
                       {editEventId && (
@@ -555,6 +586,7 @@ export default function AdminDashboard() {
                             setEditEventId(null);
                             setEventTitle('');
                             setEventImage('');
+                            setEventFile(null);
                             setEventDescription('');
                             setEventScope('');
                           }}
