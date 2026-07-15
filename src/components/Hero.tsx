@@ -18,7 +18,7 @@ export default function Hero({ initialBanners }: HeroProps) {
     
     const interval = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % banners.length);
-    }, 6000); // 6 seconds per slide
+    }, 5000); // 5 seconds per slide
     
     return () => clearInterval(interval);
   }, [banners.length]);
@@ -75,7 +75,7 @@ export default function Hero({ initialBanners }: HeroProps) {
                 loop
                 muted
                 playsInline
-                className="absolute inset-0 w-full h-full object-cover scale-[1.03] transition-transform duration-[6000ms] ease-out"
+                className="absolute inset-0 w-full h-full object-cover scale-[1.03] transition-transform duration-[5000ms] ease-out"
                 style={{
                   transform: isActive ? 'scale(1.0)' : 'scale(1.05)'
                 }}
@@ -84,7 +84,7 @@ export default function Hero({ initialBanners }: HeroProps) {
               <img
                 src={banner.url}
                 alt={banner.title}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-[6000ms] ease-out"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-[5000ms] ease-out"
                 style={{
                   transform: isActive ? 'scale(1.0)' : 'scale(1.05)'
                 }}
