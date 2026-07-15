@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { Banner } from '@/lib/db';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -29,13 +30,6 @@ export default function Hero({ initialBanners }: HeroProps) {
 
   const handleNext = () => {
     setActiveIndex((prev) => (prev + 1) % banners.length);
-  };
-
-  const scrollToContact = () => {
-    const contactElem = document.getElementById('contact');
-    if (contactElem) {
-      contactElem.scrollIntoView({ behavior: 'smooth' });
-    }
   };
 
   const scrollToServices = () => {
@@ -125,12 +119,12 @@ export default function Hero({ initialBanners }: HeroProps) {
                     isActive ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                   }`}
                 >
-                  <button
-                    onClick={scrollToContact}
-                    className="w-full sm:w-auto bg-white text-black text-xs font-sans tracking-[0.25em] font-semibold py-4 px-8 border border-white hover:bg-transparent hover:text-white transition-all duration-300 shadow-xl uppercase"
+                  <Link
+                    href="/contact"
+                    className="w-full sm:w-auto text-center bg-white text-black text-xs font-sans tracking-[0.25em] font-semibold py-4 px-8 border border-white hover:bg-transparent hover:text-white transition-all duration-300 shadow-xl uppercase"
                   >
                     Start Your Event Journey
-                  </button>
+                  </Link>
                   <button
                     onClick={scrollToServices}
                     className="w-full sm:w-auto bg-transparent text-white text-xs font-sans tracking-[0.25em] font-semibold py-4 px-8 border border-white/30 hover:border-white hover:bg-white/10 transition-all duration-300 uppercase"

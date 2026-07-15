@@ -1,14 +1,11 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { MessageCircle, ArrowRight } from 'lucide-react';
 import Reveal from './Reveal';
 
 export default function CtaBand() {
-  const scrollToContact = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <section className="relative bg-[#0A0A0A] text-white overflow-hidden">
       {/* Background image with heavy dark overlay */}
@@ -44,13 +41,13 @@ export default function CtaBand() {
 
         <Reveal delay={360}>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-12">
-            <button
-              onClick={scrollToContact}
+            <Link
+              href="/contact"
               className="group w-full sm:w-auto bg-white text-black text-xs font-sans tracking-[0.25em] font-semibold py-4 px-10 border border-white hover:bg-transparent hover:text-white transition-all duration-300 uppercase flex items-center justify-center gap-3"
             >
               Get A Free Consultation
               <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
-            </button>
+            </Link>
             <a
               href="https://wa.me/971506746177?text=Hello%20SwK%2C%20I%20would%20like%20to%20plan%20an%20event."
               target="_blank"

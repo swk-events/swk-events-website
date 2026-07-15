@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import Reveal from './Reveal';
 
@@ -59,10 +60,6 @@ const SERVICES: Service[] = [
 
 export default function Services() {
   const [activeIndex, setActiveIndex] = useState(0);
-
-  const scrollToContact = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-  };
 
   return (
     <section id="services" className="py-24 sm:py-32 bg-[#0F0E0D] text-white relative overflow-hidden">
@@ -178,12 +175,12 @@ export default function Services() {
                 </div>
               </div>
 
-              <button
-                onClick={scrollToContact}
-                className="mt-6 w-full bg-white text-black text-xs font-sans tracking-[0.25em] font-semibold py-4 hover:bg-transparent hover:text-white border border-white transition-all duration-300 uppercase"
+              <Link
+                href="/contact"
+                className="mt-6 block w-full text-center bg-white text-black text-xs font-sans tracking-[0.25em] font-semibold py-4 hover:bg-transparent hover:text-white border border-white transition-all duration-300 uppercase"
               >
                 Start Your Event Journey
-              </button>
+              </Link>
             </div>
           </div>
         </div>

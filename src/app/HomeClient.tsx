@@ -12,7 +12,6 @@ import Reviews from '@/components/Reviews';
 import Faq from '@/components/Faq';
 import CtaBand from '@/components/CtaBand';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
-import Contact from '@/components/Contact';
 import InquiryModal from '@/components/InquiryModal';
 import { Database, EventOffer } from '@/lib/db';
 
@@ -62,9 +61,6 @@ export default function HomeClient({ initialData }: HomeClientProps) {
 
       {/* Full-width CTA Band */}
       <CtaBand />
-
-      {/* Contact Form Section */}
-      <Contact events={initialData.events} />
 
       {/* Floating WhatsApp Quick Chat */}
       <WhatsAppFloat />
