@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { EventOffer } from '@/lib/db';
+import Reveal from './Reveal';
 
 interface EventsProps {
   events: EventOffer[];
@@ -35,28 +36,32 @@ export default function Events({ events, onInquire }: EventsProps) {
                 key={event.id}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center"
               >
-                {/* Image Column */}
+                {/* Image Column — slides in from the outer edge */}
                 <div
-                  className={`lg:col-span-7 relative ${
+                  className={`lg:col-span-7 ${
                     isEven ? 'lg:order-1' : 'lg:order-2'
                   }`}
                 >
-                  <div className="relative w-full aspect-[16/10] overflow-hidden border border-black/10 bg-neutral-200">
-                    <img
-                      src={event.image}
-                      alt={event.title}
-                      className="w-full h-full object-cover transition-all duration-[1200ms] ease-out hover:scale-102"
-                      loading="lazy"
-                    />
-                  </div>
-                  {/* Subtle editorial framing lines */}
-                  <div className={`hidden lg:block absolute -top-4 -bottom-4 w-[1px] bg-black/5 ${
-                    isEven ? '-left-6' : '-right-6'
-                  }`} />
+                  <Reveal from={isEven ? 'left' : 'right'} className="relative">
+                    <div className="relative w-full aspect-[16/10] overflow-hidden border border-black/10 bg-neutral-200">
+                      <img
+                        src={event.image}
+                        alt={event.title}
+                        className="w-full h-full object-cover transition-all duration-[1200ms] ease-out hover:scale-102"
+                        loading="lazy"
+                      />
+                    </div>
+                    {/* Subtle editorial framing lines */}
+                    <div className={`hidden lg:block absolute -top-4 -bottom-4 w-[1px] bg-black/5 ${
+                      isEven ? '-left-6' : '-right-6'
+                    }`} />
+                  </Reveal>
                 </div>
 
-                {/* Details Column */}
-                <div
+                {/* Details Column — slides in from the opposite side */}
+                <Reveal
+                  from={isEven ? 'right' : 'left'}
+                  delay={120}
                   className={`lg:col-span-5 space-y-6 ${
                     isEven ? 'lg:order-2' : 'lg:order-1'
                   }`}
@@ -92,7 +97,7 @@ export default function Events({ events, onInquire }: EventsProps) {
                       INQUIRE NOW
                     </button>
                   </div>
-                </div>
+                </Reveal>
               </div>
             );
           })}
