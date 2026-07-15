@@ -1,6 +1,8 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { EventOffer } from '@/lib/db';
 import Reveal from './Reveal';
 
@@ -102,7 +104,20 @@ export default function Events({ events, onInquire }: EventsProps) {
             );
           })}
         </div>
-        
+
+        {/* View all events */}
+        <Reveal>
+          <div className="mt-24 sm:mt-32 text-center">
+            <Link
+              href="/events"
+              className="group inline-flex items-center gap-3 border border-black text-black text-xs font-sans tracking-[0.25em] font-semibold py-4 px-10 hover:bg-black hover:text-white transition-all duration-300 uppercase"
+            >
+              View All Events
+              <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </div>
+        </Reveal>
+
       </div>
     </section>
   );
