@@ -63,6 +63,13 @@ export async function addBanner(data: Omit<Banner, 'id' | 'createdAt'>): Promise
   await addDoc(collection(requireDb(), 'banners'), { ...data, createdAt: Date.now() });
 }
 
+export async function updateBanner(
+  id: string,
+  data: Omit<Banner, 'id' | 'createdAt'>
+): Promise<void> {
+  await updateDoc(doc(requireDb(), 'banners', id), { ...data });
+}
+
 export async function deleteBanner(id: string): Promise<void> {
   await deleteDoc(doc(requireDb(), 'banners', id));
 }

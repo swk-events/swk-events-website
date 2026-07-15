@@ -7,7 +7,7 @@ import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { Banner, EventOffer, Review, MessageInquiry } from '@/lib/db';
 import { getAuthClient, isFirebaseConfigured } from '@/lib/firebase';
 import {
-  listBanners, addBanner, deleteBanner,
+  listBanners, addBanner, updateBanner, deleteBanner,
   listEvents, addEvent, updateEvent, deleteEvent,
   listReviews, addReview, setReviewApproval, deleteReview,
   listInquiries, deleteInquiry,
@@ -33,6 +33,7 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(true);
 
   // Form States - Banner
+  const [editBannerId, setEditBannerId] = useState<string | null>(null);
   const [bannerUrl, setBannerUrl] = useState('');
   const [bannerFile, setBannerFile] = useState<File | null>(null);
   const [bannerTitle, setBannerTitle] = useState('');
@@ -130,7 +131,16 @@ export default function AdminDashboard() {
   };
 
   // CRUD Banner
-  const handleAddBanner = async (e: React.FormEvent) => {
+  const resetBannerForm = () => {
+    setEditBannerId(null);
+    setBannerUrl('');
+    setBannerFile(null);
+    setBannerTitle('');
+    setBannerSubtitle('');
+    setBannerType('image');
+  };
+
+  const handleSaveBanner = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!bannerUrl && !bannerFile) return;
 
@@ -141,24 +151,38 @@ export default function AdminDashboard() {
         mediaUrl = await uploadMedia(bannerFile, 'banners');
       }
 
-      await addBanner({
+      const payload = {
         url: mediaUrl,
         title: bannerTitle || 'UNRIVALED ELEGANCE',
         subtitle: bannerSubtitle,
         type: bannerType,
-      });
+      };
 
-      setBannerUrl('');
-      setBannerFile(null);
-      setBannerTitle('');
-      setBannerSubtitle('');
-      fetchData();
-      showStatus('Banner added successfully.');
+      if (editBannerId) {
+        await updateBanner(editBannerId, payload);
+      } else {
+        await addBanner(payload);
+      }
+
+      const wasEditing = Boolean(editBannerId);
+      resetBannerForm();
+      await fetchData();
+      showStatus(wasEditing ? 'Banner updated successfully.' : 'Banner added successfully.');
     } catch {
-      showStatus('Error adding banner.', true);
+      showStatus(`Error ${editBannerId ? 'updating' : 'adding'} banner.`, true);
     } finally {
       setBannerUploading(false);
     }
+  };
+
+  const handleEditBannerClick = (banner: Banner) => {
+    setEditBannerId(banner.id);
+    setBannerUrl(banner.url);
+    setBannerFile(null);
+    setBannerTitle(banner.title);
+    setBannerSubtitle(banner.subtitle);
+    setBannerType(banner.type);
+    document.getElementById('banner-form-top')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleDeleteBanner = async (id: string) => {
@@ -380,10 +404,12 @@ export default function AdminDashboard() {
             {/* TAB: BANNERS */}
             {activeTab === 'banners' && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                {/* Form to add */}
-                <div className="lg:col-span-5 border border-black/10 p-8 bg-black/2.5">
-                  <h3 className="font-serif text-xl font-light uppercase tracking-wider mb-6">Add Slider Medium</h3>
-                  <form onSubmit={handleAddBanner} className="space-y-5">
+                {/* Form to add or edit */}
+                <div id="banner-form-top" className="lg:col-span-5 border border-black/10 p-8 bg-black/2.5">
+                  <h3 className="font-serif text-xl font-light uppercase tracking-wider mb-6">
+                    {editBannerId ? 'Edit Slider Item' : 'Add Slider Medium'}
+                  </h3>
+                  <form onSubmit={handleSaveBanner} className="space-y-5">
                     <div>
                       <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Media Type</label>
                       <div className="flex space-x-6">
@@ -452,13 +478,25 @@ export default function AdminDashboard() {
                       />
                     </div>
 
-                    <button 
-                      type="submit"
-                      disabled={bannerUploading}
-                      className="w-full bg-black text-white hover:bg-neutral-900 disabled:bg-neutral-700 border border-black hover:bg-transparent hover:text-black py-3 px-6 text-xs tracking-widest uppercase transition-all font-semibold"
-                    >
-                      {bannerUploading ? 'Uploading...' : 'Add Slide'}
-                    </button>
+                    <div className="flex gap-3">
+                      <button 
+                        type="submit"
+                        disabled={bannerUploading}
+                        className="flex-1 bg-black text-white hover:bg-neutral-900 disabled:bg-neutral-700 border border-black hover:bg-transparent hover:text-black py-3 px-6 text-xs tracking-widest uppercase transition-all font-semibold"
+                      >
+                        {bannerUploading ? 'Saving...' : editBannerId ? 'Save Changes' : 'Add Slide'}
+                      </button>
+                      {editBannerId && (
+                        <button
+                          type="button"
+                          onClick={resetBannerForm}
+                          disabled={bannerUploading}
+                          className="border border-black/20 hover:border-black py-3 px-5 text-xs tracking-widest uppercase transition-all"
+                        >
+                          Cancel
+                        </button>
+                      )}
+                    </div>
                   </form>
                 </div>
 
@@ -488,13 +526,21 @@ export default function AdminDashboard() {
                             <p className="text-[9px] text-black/40 truncate">{b.url}</p>
                           </div>
 
-                          <button
-                            onClick={() => handleDeleteBanner(b.id)}
-                            className="flex items-center justify-center space-x-2 text-xs tracking-widest border border-red-900/30 text-red-950 hover:bg-red-900 hover:text-white py-2 w-full transition-all uppercase"
-                          >
-                            <Trash2 size={12} />
-                            <span>Remove Slide</span>
-                          </button>
+                          <div className="grid grid-cols-2 gap-2">
+                            <button
+                              onClick={() => handleEditBannerClick(b)}
+                              className="text-center border border-black/20 hover:border-black text-xs tracking-widest py-2 transition-colors uppercase"
+                            >
+                              Edit
+                            </button>
+                            <button
+                              onClick={() => handleDeleteBanner(b.id)}
+                              className="flex items-center justify-center space-x-2 text-xs tracking-widest border border-red-900/30 text-red-950 hover:bg-red-900 hover:text-white py-2 transition-all uppercase"
+                            >
+                              <Trash2 size={12} />
+                              <span>Remove</span>
+                            </button>
+                          </div>
                         </div>
                       ))}
                     </div>
