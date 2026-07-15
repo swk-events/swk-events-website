@@ -1,4 +1,4 @@
-import Gallery from '@/components/Gallery';
+import GalleryClient from './GalleryClient';
 
 export const metadata = {
   title: "Visual Narratives Gallery | SwK Event Planner Dubai",
@@ -6,9 +6,5 @@ export const metadata = {
 };
 
 export default function GalleryPage() {
-  return (
-    <div className="pt-20 bg-white">
-      <Gallery />
-    </div>
-  );
+  return <GalleryClient />;
 }
