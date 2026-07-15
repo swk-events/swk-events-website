@@ -15,8 +15,17 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 sm:px-12 flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
         
         {/* Logo & Legal */}
-        <div className="text-center md:text-left space-y-2">
-          <span className="block font-serif text-lg font-bold tracking-widest text-white">SwK EVENT PLANNER</span>
+        <div className="flex flex-col items-center md:items-start space-y-3">
+          <span className="flex items-center gap-3">
+            <img
+              src="/swk-icon-white.png"
+              alt="SwK Event Planner"
+              className="h-9 w-auto object-contain"
+            />
+            <span className="font-sans text-[9px] tracking-[0.35em] text-white/80 uppercase font-medium">
+              Event Planner
+            </span>
+          </span>
           <span className="block tracking-[0.1em] font-light">
             &copy; {new Date().getFullYear()} SwK Event Planner. All rights reserved.
           </span>

@@ -45,22 +45,46 @@ export default function Navbar() {
     return pathname === href;
   };
 
+  // Solid header: after scroll, or on any page other than the homepage hero
+  const solid = scrolled || pathname !== '/';
+
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled || pathname !== '/'
+        solid
           ? 'bg-[#C5BBB3]/90 backdrop-blur-md border-b border-black/5 py-4'
           : 'bg-transparent py-6'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-12 flex justify-between items-center">
         {/* Brand Logo */}
-        <Link href="/" className="group flex items-baseline select-none">
-          <span className="font-serif text-xl sm:text-2xl font-bold tracking-widest text-black uppercase">
-            SwK
+        <Link href="/" className="group flex items-center select-none">
+          <span className="relative block h-8 sm:h-9 w-[52px] sm:w-[60px]">
+            {/* Both variants stacked; cross-fade on scroll */}
+            <img
+              src="/swk-icon-white.png"
+              alt="SwK Event Planner"
+              className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${
+                solid ? 'opacity-0' : 'opacity-100'
+              }`}
+            />
+            <img
+              src="/swk-icon.png"
+              alt=""
+              aria-hidden="true"
+              className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${
+                solid ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
           </span>
-          <span className="font-sans text-[8px] tracking-[0.35em] ml-2 text-black/65 group-hover:text-black transition-colors uppercase font-medium">
-            Event Planner
+          <span
+            className={`font-sans text-[8px] tracking-[0.35em] ml-3 transition-colors duration-500 uppercase font-medium ${
+              solid
+                ? 'text-black/65 group-hover:text-black'
+                : 'text-white/80 group-hover:text-white'
+            }`}
+          >
+            Event<br />Planner
           </span>
         </Link>
 
@@ -72,10 +96,14 @@ export default function Navbar() {
               <Link
                 key={item.name}
                 href={item.href}
-                className={`font-sans text-xs tracking-[0.2em] relative py-1 transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:bg-black after:transition-transform after:duration-300 ${
-                  active 
-                    ? 'text-black font-semibold after:scale-x-100' 
-                    : 'text-black/60 hover:text-black after:scale-x-0 hover:after:scale-x-100 after:origin-right hover:after:origin-left'
+                className={`font-sans text-xs tracking-[0.2em] relative py-1 transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:transition-transform after:duration-300 ${
+                  solid ? 'after:bg-black' : 'after:bg-white'
+                } ${
+                  active
+                    ? `font-semibold after:scale-x-100 ${solid ? 'text-black' : 'text-white'}`
+                    : `after:scale-x-0 hover:after:scale-x-100 after:origin-right hover:after:origin-left ${
+                        solid ? 'text-black/60 hover:text-black' : 'text-white/75 hover:text-white'
+                      }`
                 }`}
               >
                 {item.name}
@@ -86,7 +114,9 @@ export default function Navbar() {
           {/* Discreet Admin Link */}
           <Link
             href="/admin/login"
-            className="font-sans text-[9px] tracking-[0.2em] text-black/20 hover:text-black transition-colors duration-300 ml-4 self-center"
+            className={`font-sans text-[9px] tracking-[0.2em] transition-colors duration-300 ml-4 self-center ${
+              solid ? 'text-black/20 hover:text-black' : 'text-white/30 hover:text-white'
+            }`}
             title="System Administration"
           >
             •
@@ -97,14 +127,18 @@ export default function Navbar() {
         <div className="md:hidden flex items-center">
           <Link
             href="/admin/login"
-            className="font-sans text-[9px] tracking-[0.2em] text-black/20 hover:text-black transition-colors duration-300 mr-4"
+            className={`font-sans text-[9px] tracking-[0.2em] transition-colors duration-300 mr-4 ${
+              solid ? 'text-black/20 hover:text-black' : 'text-white/30 hover:text-white'
+            }`}
             title="System Administration"
           >
             •
           </Link>
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="text-black hover:text-neutral-700 focus:outline-none"
+            className={`focus:outline-none transition-colors duration-300 ${
+              isOpen || solid ? 'text-black hover:text-neutral-700' : 'text-white hover:text-white/80'
+            }`}
             aria-label="Toggle menu"
           >
             {isOpen ? <X size={20} /> : <Menu size={20} />}
