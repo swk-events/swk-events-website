@@ -188,9 +188,6 @@ export default function Footer() {
           <span className="font-light text-white/40 uppercase">
             Crafted in Dubai — Operating Globally
           </span>
-          <Link href="/admin" className="text-white/20 hover:text-white transition-colors uppercase">
-            Console
-          </Link>
         </div>
       </div>
     </footer>

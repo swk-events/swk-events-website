@@ -123,30 +123,10 @@ export default function Navbar() {
               </Link>
             );
           })}
-
-          {/* Discreet Admin Link */}
-          <Link
-            href="/admin/login"
-            className={`font-sans text-[9px] tracking-[0.2em] transition-colors duration-300 ml-4 self-center ${
-              solid ? 'text-black/20 hover:text-black' : 'text-white/30 hover:text-white'
-            }`}
-            title="System Administration"
-          >
-            •
-          </Link>
         </div>
 
         {/* Mobile Menu Button */}
         <div className="md:hidden flex items-center">
-          <Link
-            href="/admin/login"
-            className={`font-sans text-[9px] tracking-[0.2em] transition-colors duration-300 mr-4 ${
-              solid ? 'text-black/20 hover:text-black' : 'text-white/30 hover:text-white'
-            }`}
-            title="System Administration"
-          >
-            •
-          </Link>
           <button
             onClick={() => setIsOpen(!isOpen)}
             className={`focus:outline-none transition-colors duration-300 ${
@@ -182,13 +162,6 @@ export default function Navbar() {
               </Link>
             );
           })}
-          <Link
-            href="/admin/login"
-            onClick={() => setIsOpen(false)}
-            className="font-sans text-[10px] tracking-[0.35em] text-black/40 hover:text-black uppercase mt-12"
-          >
-            ADMIN LOGIN
-          </Link>
         </div>
       </div>
     </nav>
