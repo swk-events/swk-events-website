@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import Link from 'next/link';
+import { X, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 
 interface GalleryItem {
   id: string;
@@ -27,13 +28,6 @@ const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Keynote Stage Production'
   },
   {
-    id: '3',
-    url: 'https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=800&q=80',
-    category: 'CULINARY',
-    aspect: 'aspect-[1/1]',
-    title: 'Bespoke Dessert Plating'
-  },
-  {
     id: '4',
     url: 'https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=800&q=80',
     category: 'DESIGN',
@@ -48,25 +42,11 @@ const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Historic Hall Transformation'
   },
   {
-    id: '6',
-    url: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80',
-    category: 'CELEBRATIONS',
-    aspect: 'aspect-[1/1]',
-    title: 'Bespoke Ambient Lighting'
-  },
-  {
     id: '7',
     url: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80',
     category: 'DESIGN',
     aspect: 'aspect-[3/4]',
     title: 'Al Fresco Table Settings'
-  },
-  {
-    id: '8',
-    url: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80',
-    category: 'RECEPTION',
-    aspect: 'aspect-[4/3]',
-    title: 'Grand Ballroom Entrance'
   }
 ];
 
@@ -148,6 +128,17 @@ export default function Gallery() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* View full gallery */}
+        <div className="mt-16 text-center">
+          <Link
+            href="/gallery"
+            className="group inline-flex items-center gap-3 border border-black text-black text-xs font-sans tracking-[0.25em] font-semibold py-4 px-10 hover:bg-black hover:text-white transition-all duration-300 uppercase"
+          >
+            View Gallery
+            <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
         </div>
       </div>
 
