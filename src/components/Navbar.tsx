@@ -25,6 +25,14 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Lock page scroll while the mobile drawer is open
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
+
 
 
   if (isAdmin) return null;
@@ -45,18 +53,23 @@ export default function Navbar() {
     return pathname === href;
   };
 
-  // Solid header: after scroll, or on any page other than the homepage hero
-  const solid = scrolled || pathname !== '/';
+  // Solid header: after scroll, on any page other than the homepage hero,
+  // or while the mobile drawer is open (white background needs dark header content)
+  const solid = scrolled || pathname !== '/' || isOpen;
 
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        solid
+        isOpen
+          ? // Opaque white, no backdrop-blur: a blur filter turns the nav into the
+            // containing block for the fixed drawer and breaks its full-screen layout
+            'bg-white py-4'
+          : solid
           ? 'bg-white/90 backdrop-blur-md border-b border-black/5 py-4'
           : 'bg-transparent py-6'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-12 flex justify-between items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 flex justify-between items-center">
         {/* Brand Logo */}
         <Link href="/" className="group flex items-center select-none">
           <span className="relative block h-8 sm:h-9 w-[52px] sm:w-[60px]">
@@ -146,13 +159,14 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer Menu — full screen, painted below the header row (z-0 vs z-10)
+          so the logo and close button stay visible on top of the white background */}
       <div
-        className={`md:hidden fixed inset-0 top-[60px] z-40 bg-white transition-all duration-300 flex flex-col justify-center items-center ${
+        className={`md:hidden fixed inset-0 z-0 h-dvh bg-white transition-all duration-300 flex flex-col overflow-y-auto ${
           isOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'
         }`}
       >
-        <div className="flex flex-col space-y-8 text-center">
+        <div className="m-auto flex flex-col items-center space-y-8 text-center py-24">
           {navItems.map((item) => {
             const active = isActive(item.href);
             return (
@@ -170,6 +184,7 @@ export default function Navbar() {
           })}
           <Link
             href="/admin/login"
+            onClick={() => setIsOpen(false)}
             className="font-sans text-[10px] tracking-[0.35em] text-black/40 hover:text-black uppercase mt-12"
           >
             ADMIN LOGIN
