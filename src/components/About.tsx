@@ -1,0 +1,185 @@
+'use client';
+
+import React from 'react';
+
+export default function About() {
+  const processSteps = [
+    {
+      num: '01',
+      title: 'DISCOVER',
+      desc: 'Understanding your objectives, audience, and unique event vision.'
+    },
+    {
+      num: '02',
+      title: 'DESIGN',
+      desc: 'Developing creative concepts, themes, bespoke layouts, and sensory experiences.'
+    },
+    {
+      num: '03',
+      title: 'PLAN',
+      desc: 'Managing budgets, timelines, elite vendors, logistics, and master schedules.'
+    },
+    {
+      num: '04',
+      title: 'EXECUTE',
+      desc: 'Delivering flawless on-site coordination with our single dedicated management team.'
+    },
+    {
+      num: '05',
+      title: 'CELEBRATE',
+      desc: 'Creating memorable moments while ensuring every detail exceeds expectations.'
+    }
+  ];
+
+  return (
+    <section id="about" className="bg-[#C5BBB3]">
+      {/* 1. Main Brand Story Section */}
+      <div className="py-24 sm:py-32 max-w-7xl mx-auto px-6 sm:px-12 border-b border-black/5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+          
+          {/* Left Column: Story/Copy */}
+          <div className="lg:col-span-6 space-y-8">
+            <div className="space-y-3">
+              <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
+                01 / THE STUDIO
+              </span>
+              <h2 className="font-serif text-3xl sm:text-5xl font-light text-black leading-tight uppercase">
+                About <br />
+                SwK Events
+              </h2>
+            </div>
+            
+            <p className="font-serif text-lg sm:text-xl text-black/90 font-light italic leading-relaxed">
+              &ldquo;We transform vision into unforgettable experiences, ensuring a smooth and stress-free journey for our clients.&rdquo;
+            </p>
+            
+            <div className="space-y-6 font-sans text-sm text-black/75 leading-relaxed font-light">
+              <p>
+                SwK Event Planner is a Dubai-based premier event management company specializing in delivering exceptional events with precision, creativity, and flawless execution. Led by founder <strong>Suzan Kouli</strong>, who brings over 20 years of industry experience, our studio has successfully managed events of every scale—from intimate celebrations to large-scale corporate productions.
+              </p>
+              <p>
+                Our core strength lies in providing complete end-to-end event solutions. Rather than coordinating multiple vendors, you work with a single experienced team that manages every aspect of the event—encompassing concept development, budgeting, venue sourcing, vendor coordination, production, installation, and post-event dismantling.
+              </p>
+            </div>
+            
+            {/* Minimal Stat Panel */}
+            <div className="grid grid-cols-3 gap-6 pt-8 border-t border-black/10">
+              <div>
+                <span className="block font-serif text-3xl font-light text-black">20+</span>
+                <span className="block font-sans text-[10px] tracking-widest text-black/50 uppercase mt-1">Years of Craft</span>
+              </div>
+              <div>
+                <span className="block font-serif text-3xl font-light text-black">Dubai</span>
+                <span className="block font-sans text-[10px] tracking-widest text-black/50 uppercase mt-1">Global Base</span>
+              </div>
+              <div>
+                <span className="block font-serif text-3xl font-light text-black">End-to-End</span>
+                <span className="block font-sans text-[10px] tracking-widest text-black/50 uppercase mt-1">Full Direction</span>
+              </div>
+            </div>
+          </div>
+          
+          {/* Right Column: Editorial Overlapping Images */}
+          <div className="lg:col-span-6 relative mt-12 lg:mt-0 flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-[480px] h-[550px]">
+              
+              {/* Main Image */}
+              <div className="absolute top-0 right-0 w-[85%] h-[80%] overflow-hidden border border-black/5 bg-neutral-200">
+                <img
+                  src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1000&q=80"
+                  alt="SwK Luxury Dinner Setup"
+                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-[1000ms] ease-out"
+                />
+              </div>
+              
+              {/* Overlapping Detailed Image */}
+              <div className="absolute bottom-0 left-0 w-[55%] h-[55%] overflow-hidden border border-black/10 shadow-2xl bg-neutral-300 z-20">
+                <img
+                  src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+                  alt="SwK Floral Table Arrangement"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-[1500ms] ease-out"
+                />
+              </div>
+              
+              {/* Decorative Monogram Outline/Frame */}
+              <div className="absolute top-12 left-12 w-[80%] h-[75%] border border-black/10 -z-10 pointer-events-none flex items-center justify-center font-serif text-[12rem] text-black/2 font-bold select-none tracking-widest">
+                SwK
+              </div>
+              
+            </div>
+          </div>
+          
+        </div>
+      </div>
+
+      {/* 2. Last Minute Promise Section */}
+      <div className="py-24 max-w-7xl mx-auto px-6 sm:px-12 border-b border-black/5">
+        <div className="bg-black/5 border border-black/15 p-8 sm:p-16 max-w-5xl mx-auto relative overflow-hidden">
+          {/* Faint luxury background lettering */}
+          <div className="absolute right-4 bottom-4 font-serif text-[8rem] font-bold text-black/[0.03] select-none pointer-events-none">
+            Promise
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center relative z-10">
+            <div className="md:col-span-4">
+              <span className="block font-sans text-[10px] tracking-[0.25em] text-black/55 uppercase mb-2">
+                THE SIGNATURE PLEDGE
+              </span>
+              <h3 className="font-serif text-3xl sm:text-4xl font-light text-black leading-tight uppercase tracking-wider">
+                Last Minute <br />
+                Promise
+              </h3>
+            </div>
+            
+            <div className="md:col-span-8 space-y-4">
+              <p className="font-serif text-lg text-black/90 font-light italic leading-relaxed">
+                &ldquo;Because great events aren&apos;t defined by how much time you have—they&apos;re defined by how well they&apos;re delivered.&rdquo;
+              </p>
+              <p className="font-sans text-xs sm:text-sm text-black/75 font-light leading-relaxed">
+                The Last Minute Promise is more than our ability to respond quickly—it&apos;s our commitment to reliability, flexibility, and excellence. No matter the scale, complexity, or timeframe, we approach every project with the same dedication to creating experiences that exceed expectations and leave lasting impressions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 3. The 5-Step Process Section */}
+      <div className="py-24 sm:py-32 max-w-7xl mx-auto px-6 sm:px-12">
+        <div className="space-y-4 mb-20 text-center lg:text-left">
+          <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
+            02 / THE METHODOLOGY
+          </span>
+          <h2 className="font-serif text-3xl sm:text-5xl font-light text-black uppercase">
+            Our Process
+          </h2>
+          <p className="font-sans text-xs tracking-widest text-black/60 max-w-xl uppercase font-light leading-relaxed mx-auto lg:mx-0">
+            A comprehensive, structured roadmap that aligns every element for flawless execution.
+          </p>
+        </div>
+
+        {/* 5 columns grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+          {processSteps.map((step) => (
+            <div 
+              key={step.num} 
+              className="border border-black/10 p-6 bg-black/2.5 hover:bg-black/5 transition-all duration-300 flex flex-col justify-between h-56"
+            >
+              <span className="font-serif text-4xl font-light text-black/40 block">
+                {step.num}
+              </span>
+              
+              <div className="space-y-2 mt-auto">
+                <h4 className="font-sans text-xs tracking-widest font-semibold text-black uppercase">
+                  {step.title}
+                </h4>
+                <p className="font-sans text-[11px] text-black/70 leading-relaxed font-light">
+                  {step.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,82 @@
+{
+  "banners": [
+    {
+      "id": "1",
+      "url": "https://assets.mixkit.co/videos/preview/mixkit-elegant-table-setting-at-a-wedding-reception-42299-large.mp4",
+      "title": "ELEVATING EVERY OCCASION",
+      "subtitle": "Dubai-Based Luxury Event Management",
+      "type": "video"
+    },
+    {
+      "id": "2",
+      "url": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1920&q=80",
+      "title": "EXQUISITE CELEBRATIONS",
+      "subtitle": "Precision Planning, Flawless Execution",
+      "type": "image"
+    }
+  ],
+  "events": [
+    {
+      "id": "1",
+      "title": "Corporate Events & Conferences",
+      "image": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80",
+      "description": "Delivering exceptional corporate conferences, seminars, and exhibitions with absolute precision. We handle complete event strategy, venue sourcing, timeline management, vendor negotiation, and on-site coordination.",
+      "scope": "Concept Development • Budget Planning • Venue Booking • Vendor Coordination • Guest Flows • Permits & Approvals"
+    },
+    {
+      "id": "2",
+      "title": "Luxury Product Launches & Activations",
+      "image": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80",
+      "description": "Unveiling your brand creations and activations to the world with unparalleled style. We construct immersive set designs, manage media videography, arrange custom catering, and coordinate VIP flow to make your brand the star.",
+      "scope": "Creative Concept • Event Branding • Production Management • Entertainment Booking • Catering Coordination • Guest Flow"
+    },
+    {
+      "id": "3",
+      "title": "Gala Dinners & Award Ceremonies",
+      "image": "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1200&q=80",
+      "description": "Celebrating achievements and milestones with editorial-style dinner setups and high-end entertainment. End-to-end management ensures flawless stage direction, sound engineering, custom menus, and a stress-free experience.",
+      "scope": "Stage Management • Audio-Visuals • Lighting Production • Catering • RSVP Registry • VIP Protocols"
+    },
+    {
+      "id": "4",
+      "title": "Weddings & Private Celebrations",
+      "image": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
+      "description": "Crafting beautiful, memorable, and intimate celebrations from concept design to complete execution. We coordinate all design aesthetics, floral installations, videography, and post-event dismantling with care.",
+      "scope": "Aesthetic Design • Floral Production • Venue Transformation • Guest Assistance • Entertainment Booking • Post-Event Dismantling"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "1",
+      "company": "Vanguard Tech Group",
+      "rating": 5,
+      "text": "The execution of our annual summit was flawless. SwK transformed our vision into an immersive luxury experience that left our stakeholders in awe.",
+      "approved": true
+    },
+    {
+      "id": "2",
+      "company": "Aura Cosmetics",
+      "rating": 5,
+      "text": "For our international product launch, the attention to detail was stellar. The visual setup was breathtaking and matches our high luxury standards.",
+      "approved": true
+    },
+    {
+      "id": "3",
+      "company": "Meridian Ventures",
+      "rating": 5,
+      "text": "Outstanding professionalism. Every detail, from the VIP transport to the bespoke dinner menus, was planned and executed with absolute precision.",
+      "approved": true
+    }
+  ],
+  "messages": [
+    {
+      "id": "1",
+      "name": "Jane Doe",
+      "email": "jane@example.com",
+      "phone": "+971 50 674 6177",
+      "event": "Luxury Product Launches & Activations",
+      "message": "We would like to discuss a launch event for our upcoming winter line in Dubai. Looking forward to hearing from you.",
+      "date": "2026-07-14T12:00:00.000Z"
+    }
+  ]
+}

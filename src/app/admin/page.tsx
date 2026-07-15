@@ -1,0 +1,848 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { Banner, EventOffer, Review, MessageInquiry } from '@/lib/db';
+import { 
+  Trash2, Plus, LogOut, CheckCircle, XCircle, Eye, 
+  Settings, Image as ImageIcon, Briefcase, Star, MessageSquare 
+} from 'lucide-react';
+
+type Tab = 'banners' | 'events' | 'reviews' | 'inquiries';
+
+export default function AdminDashboard() {
+  const router = useRouter();
+  const [auth, setAuth] = useState(false);
+  const [activeTab, setActiveTab] = useState<Tab>('banners');
+  
+  // Data State
+  const [banners, setBanners] = useState<Banner[]>([]);
+  const [events, setEvents] = useState<EventOffer[]>([]);
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [messages, setMessages] = useState<MessageInquiry[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  // Form States - Banner
+  const [bannerUrl, setBannerUrl] = useState('');
+  const [bannerTitle, setBannerTitle] = useState('');
+  const [bannerSubtitle, setBannerSubtitle] = useState('');
+  const [bannerType, setBannerType] = useState<'image' | 'video'>('image');
+  
+  // Form States - Event
+  const [editEventId, setEditEventId] = useState<string | null>(null);
+  const [eventTitle, setEventTitle] = useState('');
+  const [eventImage, setEventImage] = useState('');
+  const [eventDescription, setEventDescription] = useState('');
+  const [eventScope, setEventScope] = useState('');
+
+  // Form States - Review
+  const [reviewCompany, setReviewCompany] = useState('');
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewText, setReviewText] = useState('');
+
+  // Active Inquiry detail modal
+  const [activeMessage, setActiveMessage] = useState<MessageInquiry | null>(null);
+
+  // Status notifications
+  const [successMsg, setSuccessMsg] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const showStatus = (msg: string, isError = false) => {
+    if (isError) {
+      setErrorMsg(msg);
+      setTimeout(() => setErrorMsg(''), 4000);
+    } else {
+      setSuccessMsg(msg);
+      setTimeout(() => setSuccessMsg(''), 4000);
+    }
+  };
+
+  const fetchData = async () => {
+    setLoading(true);
+    try {
+      const [bannersRes, eventsRes, reviewsRes, inquiriesRes] = await Promise.all([
+        fetch('/api/banners'),
+        fetch('/api/events'),
+        fetch('/api/reviews'),
+        fetch('/api/inquiries')
+      ]);
+
+      const [bannersData, eventsData, reviewsData, inquiriesData] = await Promise.all([
+        bannersRes.json(),
+        eventsRes.json(),
+        reviewsRes.json(),
+        inquiriesRes.json()
+      ]);
+
+      setBanners(bannersData);
+      setEvents(eventsData);
+      setReviews(reviewsData);
+      setMessages(inquiriesData);
+    } catch {
+      showStatus('Error pulling fresh state from systems.', true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Auth checking
+  useEffect(() => {
+    const token = localStorage.getItem('swk_admin_token');
+    if (token !== 'authenticated') {
+      router.push('/admin/login');
+    } else {
+      setTimeout(() => {
+        setAuth(true);
+        fetchData();
+      }, 0);
+    }
+  }, [router]);
+
+  const handleLogout = () => {
+    localStorage.removeItem('swk_admin_token');
+    router.push('/admin/login');
+  };
+
+  // CRUD Banner
+  const handleAddBanner = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!bannerUrl) return;
+
+    try {
+      const res = await fetch('/api/banners', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          url: bannerUrl,
+          title: bannerTitle,
+          subtitle: bannerSubtitle,
+          type: bannerType
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        setBannerUrl('');
+        setBannerTitle('');
+        setBannerSubtitle('');
+        fetchData();
+        showStatus('Banner added successfully.');
+      }
+    } catch (err) {
+      showStatus('Error adding banner.', true);
+    }
+  };
+
+  const handleDeleteBanner = async (id: string) => {
+    if (!confirm('Are you sure you want to delete this banner?')) return;
+    try {
+      const res = await fetch(`/api/banners?id=${id}`, { method: 'DELETE' });
+      const data = await res.json();
+      if (data.success) {
+        fetchData();
+        showStatus('Banner deleted successfully.');
+      }
+    } catch (err) {
+      showStatus('Error deleting banner.', true);
+    }
+  };
+
+  // CRUD Event
+  const handleSaveEvent = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!eventTitle || !eventDescription) return;
+
+    try {
+      const res = await fetch('/api/events', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: editEventId,
+          title: eventTitle,
+          image: eventImage,
+          description: eventDescription,
+          scope: eventScope
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        setEditEventId(null);
+        setEventTitle('');
+        setEventImage('');
+        setEventDescription('');
+        setEventScope('');
+        fetchData();
+        showStatus(editEventId ? 'Event updated successfully.' : 'Event created successfully.');
+      }
+    } catch (err) {
+      showStatus('Error saving event details.', true);
+    }
+  };
+
+  const handleEditEventClick = (evt: EventOffer) => {
+    setEditEventId(evt.id);
+    setEventTitle(evt.title);
+    setEventImage(evt.image);
+    setEventDescription(evt.description);
+    setEventScope(evt.scope);
+    // Scroll to form
+    const formElem = document.getElementById('event-form-top');
+    formElem?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleDeleteEvent = async (id: string) => {
+    if (!confirm('Are you sure you want to delete this event? This will remove it from the public directory.')) return;
+    try {
+      const res = await fetch(`/api/events?id=${id}`, { method: 'DELETE' });
+      const data = await res.json();
+      if (data.success) {
+        fetchData();
+        showStatus('Event removed successfully.');
+      }
+    } catch (err) {
+      showStatus('Error removing event.', true);
+    }
+  };
+
+  // CRUD Review
+  const handleAddReview = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!reviewCompany || !reviewText) return;
+
+    try {
+      const res = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          company: reviewCompany,
+          rating: reviewRating,
+          text: reviewText
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        setReviewCompany('');
+        setReviewText('');
+        fetchData();
+        showStatus('Testimonial cataloged successfully.');
+      }
+    } catch (err) {
+      showStatus('Error cataloging testimonial.', true);
+    }
+  };
+
+  const handleToggleReviewApproval = async (review: Review) => {
+    try {
+      const res = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...review,
+          approved: !review.approved
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        fetchData();
+        showStatus(`Testimonial ${!review.approved ? 'approved' : 'hidden'} successfully.`);
+      }
+    } catch (err) {
+      showStatus('Error changing approval state.', true);
+    }
+  };
+
+  const handleDeleteReview = async (id: string) => {
+    if (!confirm('Delete this review permanently?')) return;
+    try {
+      const res = await fetch(`/api/reviews?id=${id}`, { method: 'DELETE' });
+      const data = await res.json();
+      if (data.success) {
+        fetchData();
+        showStatus('Review removed successfully.');
+      }
+    } catch (err) {
+      showStatus('Error deleting review.', true);
+    }
+  };
+
+  // CRUD Inquiry (Messages)
+  const handleDeleteMessage = async (id: string) => {
+    if (!confirm('Archive and delete this message submission?')) return;
+    try {
+      const res = await fetch(`/api/inquiries?id=${id}`, { method: 'DELETE' });
+      const data = await res.json();
+      if (data.success) {
+        if (activeMessage?.id === id) setActiveMessage(null);
+        fetchData();
+        showStatus('Message archived.');
+      }
+    } catch (err) {
+      showStatus('Error deleting message.', true);
+    }
+  };
+
+  if (!auth) {
+    return (
+      <div className="min-h-screen bg-[#C5BBB3] flex items-center justify-center">
+        <span className="font-sans text-xs tracking-widest text-black/60 uppercase">
+          Verifying Console Credentials...
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#C5BBB3] text-black font-sans pb-24">
+      {/* Top Banner Bar */}
+      <header className="border-b border-black/10 bg-black/2.5 py-6">
+        <div className="max-w-7xl mx-auto px-6 sm:px-12 flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+          <div className="flex items-baseline">
+            <h1 className="font-serif text-2xl font-bold tracking-widest uppercase">SwK</h1>
+            <span className="font-sans text-[10px] tracking-[0.2em] text-black/50 ml-2 uppercase font-semibold">
+              Admin Console
+            </span>
+          </div>
+
+          <div className="flex items-center space-x-6">
+            <Link 
+              href="/" 
+              className="text-xs tracking-widest hover:underline uppercase"
+            >
+              Live Website
+            </Link>
+            <button
+              onClick={handleLogout}
+              className="flex items-center space-x-2 text-xs tracking-widest bg-black text-white hover:bg-neutral-900 py-2.5 px-5 border border-black hover:bg-transparent hover:text-black transition-colors uppercase font-medium"
+            >
+              <LogOut size={13} />
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Container */}
+      <main className="max-w-7xl mx-auto px-6 sm:px-12 mt-12">
+        {/* Status Messages */}
+        {successMsg && (
+          <div className="mb-6 bg-black text-white text-xs py-3 px-6 uppercase tracking-wider animate-fade-in border border-black">
+            {successMsg}
+          </div>
+        )}
+        {errorMsg && (
+          <div className="mb-6 bg-red-950/10 border border-red-900/20 text-red-900 text-xs py-3 px-6 uppercase tracking-wider animate-fade-in">
+            {errorMsg}
+          </div>
+        )}
+
+        {/* Tab Controls */}
+        <div className="flex flex-wrap border-b border-black/10 mb-10 gap-2">
+          {[
+            { id: 'banners', name: 'Banners', icon: <ImageIcon size={14} /> },
+            { id: 'events', name: 'Events CRUD', icon: <Briefcase size={14} /> },
+            { id: 'reviews', name: 'Reviews CMS', icon: <Star size={14} /> },
+            { id: 'inquiries', name: 'Inquiries Log', icon: <MessageSquare size={14} /> }
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id as Tab)}
+              className={`flex items-center space-x-2 py-4 px-6 font-sans text-xs tracking-widest uppercase transition-all border-b-2 -mb-[2px] ${
+                activeTab === tab.id
+                  ? 'border-black text-black font-semibold'
+                  : 'border-transparent text-black/40 hover:text-black hover:border-black/30'
+              }`}
+            >
+              {tab.icon}
+              <span>{tab.name}</span>
+            </button>
+          ))}
+        </div>
+
+        {loading ? (
+          <div className="py-24 text-center">
+            <span className="font-sans text-xs tracking-[0.25em] text-black/40 uppercase animate-pulse">
+              Syncing dynamic records...
+            </span>
+          </div>
+        ) : (
+          <div className="space-y-12">
+            
+            {/* TABS CONTAINER */}
+
+            {/* TAB: BANNERS */}
+            {activeTab === 'banners' && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                {/* Form to add */}
+                <div className="lg:col-span-5 border border-black/10 p-8 bg-black/2.5">
+                  <h3 className="font-serif text-xl font-light uppercase tracking-wider mb-6">Add Slider Medium</h3>
+                  <form onSubmit={handleAddBanner} className="space-y-5">
+                    <div>
+                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Media Type</label>
+                      <div className="flex space-x-6">
+                        <label className="inline-flex items-center cursor-pointer text-xs uppercase tracking-wider">
+                          <input 
+                            type="radio" 
+                            checked={bannerType === 'image'} 
+                            onChange={() => setBannerType('image')} 
+                            className="mr-2 accent-black" 
+                          />
+                          Image
+                        </label>
+                        <label className="inline-flex items-center cursor-pointer text-xs uppercase tracking-wider">
+                          <input 
+                            type="radio" 
+                            checked={bannerType === 'video'} 
+                            onChange={() => setBannerType('video')} 
+                            className="mr-2 accent-black" 
+                          />
+                          Video MP4
+                        </label>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Media URL *</label>
+                      <input 
+                        type="url" 
+                        required
+                        placeholder="https://images.unsplash.com/..." 
+                        value={bannerUrl}
+                        onChange={(e) => setBannerUrl(e.target.value)}
+                        className="w-full bg-transparent border-b border-black/20 focus:border-black py-2 text-sm focus:outline-none placeholder:text-black/30 transition-colors"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Header Title</label>
+                      <input 
+                        type="text" 
+                        placeholder="e.g. UNRIVALED DESIGN" 
+                        value={bannerTitle}
+                        onChange={(e) => setBannerTitle(e.target.value)}
+                        className="w-full bg-transparent border-b border-black/20 focus:border-black py-2 text-sm focus:outline-none placeholder:text-black/30 transition-colors"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Subtitle / Tagline</label>
+                      <input 
+                        type="text" 
+                        placeholder="e.g. Luxury Event Curators" 
+                        value={bannerSubtitle}
+                        onChange={(e) => setBannerSubtitle(e.target.value)}
+                        className="w-full bg-transparent border-b border-black/20 focus:border-black py-2 text-sm focus:outline-none placeholder:text-black/30 transition-colors"
+                      />
+                    </div>
+
+                    <button 
+                      type="submit"
+                      className="w-full bg-black text-white hover:bg-neutral-900 border border-black hover:bg-transparent hover:text-black py-3 px-6 text-xs tracking-widest uppercase transition-all font-semibold"
+                    >
+                      Add Slide
+                    </button>
+                  </form>
+                </div>
+
+                {/* List banners */}
+                <div className="lg:col-span-7 space-y-6">
+                  <h3 className="font-serif text-xl font-light uppercase tracking-wider">Active Slider Items ({banners.length})</h3>
+                  {banners.length === 0 ? (
+                    <p className="text-sm font-light text-black/40">No slider banners created.</p>
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {banners.map((b) => (
+                        <div key={b.id} className="border border-black/10 p-4 bg-white/20 flex flex-col justify-between space-y-4">
+                          <div className="relative aspect-video w-full overflow-hidden bg-black border border-black/10">
+                            {b.type === 'video' ? (
+                              <video src={b.url} muted className="w-full h-full object-cover opacity-80" />
+                            ) : (
+                              <img src={b.url} alt={b.title} className="w-full h-full object-cover" />
+                            )}
+                            <span className="absolute top-2 left-2 bg-black text-white text-[8px] tracking-widest py-1 px-2 uppercase">
+                              {b.type}
+                            </span>
+                          </div>
+                          
+                          <div className="space-y-1">
+                            <h4 className="font-serif text-sm font-semibold uppercase">{b.title}</h4>
+                            <p className="text-[10px] tracking-wide text-black/60 truncate">{b.subtitle}</p>
+                            <p className="text-[9px] text-black/40 truncate">{b.url}</p>
+                          </div>
+
+                          <button
+                            onClick={() => handleDeleteBanner(b.id)}
+                            className="flex items-center justify-center space-x-2 text-xs tracking-widest border border-red-900/30 text-red-950 hover:bg-red-900 hover:text-white py-2 w-full transition-all uppercase"
+                          >
+                            <Trash2 size={12} />
+                            <span>Remove Slide</span>
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* TAB: EVENTS CRUD */}
+            {activeTab === 'events' && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                {/* Event Form */}
+                <div id="event-form-top" className="lg:col-span-5 border border-black/10 p-8 bg-black/2.5">
+                  <h3 className="font-serif text-xl font-light uppercase tracking-wider mb-6">
+                    {editEventId ? 'Edit Offering Record' : 'Create Event Offering'}
+                  </h3>
+                  
+                  <form onSubmit={handleSaveEvent} className="space-y-5">
+                    <div>
+                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Event Title *</label>
+                      <input 
+                        type="text" 
+                        required
+                        placeholder="e.g. Corporate Galas & Summits" 
+                        value={eventTitle}
+                        onChange={(e) => setEventTitle(e.target.value)}
+                        className="w-full bg-transparent border-b border-black/20 focus:border-black py-2 text-sm focus:outline-none placeholder:text-black/30 transition-colors"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Cover Image URL</label>
+                      <input 
+                        type="url" 
+                        placeholder="https://images.unsplash.com/..." 
+                        value={eventImage}
+                        onChange={(e) => setEventImage(e.target.value)}
+                        className="w-full bg-transparent border-b border-black/20 focus:border-black py-2 text-sm focus:outline-none placeholder:text-black/30 transition-colors"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Description *</label>
+                      <textarea 
+                        required
+                        rows={4}
+                        placeholder="Summarize the planning workflow, AV setups, and bespoke catering elements..." 
+                        value={eventDescription}
+                        onChange={(e) => setEventDescription(e.target.value)}
+                        className="w-full bg-transparent border border-black/10 focus:border-black p-3 text-sm focus:outline-none placeholder:text-black/30 resize-none transition-colors"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Scope Deliverables (bulleted/spaced)</label>
+                      <input 
+                        type="text" 
+                        placeholder="Concept Design • Venue Sourcing • Audio-Visual" 
+                        value={eventScope}
+                        onChange={(e) => setEventScope(e.target.value)}
+                        className="w-full bg-transparent border-b border-black/20 focus:border-black py-2 text-sm focus:outline-none placeholder:text-black/30 transition-colors"
+                      />
+                    </div>
+
+                    <div className="flex space-x-4">
+                      <button 
+                        type="submit"
+                        className="flex-1 bg-black text-white hover:bg-neutral-900 border border-black hover:bg-transparent hover:text-black py-3 px-6 text-xs tracking-widest uppercase transition-all font-semibold"
+                      >
+                        {editEventId ? 'Save Edits' : 'Publish Offering'}
+                      </button>
+                      
+                      {editEventId && (
+                        <button 
+                          type="button"
+                          onClick={() => {
+                            setEditEventId(null);
+                            setEventTitle('');
+                            setEventImage('');
+                            setEventDescription('');
+                            setEventScope('');
+                          }}
+                          className="bg-transparent border border-black/20 hover:border-black py-3 px-6 text-xs tracking-widest uppercase transition-all"
+                        >
+                          Cancel
+                        </button>
+                      )}
+                    </div>
+                  </form>
+                </div>
+
+                {/* Event Directory */}
+                <div className="lg:col-span-7 space-y-6">
+                  <h3 className="font-serif text-xl font-light uppercase tracking-wider">Directory Items ({events.length})</h3>
+                  {events.length === 0 ? (
+                    <p className="text-sm font-light text-black/40">No event records created.</p>
+                  ) : (
+                    <div className="space-y-4">
+                      {events.map((evt) => (
+                        <div 
+                          key={evt.id} 
+                          className="border border-black/10 p-5 bg-white/20 flex flex-col md:flex-row justify-between items-start md:items-center gap-6"
+                        >
+                          <div className="flex items-center space-x-4 flex-1">
+                            <img 
+                              src={evt.image} 
+                              alt={evt.title} 
+                              className="w-16 h-16 object-cover border border-black/10 bg-neutral-200" 
+                            />
+                            <div className="space-y-1">
+                              <h4 className="font-serif text-sm font-semibold uppercase">{evt.title}</h4>
+                              <p className="text-[11px] text-black/60 font-light line-clamp-2 leading-relaxed">{evt.description}</p>
+                              <p className="text-[9px] tracking-wide text-black/45">{evt.scope}</p>
+                            </div>
+                          </div>
+                          
+                          <div className="flex md:flex-col gap-2 w-full md:w-auto">
+                            <button
+                              onClick={() => handleEditEventClick(evt)}
+                              className="flex-1 md:flex-none text-center bg-transparent border border-black/20 hover:border-black text-[10px] tracking-widest uppercase py-2 px-4 transition-colors"
+                            >
+                              Edit
+                            </button>
+                            <button
+                              onClick={() => handleDeleteEvent(evt.id)}
+                              className="flex-1 md:flex-none text-center bg-transparent border border-red-900/30 text-red-950 hover:bg-red-900 hover:text-white text-[10px] tracking-widest uppercase py-2 px-4 transition-all"
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* TAB: REVIEWS CMS */}
+            {activeTab === 'reviews' && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                {/* Form to add testimonial */}
+                <div className="lg:col-span-5 border border-black/10 p-8 bg-black/2.5">
+                  <h3 className="font-serif text-xl font-light uppercase tracking-wider mb-6">Catalog Testimonial</h3>
+                  <form onSubmit={handleAddReview} className="space-y-5">
+                    <div>
+                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Corporate Sponsor / Company Name *</label>
+                      <input 
+                        type="text" 
+                        required
+                        placeholder="e.g. Zenith Global Ventures" 
+                        value={reviewCompany}
+                        onChange={(e) => setReviewCompany(e.target.value)}
+                        className="w-full bg-transparent border-b border-black/20 focus:border-black py-2 text-sm focus:outline-none placeholder:text-black/30 transition-colors"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Rating Scale *</label>
+                      <select
+                        value={reviewRating}
+                        onChange={(e) => setReviewRating(Number(e.target.value))}
+                        className="w-full bg-transparent border-b border-black/20 focus:border-black py-2 text-sm focus:outline-none text-black cursor-pointer transition-colors"
+                      >
+                        <option value={5} className="bg-[#C5BBB3]">5 Stars (Recommended)</option>
+                        <option value={4} className="bg-[#C5BBB3]">4 Stars</option>
+                        <option value={3} className="bg-[#C5BBB3]">3 Stars</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Client Testimonial Words *</label>
+                      <textarea 
+                        required
+                        rows={4}
+                        placeholder="Describe their feedback regarding planning precision..." 
+                        value={reviewText}
+                        onChange={(e) => setReviewText(e.target.value)}
+                        className="w-full bg-transparent border border-black/10 focus:border-black p-3 text-sm focus:outline-none placeholder:text-black/30 resize-none transition-colors"
+                      />
+                    </div>
+
+                    <button 
+                      type="submit"
+                      className="w-full bg-black text-white hover:bg-neutral-900 border border-black hover:bg-transparent hover:text-black py-3 px-6 text-xs tracking-widest uppercase transition-all font-semibold"
+                    >
+                      Publish Testimonial
+                    </button>
+                  </form>
+                </div>
+
+                {/* List testimonials */}
+                <div className="lg:col-span-7 space-y-6">
+                  <h3 className="font-serif text-xl font-light uppercase tracking-wider">Testimonials Log ({reviews.length})</h3>
+                  {reviews.length === 0 ? (
+                    <p className="text-sm font-light text-black/40">No testimonials cataloged.</p>
+                  ) : (
+                    <div className="space-y-4">
+                      {reviews.map((rev) => (
+                        <div 
+                          key={rev.id} 
+                          className="border border-black/10 p-5 bg-white/20 flex flex-col justify-between space-y-4"
+                        >
+                          <div className="flex justify-between items-start">
+                            <div>
+                              <h4 className="font-sans text-xs tracking-wider uppercase font-semibold">{rev.company}</h4>
+                              <div className="flex mt-1 text-black">
+                                {Array.from({ length: rev.rating }).map((_, i) => (
+                                  <Star key={i} size={10} className="fill-black" />
+                                ))}
+                              </div>
+                            </div>
+                            <button
+                              onClick={() => handleToggleReviewApproval(rev)}
+                              className={`flex items-center space-x-1.5 text-[9px] tracking-widest uppercase py-1 px-3 border transition-colors ${
+                                rev.approved 
+                                  ? 'bg-black text-white border-black hover:bg-transparent hover:text-black' 
+                                  : 'bg-transparent text-black/55 border-black/20 hover:border-black'
+                              }`}
+                            >
+                              {rev.approved ? <CheckCircle size={10} /> : <XCircle size={10} />}
+                              <span>{rev.approved ? 'Approved' : 'Pending Approval'}</span>
+                            </button>
+                          </div>
+
+                          <p className="font-serif text-xs font-light italic leading-relaxed text-black/80">&ldquo;{rev.text}&rdquo;</p>
+                          
+                          <div className="pt-2 flex justify-end">
+                            <button
+                              onClick={() => handleDeleteReview(rev.id)}
+                              className="text-[9px] tracking-widest uppercase text-red-900 hover:underline flex items-center space-x-1"
+                            >
+                              <Trash2 size={10} />
+                              <span>Delete Review</span>
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* TAB: INQUIRIES LOG */}
+            {activeTab === 'inquiries' && (
+              <div className="space-y-6">
+                <h3 className="font-serif text-xl font-light uppercase tracking-wider">Client Inquiry Logs ({messages.length})</h3>
+                {messages.length === 0 ? (
+                  <p className="text-sm font-light text-black/40">No inquiries logged in the system.</p>
+                ) : (
+                  <div className="border border-black/10 overflow-hidden bg-white/20">
+                    <table className="w-full text-left border-collapse">
+                      <thead>
+                        <tr className="bg-black/5 border-b border-black/10">
+                          <th className="p-4 font-sans text-[10px] tracking-wider uppercase text-black/60">Date</th>
+                          <th className="p-4 font-sans text-[10px] tracking-wider uppercase text-black/60">Contact details</th>
+                          <th className="p-4 font-sans text-[10px] tracking-wider uppercase text-black/60">Interest Area</th>
+                          <th className="p-4 font-sans text-[10px] tracking-wider uppercase text-black/60 text-right">Operations</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {messages.map((msg) => (
+                          <tr key={msg.id} className="border-b border-black/5 hover:bg-black/2.5 transition-colors">
+                            <td className="p-4 font-sans text-xs text-black/80 font-light">
+                              {new Date(msg.date).toLocaleDateString()}
+                            </td>
+                            <td className="p-4 font-sans text-xs">
+                              <span className="block font-semibold">{msg.name}</span>
+                              <span className="block text-black/60 text-[10px]">{msg.email} • {msg.phone || 'No phone'}</span>
+                            </td>
+                            <td className="p-4 font-sans text-xs font-medium text-black/80">
+                              {msg.event}
+                            </td>
+                            <td className="p-4 text-right space-x-3">
+                              <button
+                                onClick={() => setActiveMessage(msg)}
+                                className="inline-flex items-center space-x-1 text-[10px] tracking-widest uppercase hover:underline text-black/75"
+                              >
+                                <Eye size={12} />
+                                <span>Read</span>
+                              </button>
+                              <button
+                                onClick={() => handleDeleteMessage(msg.id)}
+                                className="inline-flex items-center space-x-1 text-[10px] tracking-widest uppercase hover:underline text-red-900"
+                              >
+                                <Trash2 size={12} />
+                                <span>Archive</span>
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            )}
+
+          </div>
+        )}
+      </main>
+
+      {/* Message Reader Modal Popup */}
+      {activeMessage && (
+        <div 
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-6 animate-fade-in"
+          onClick={() => setActiveMessage(null)}
+        >
+          <div 
+            className="bg-[#C5BBB3] border border-black/10 shadow-2xl p-8 sm:p-10 w-full max-w-lg space-y-6 text-black relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button 
+              onClick={() => setActiveMessage(null)}
+              className="absolute top-6 right-6 p-1 text-black/60 hover:text-black transition-colors"
+            >
+              <XCircle size={20} />
+            </button>
+
+            <div className="space-y-1">
+              <span className="block font-sans text-[9px] tracking-[0.3em] text-black/50 uppercase">INQUIRY DETAIL</span>
+              <h3 className="font-serif text-2xl font-light uppercase tracking-widest">{activeMessage.name}</h3>
+              <p className="text-[10px] tracking-wide text-black/50">{new Date(activeMessage.date).toLocaleString()}</p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 border-t border-b border-black/10 py-4 font-sans text-xs">
+              <div>
+                <span className="block text-black/50 text-[9px] tracking-wider uppercase mb-1">Email Address</span>
+                <a href={`mailto:${activeMessage.email}`} className="hover:underline font-semibold">{activeMessage.email}</a>
+              </div>
+              <div>
+                <span className="block text-black/50 text-[9px] tracking-wider uppercase mb-1">Phone Line</span>
+                <span className="font-semibold">{activeMessage.phone || 'Not Provided'}</span>
+              </div>
+              <div className="col-span-2 pt-2">
+                <span className="block text-black/50 text-[9px] tracking-wider uppercase mb-1">Category Selected</span>
+                <span className="font-serif italic font-medium text-sm text-black">{activeMessage.event}</span>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <span className="block text-black/50 font-sans text-[9px] tracking-wider uppercase">Vision & Notes</span>
+              <p className="font-sans text-sm text-black/85 leading-relaxed bg-black/2.5 p-4 border border-black/5 font-light whitespace-pre-line">
+                {activeMessage.message}
+              </p>
+            </div>
+
+            <div className="flex gap-4">
+              <a
+                href={`mailto:${activeMessage.email}?subject=Inquiry Response: SwK Event Planner`}
+                className="flex-1 text-center bg-black text-white hover:bg-neutral-900 border border-black hover:bg-transparent hover:text-black py-3 px-6 text-xs tracking-widest uppercase transition-all font-semibold"
+              >
+                Draft Response Email
+              </a>
+              <button
+                onClick={() => handleDeleteMessage(activeMessage.id)}
+                className="bg-transparent border border-red-900/30 text-red-950 hover:bg-red-900 hover:text-white py-3 px-6 text-xs tracking-widest uppercase transition-all"
+              >
+                Archive
+              </button>
+            </div>
+
+          </div>
+        </div>
+      )}
+
+    </div>
+  );
+}
