@@ -72,7 +72,7 @@ export default function Navbar() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 flex justify-between items-center">
         {/* Brand Logo */}
         <Link href="/" className="group flex items-center select-none">
-          <span className="relative block h-8 sm:h-9 w-[52px] sm:w-[60px]">
+          <span className="relative block h-10 sm:h-12 w-[64px] sm:w-[84px]">
             {/* Both variants stacked; cross-fade on scroll */}
             <img
               src="/swk-icon-white.png"
@@ -91,7 +91,7 @@ export default function Navbar() {
             />
           </span>
           <span
-            className={`font-sans text-[8px] tracking-[0.35em] ml-3 transition-colors duration-500 uppercase font-medium ${
+            className={`font-sans text-[10px] tracking-[0.35em] ml-3 transition-colors duration-500 uppercase font-medium ${
               solid
                 ? 'text-black/65 group-hover:text-black'
                 : 'text-white/80 group-hover:text-white'

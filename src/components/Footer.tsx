@@ -71,7 +71,7 @@ export default function Footer() {
                 className="h-12 w-auto object-contain"
               />
               <span className="font-sans text-[10px] tracking-[0.35em] text-white/80 uppercase font-medium">
-                Event Planner
+                Event <br /> Planner
               </span>
             </Link>
             <p className="text-xs font-light leading-relaxed text-white/50 max-w-xs">
