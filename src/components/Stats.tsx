@@ -67,10 +67,13 @@ export default function Stats() {
 
   return (
     <section ref={sectionRef} className="bg-[#0A0A0A] text-white relative overflow-hidden">
-      {/* Faint oversized brand lettering */}
-      <div className="absolute -right-10 top-1/2 -translate-y-1/2 font-serif text-[16rem] font-bold text-white/[0.025] select-none pointer-events-none leading-none">
-        SwK
-      </div>
+      {/* Faded oversized brand mark */}
+      <img
+        src="/swk-icon-white.png"
+        alt=""
+        aria-hidden="true"
+        className="absolute -right-16 top-1/2 -translate-y-1/2 w-[22rem] sm:w-[28rem] max-w-none opacity-[0.06] select-none pointer-events-none"
+      />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-12 py-20 sm:py-28 relative z-10">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-14">
