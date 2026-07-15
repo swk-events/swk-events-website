@@ -62,7 +62,7 @@ export default function Contact({ events }: ContactProps) {
   };
 
   return (
-    <section id="contact" className="py-24 sm:py-32 bg-[#C5BBB3] border-t border-black/5">
+    <section id="contact" className="py-24 sm:py-32 bg-white border-t border-black/5">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
           
@@ -215,13 +215,13 @@ export default function Contact({ events }: ContactProps) {
                       onChange={(e) => setSelectedEventName(e.target.value)}
                       className="w-full bg-transparent border-b border-black/20 focus:border-black py-2 text-sm font-sans focus:outline-none text-black/80 cursor-pointer transition-colors"
                     >
-                      <option value="" className="bg-[#C5BBB3]">General Inquiry</option>
+                      <option value="" className="bg-white">General Inquiry</option>
                       {events.map((evt) => (
-                        <option key={evt.id} value={evt.title} className="bg-[#C5BBB3] text-black">
+                        <option key={evt.id} value={evt.title} className="bg-white text-black">
                           {evt.title}
                         </option>
                       ))}
-                      <option value="Other Gatherings" className="bg-[#C5BBB3] text-black">Other Premium Gathering</option>
+                      <option value="Other Gatherings" className="bg-white text-black">Other Premium Gathering</option>
                     </select>
                   </div>
                 </div>

@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="pt-20 bg-[#C5BBB3]">
+    <div className="pt-20 bg-white">
       <About />
     </div>
   );

@@ -283,7 +283,7 @@ export default function AdminDashboard() {
 
   if (!auth) {
     return (
-      <div className="min-h-screen bg-[#C5BBB3] flex items-center justify-center">
+      <div className="min-h-screen bg-white flex items-center justify-center">
         <span className="font-sans text-xs tracking-widest text-black/60 uppercase">
           Verifying Console Credentials...
         </span>
@@ -292,7 +292,7 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#C5BBB3] text-black font-sans pb-24">
+    <div className="min-h-screen bg-white text-black font-sans pb-24">
       {/* Top Banner Bar */}
       <header className="border-b border-black/10 bg-black/2.5 py-6">
         <div className="max-w-7xl mx-auto px-6 sm:px-12 flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
@@ -640,9 +640,9 @@ export default function AdminDashboard() {
                         onChange={(e) => setReviewRating(Number(e.target.value))}
                         className="w-full bg-transparent border-b border-black/20 focus:border-black py-2 text-sm focus:outline-none text-black cursor-pointer transition-colors"
                       >
-                        <option value={5} className="bg-[#C5BBB3]">5 Stars (Recommended)</option>
-                        <option value={4} className="bg-[#C5BBB3]">4 Stars</option>
-                        <option value={3} className="bg-[#C5BBB3]">3 Stars</option>
+                        <option value={5} className="bg-white">5 Stars (Recommended)</option>
+                        <option value={4} className="bg-white">4 Stars</option>
+                        <option value={3} className="bg-white">3 Stars</option>
                       </select>
                     </div>
 
@@ -786,7 +786,7 @@ export default function AdminDashboard() {
           onClick={() => setActiveMessage(null)}
         >
           <div 
-            className="bg-[#C5BBB3] border border-black/10 shadow-2xl p-8 sm:p-10 w-full max-w-lg space-y-6 text-black relative"
+            className="bg-white border border-black/10 shadow-2xl p-8 sm:p-10 w-full max-w-lg space-y-6 text-black relative"
             onClick={(e) => e.stopPropagation()}
           >
             <button 

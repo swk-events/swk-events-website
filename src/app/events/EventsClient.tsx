@@ -21,7 +21,7 @@ export default function EventsClient({ initialEvents }: EventsClientProps) {
   };
 
   return (
-    <div className="pt-20 bg-[#C5BBB3]">
+    <div className="pt-20 bg-white">
       <Events events={initialEvents} onInquire={handleInquireClick} />
       
       {/* Inquiry Modal */}

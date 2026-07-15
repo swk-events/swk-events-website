@@ -32,7 +32,7 @@ export default function RootLayout({
       lang="en"
       className={`${jakarta.variable} ${playfair.variable} h-full scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-[#C5BBB3] text-[#0A0A0A] font-sans antialiased">
+      <body className="min-h-full flex flex-col bg-white text-[#0A0A0A] font-sans antialiased">
         <Navbar />
         <main className="flex-grow flex flex-col">
           {children}

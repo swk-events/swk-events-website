@@ -37,7 +37,7 @@ export default function AdminLogin() {
   };
 
   return (
-    <main className="min-h-screen w-full bg-[#C5BBB3] flex flex-col justify-center items-center px-6 py-12">
+    <main className="min-h-screen w-full bg-white flex flex-col justify-center items-center px-6 py-12">
       
       {/* Home Link */}
       <Link 

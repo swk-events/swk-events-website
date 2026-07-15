@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function GalleryPage() {
   return (
-    <div className="pt-20 bg-[#C5BBB3]">
+    <div className="pt-20 bg-white">
       <Gallery />
     </div>
   );

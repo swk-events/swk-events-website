@@ -12,7 +12,7 @@ export default async function ReviewsPage() {
   const db = await readDb();
   
   return (
-    <div className="pt-20 bg-[#C5BBB3]">
+    <div className="pt-20 bg-white">
       <Reviews reviews={db.reviews} />
     </div>
   );

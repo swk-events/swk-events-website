@@ -91,7 +91,7 @@ export default function InquiryModal({ event, onClose, eventOptions }: InquiryMo
       onClose={handleClose}
       className="fixed inset-0 m-auto bg-transparent p-0 w-full max-w-lg overflow-visible backdrop:bg-black/60 backdrop:backdrop-blur-sm z-50 focus:outline-none"
     >
-      <div className="bg-[#C5BBB3] border border-black/10 shadow-2xl p-8 sm:p-10 relative text-black">
+      <div className="bg-white border border-black/10 shadow-2xl p-8 sm:p-10 relative text-black">
         {/* Close Button */}
         <button
           onClick={handleClose}
@@ -188,13 +188,13 @@ export default function InquiryModal({ event, onClose, eventOptions }: InquiryMo
                   onChange={(e) => setSelectedEventId(e.target.value)}
                   className="w-full bg-transparent border-b border-black/20 focus:border-black py-2 text-sm font-sans focus:outline-none text-black/90 cursor-pointer transition-colors"
                 >
-                  <option value="" disabled className="bg-[#C5BBB3]">Select an Event Type</option>
+                  <option value="" disabled className="bg-white">Select an Event Type</option>
                   {eventOptions.map((opt) => (
-                    <option key={opt.id} value={opt.id} className="bg-[#C5BBB3] text-black">
+                    <option key={opt.id} value={opt.id} className="bg-white text-black">
                       {opt.title}
                     </option>
                   ))}
-                  <option value="general" className="bg-[#C5BBB3] text-black">Other Premium Gathering</option>
+                  <option value="general" className="bg-white text-black">Other Premium Gathering</option>
                 </select>
               </div>
 

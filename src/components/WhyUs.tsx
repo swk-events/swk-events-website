@@ -34,7 +34,7 @@ const MARQUEE_WORDS = [
 
 export default function WhyUs() {
   return (
-    <section id="why-us" className="bg-[#C5BBB3] border-t border-black/5 overflow-hidden">
+    <section id="why-us" className="bg-white border-t border-black/5 overflow-hidden">
       {/* Identity marquee band */}
       <div className="py-10 border-b border-black/10 select-none" aria-hidden="true">
         <div className="flex whitespace-nowrap animate-marquee w-max">
@@ -74,7 +74,7 @@ export default function WhyUs() {
           {PILLARS.map((pillar, index) => {
             const Icon = pillar.icon;
             return (
-              <Reveal key={pillar.title} delay={index * 100} className="bg-[#C5BBB3]">
+              <Reveal key={pillar.title} delay={index * 100} className="bg-white">
                 <div className="group h-full p-8 sm:p-10 hover:bg-black transition-colors duration-500 flex flex-col gap-6 min-h-[280px]">
                   <Icon
                     size={26}

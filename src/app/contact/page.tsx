@@ -12,7 +12,7 @@ export default async function ContactPage() {
   const db = await readDb();
   
   return (
-    <div className="pt-20 bg-[#C5BBB3]">
+    <div className="pt-20 bg-white">
       <Contact events={db.events} />
     </div>
   );

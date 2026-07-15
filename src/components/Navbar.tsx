@@ -52,7 +52,7 @@ export default function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         solid
-          ? 'bg-[#C5BBB3]/90 backdrop-blur-md border-b border-black/5 py-4'
+          ? 'bg-white/90 backdrop-blur-md border-b border-black/5 py-4'
           : 'bg-transparent py-6'
       }`}
     >
@@ -148,7 +148,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer Menu */}
       <div
-        className={`md:hidden fixed inset-0 top-[60px] z-40 bg-[#C5BBB3] transition-all duration-300 flex flex-col justify-center items-center ${
+        className={`md:hidden fixed inset-0 top-[60px] z-40 bg-white transition-all duration-300 flex flex-col justify-center items-center ${
           isOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'
         }`}
       >
