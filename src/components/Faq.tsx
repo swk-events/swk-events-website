@@ -41,7 +41,7 @@ export default function Faq() {
                 <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
                   08 / QUESTIONS
                 </span>
-                <h2 className="font-serif text-3xl sm:text-5xl font-light text-black uppercase leading-tight">
+                <h2 className="font-serif text-3xl sm:text-5xl font-bold text-black uppercase leading-tight">
                   Before <br className="hidden lg:block" />
                   You Ask
                 </h2>

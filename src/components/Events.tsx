@@ -19,7 +19,7 @@ export default function Events({ events, onInquire }: EventsProps) {
           <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
             04 / PORTFOLIO
           </span>
-          <h2 className="font-serif text-3xl sm:text-5xl font-light text-black uppercase">
+          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-black uppercase">
             Our Curated Offerings
           </h2>
           <p className="font-sans text-xs tracking-widest text-black/60 max-w-xl uppercase font-light leading-relaxed mx-auto lg:mx-0">
@@ -70,7 +70,7 @@ export default function Events({ events, onInquire }: EventsProps) {
                     CATEGORY 0{index + 1}
                   </span>
                   
-                  <h3 className="font-serif text-2xl sm:text-3xl font-light text-black uppercase tracking-wide">
+                  <h3 className="font-serif text-2xl sm:text-3xl font-bold text-black uppercase tracking-wide">
                     {event.title}
                   </h3>
                   

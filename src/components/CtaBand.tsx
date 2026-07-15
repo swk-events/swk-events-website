@@ -27,7 +27,7 @@ export default function CtaBand() {
           </span>
         </Reveal>
         <Reveal delay={120}>
-          <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-light uppercase leading-[1.15] max-w-4xl mx-auto">
+          <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold uppercase leading-[1.15] max-w-4xl mx-auto">
             Let&apos;s Craft Your Next
             <span className="italic normal-case font-serif"> unforgettable </span>
             Experience

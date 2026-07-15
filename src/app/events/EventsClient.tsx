@@ -24,7 +24,7 @@ export default function EventsClient({ initialEvents }: EventsClientProps) {
               <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase mb-4">
                 THE PORTFOLIO
               </span>
-              <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-light text-black uppercase leading-[1.05]">
+              <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-black uppercase leading-[1.05]">
                 Curated <br />
                 <span className="italic normal-case">Offerings</span>
               </h1>
@@ -77,7 +77,7 @@ export default function EventsClient({ initialEvents }: EventsClientProps) {
                       <span className="block font-sans text-[10px] tracking-[0.3em] text-white/60 uppercase mb-2">
                         SIGNATURE OFFERING
                       </span>
-                      <h2 className="font-serif text-2xl sm:text-4xl font-light text-white uppercase tracking-wide leading-tight">
+                      <h2 className="font-serif text-2xl sm:text-4xl font-bold text-white uppercase tracking-wide leading-tight">
                         {event.title}
                       </h2>
                     </div>
@@ -150,7 +150,7 @@ export default function EventsClient({ initialEvents }: EventsClientProps) {
             <span className="block font-sans text-xs tracking-[0.35em] text-white/50 uppercase mb-6">
               BEYOND THE PORTFOLIO
             </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-light uppercase leading-tight max-w-3xl mx-auto">
+            <h2 className="font-serif text-3xl sm:text-5xl font-bold uppercase leading-tight max-w-3xl mx-auto">
               Don&apos;t see your <span className="italic normal-case">occasion?</span>
             </h2>
             <p className="font-sans text-xs sm:text-sm tracking-widest text-white/60 uppercase font-light mt-6 max-w-xl mx-auto leading-relaxed">

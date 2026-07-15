@@ -61,7 +61,7 @@ export default function Contact({ events }: ContactProps) {
               <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
                 09 / INQUIRE
               </span>
-              <h2 className="font-serif text-3xl sm:text-5xl font-light text-black uppercase leading-tight">
+              <h2 className="font-serif text-3xl sm:text-5xl font-bold text-black uppercase leading-tight">
                 Initiate <br />
                 Your Vision
               </h2>
@@ -122,7 +122,7 @@ export default function Contact({ events }: ContactProps) {
                 <div className="w-16 h-16 rounded-full border border-black bg-black text-white flex items-center justify-center">
                   <Check size={28} />
                 </div>
-                <h3 className="font-serif text-2xl font-light uppercase tracking-widest text-black">
+                <h3 className="font-serif text-2xl font-bold uppercase tracking-widest text-black">
                   Submission Successful
                 </h3>
                 <p className="font-sans text-sm font-light text-black/70 max-w-sm leading-relaxed">

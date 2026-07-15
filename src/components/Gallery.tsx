@@ -113,7 +113,7 @@ export default function Gallery() {
           <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
             06 / GALLERY
           </span>
-          <h2 className="font-serif text-3xl sm:text-5xl font-light text-black uppercase">
+          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-black uppercase">
             Visual Narratives
           </h2>
           <p className="font-sans text-xs tracking-widest text-black/60 max-w-xl uppercase font-light leading-relaxed mx-auto lg:mx-0">
@@ -142,7 +142,7 @@ export default function Gallery() {
                 <span className="font-sans text-[9px] tracking-[0.3em] text-white/70 uppercase mb-2">
                   {item.category}
                 </span>
-                <h4 className="font-serif text-lg text-white font-light uppercase tracking-wider">
+                <h4 className="font-serif text-lg text-white font-bold uppercase tracking-wider">
                   {item.title}
                 </h4>
               </div>
@@ -197,7 +197,7 @@ export default function Gallery() {
               <span className="font-sans text-[10px] tracking-[0.3em] text-white/60 uppercase">
                 {GALLERY_ITEMS[lightboxIndex].category}
               </span>
-              <h3 className="font-serif text-lg text-white font-light tracking-wide uppercase">
+              <h3 className="font-serif text-lg text-white font-bold tracking-wide uppercase">
                 {GALLERY_ITEMS[lightboxIndex].title}
               </h3>
             </div>

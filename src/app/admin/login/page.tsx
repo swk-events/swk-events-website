@@ -80,7 +80,7 @@ export default function AdminLogin() {
             alt="SwK Event Planner"
             className="h-20 w-auto object-contain mx-auto"
           />
-          <h1 className="font-serif text-3xl font-light text-black tracking-widest uppercase">CONSOLE</h1>
+          <h1 className="font-serif text-3xl font-bold text-black tracking-widest uppercase">CONSOLE</h1>
         </div>
 
         {error && (

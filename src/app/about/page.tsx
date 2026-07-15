@@ -87,7 +87,7 @@ export default function AboutPage() {
           <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase mb-4">
             THE STUDIO
           </span>
-          <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-light text-black uppercase leading-[1.05] max-w-4xl">
+          <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-black uppercase leading-[1.05] max-w-4xl">
             Architects of <span className="italic normal-case">unforgettable</span> occasions
           </h1>
           <p className="font-sans text-sm text-black/70 font-light leading-relaxed max-w-2xl mt-8">
@@ -108,7 +108,7 @@ export default function AboutPage() {
                   <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
                     01 / OUR STORY
                   </span>
-                  <h2 className="font-serif text-3xl sm:text-5xl font-light text-black leading-tight uppercase">
+                  <h2 className="font-serif text-3xl sm:text-5xl font-bold text-black leading-tight uppercase">
                     Built on <br /> Execution
                   </h2>
                 </div>
@@ -190,7 +190,7 @@ export default function AboutPage() {
                   <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
                     02 / THE FOUNDER
                   </span>
-                  <h2 className="font-serif text-3xl sm:text-5xl font-light text-black leading-tight uppercase">
+                  <h2 className="font-serif text-3xl sm:text-5xl font-bold text-black leading-tight uppercase">
                     Led by <br /> Suzan Kouli
                   </h2>
                 </div>
@@ -226,7 +226,7 @@ export default function AboutPage() {
               <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
                 OUR MISSION
               </span>
-              <h3 className="font-serif text-2xl sm:text-3xl font-light text-black uppercase leading-snug">
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-black uppercase leading-snug">
                 Flawless delivery, every single time
               </h3>
               <p className="font-sans text-sm text-black/70 font-light leading-relaxed">
@@ -241,7 +241,7 @@ export default function AboutPage() {
               <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
                 OUR VISION
               </span>
-              <h3 className="font-serif text-2xl sm:text-3xl font-light text-black uppercase leading-snug">
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-black uppercase leading-snug">
                 The region&apos;s most trusted event partner
               </h3>
               <p className="font-sans text-sm text-black/70 font-light leading-relaxed">
@@ -260,7 +260,7 @@ export default function AboutPage() {
             <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
               03 / WHAT GUIDES US
             </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-light text-black uppercase">
+            <h2 className="font-serif text-3xl sm:text-5xl font-bold text-black uppercase">
               Our Values
             </h2>
           </div>
@@ -298,7 +298,7 @@ export default function AboutPage() {
                 <span className="block font-sans text-[10px] tracking-[0.25em] text-white/50 uppercase mb-2">
                   THE SIGNATURE PLEDGE
                 </span>
-                <h2 className="font-serif text-3xl sm:text-4xl font-light leading-tight uppercase tracking-wider">
+                <h2 className="font-serif text-3xl sm:text-4xl font-bold leading-tight uppercase tracking-wider">
                   Last Minute <br /> Promise
                 </h2>
               </div>
@@ -326,7 +326,7 @@ export default function AboutPage() {
             <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
               04 / THE JOURNEY
             </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-light text-black uppercase">
+            <h2 className="font-serif text-3xl sm:text-5xl font-bold text-black uppercase">
               How We Got Here
             </h2>
           </div>
@@ -354,7 +354,7 @@ export default function AboutPage() {
             <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
               05 / THE METHODOLOGY
             </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-light text-black uppercase">
+            <h2 className="font-serif text-3xl sm:text-5xl font-bold text-black uppercase">
               Our Process
             </h2>
             <p className="font-sans text-xs tracking-widest text-black/60 max-w-xl uppercase font-light leading-relaxed mx-auto lg:mx-0">
@@ -392,7 +392,7 @@ export default function AboutPage() {
           <span className="block font-sans text-xs tracking-[0.35em] text-black/50 uppercase mb-6">
             READY WHEN YOU ARE
           </span>
-          <h2 className="font-serif text-3xl sm:text-5xl font-light text-black uppercase leading-tight max-w-3xl mx-auto">
+          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-black uppercase leading-tight max-w-3xl mx-auto">
             Let&apos;s write your <span className="italic normal-case">next chapter</span> together
           </h2>
           <div className="mt-10">

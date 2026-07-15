@@ -21,7 +21,7 @@ export default function Reviews({ reviews }: ReviewsProps) {
           <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
             07 / TESTIMONIALS
           </span>
-          <h2 className="font-serif text-3xl sm:text-5xl font-light text-black uppercase">
+          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-black uppercase">
             Client Perspectives
           </h2>
           <p className="font-sans text-xs tracking-widest text-black/60 max-w-xl uppercase font-light leading-relaxed mx-auto lg:mx-0">

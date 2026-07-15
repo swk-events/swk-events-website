@@ -71,7 +71,7 @@ export default function Services() {
               <span className="block font-sans text-xs tracking-[0.3em] text-white/40 uppercase">
                 03 / WHAT WE CRAFT
               </span>
-              <h2 className="font-serif text-3xl sm:text-5xl font-light uppercase leading-tight">
+              <h2 className="font-serif text-3xl sm:text-5xl font-bold uppercase leading-tight">
                 Every Event Is <br className="hidden sm:block" />
                 A Masterpiece
               </h2>
@@ -106,7 +106,7 @@ export default function Services() {
                           {service.num}
                         </span>
                         <h3
-                          className={`font-serif text-xl sm:text-3xl font-light uppercase tracking-wide transition-all duration-500 ${
+                          className={`font-serif text-xl sm:text-3xl font-bold uppercase tracking-wide transition-all duration-500 ${
                             isActive ? 'text-white translate-x-2' : 'text-white/50'
                           }`}
                         >
@@ -169,7 +169,7 @@ export default function Services() {
                   <span className="block font-sans text-[10px] tracking-[0.3em] text-white/60 uppercase mb-2">
                     {SERVICES[activeIndex].num} — SIGNATURE SERVICE
                   </span>
-                  <h4 className="font-serif text-2xl text-white font-light uppercase tracking-wider">
+                  <h4 className="font-serif text-2xl text-white font-bold uppercase tracking-wider">
                     {SERVICES[activeIndex].title}
                   </h4>
                 </div>

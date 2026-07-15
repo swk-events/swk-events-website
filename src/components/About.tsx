@@ -44,7 +44,7 @@ export default function About() {
               <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
                 01 / THE STUDIO
               </span>
-              <h2 className="font-serif text-3xl sm:text-5xl font-light text-black leading-tight uppercase">
+              <h2 className="font-serif text-3xl sm:text-5xl font-bold text-black leading-tight uppercase">
                 About <br />
                 SwK Events
               </h2>
@@ -126,7 +126,7 @@ export default function About() {
               <span className="block font-sans text-[10px] tracking-[0.25em] text-black/55 uppercase mb-2">
                 THE SIGNATURE PLEDGE
               </span>
-              <h3 className="font-serif text-3xl sm:text-4xl font-light text-black leading-tight uppercase tracking-wider">
+              <h3 className="font-serif text-3xl sm:text-4xl font-bold text-black leading-tight uppercase tracking-wider">
                 Last Minute <br />
                 Promise
               </h3>
@@ -158,7 +158,7 @@ export default function About() {
           <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
             02 / THE METHODOLOGY
           </span>
-          <h2 className="font-serif text-3xl sm:text-5xl font-light text-black uppercase">
+          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-black uppercase">
             Our Process
           </h2>
           <p className="font-sans text-xs tracking-widest text-black/60 max-w-xl uppercase font-light leading-relaxed mx-auto lg:mx-0">

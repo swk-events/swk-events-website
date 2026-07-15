@@ -140,7 +140,7 @@ export default function GalleryClient() {
               <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase mb-4">
                 THE ARCHIVE
               </span>
-              <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-light text-black uppercase leading-[1.05]">
+              <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-black uppercase leading-[1.05]">
                 Visual <br />
                 <span className="italic normal-case">Narratives</span>
               </h1>
@@ -194,7 +194,7 @@ export default function GalleryClient() {
                   <span className="font-sans text-[9px] tracking-[0.3em] text-white/70 uppercase mb-2 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
                     {item.category}
                   </span>
-                  <h2 className="font-serif text-lg text-white font-light uppercase tracking-wider translate-y-2 group-hover:translate-y-0 transition-transform duration-500 delay-75">
+                  <h2 className="font-serif text-lg text-white font-bold uppercase tracking-wider translate-y-2 group-hover:translate-y-0 transition-transform duration-500 delay-75">
                     {item.title}
                   </h2>
                 </figcaption>
@@ -227,7 +227,7 @@ export default function GalleryClient() {
             <span className="block font-sans text-xs tracking-[0.35em] text-white/50 uppercase mb-6">
               YOUR EVENT, OUR NEXT FRAME
             </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-light uppercase leading-tight max-w-3xl mx-auto">
+            <h2 className="font-serif text-3xl sm:text-5xl font-bold uppercase leading-tight max-w-3xl mx-auto">
               Picture your occasion <span className="italic normal-case">here</span>
             </h2>
             <div className="mt-10">
@@ -289,7 +289,7 @@ export default function GalleryClient() {
               <span className="font-sans text-[10px] tracking-[0.3em] text-white/60 uppercase">
                 {visibleItems[lightboxIndex].category}
               </span>
-              <h3 className="font-serif text-lg text-white font-light tracking-wide uppercase">
+              <h3 className="font-serif text-lg text-white font-bold tracking-wide uppercase">
                 {visibleItems[lightboxIndex].title}
               </h3>
               <span className="block font-serif text-sm text-white/40 pt-1">

@@ -95,7 +95,7 @@ export default function InquiryModal({ event, onClose, eventOptions }: InquiryMo
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full border border-black bg-black text-white mx-auto">
               <Check size={28} />
             </div>
-            <h3 className="font-serif text-2xl font-light uppercase tracking-widest">Inquiry Received</h3>
+            <h3 className="font-serif text-2xl font-bold uppercase tracking-widest">Inquiry Received</h3>
             <p className="font-sans text-xs tracking-wider text-black/70 max-w-xs mx-auto leading-relaxed">
               Thank you for contacting SwK Event Planner. An events director will review your details and contact you shortly.
             </p>
@@ -106,7 +106,7 @@ export default function InquiryModal({ event, onClose, eventOptions }: InquiryMo
               <span className="block font-sans text-[10px] tracking-[0.3em] text-black/50 uppercase">
                 INQUIRY FORM
               </span>
-              <h3 className="font-serif text-2xl font-light uppercase tracking-widest">
+              <h3 className="font-serif text-2xl font-bold uppercase tracking-widest">
                 Request a Consultation
               </h3>
             </div>

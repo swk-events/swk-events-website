@@ -412,7 +412,7 @@ export default function AdminDashboard() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
                 {/* Form to add or edit */}
                 <div id="banner-form-top" className="lg:col-span-5 border border-black/10 p-8 bg-black/2.5">
-                  <h3 className="font-serif text-xl font-light uppercase tracking-wider mb-6">
+                  <h3 className="font-serif text-xl font-bold uppercase tracking-wider mb-6">
                     {editBannerId ? 'Edit Slider Item' : 'Add Slider Medium'}
                   </h3>
                   <form onSubmit={handleSaveBanner} className="space-y-5">
@@ -508,7 +508,7 @@ export default function AdminDashboard() {
 
                 {/* List banners */}
                 <div className="lg:col-span-7 space-y-6">
-                  <h3 className="font-serif text-xl font-light uppercase tracking-wider">Active Slider Items ({banners.length})</h3>
+                  <h3 className="font-serif text-xl font-bold uppercase tracking-wider">Active Slider Items ({banners.length})</h3>
                   {banners.length === 0 ? (
                     <p className="text-sm font-light text-black/40">No slider banners created.</p>
                   ) : (
@@ -560,7 +560,7 @@ export default function AdminDashboard() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
                 {/* Event Form */}
                 <div id="event-form-top" className="lg:col-span-5 border border-black/10 p-8 bg-black/2.5">
-                  <h3 className="font-serif text-xl font-light uppercase tracking-wider mb-6">
+                  <h3 className="font-serif text-xl font-bold uppercase tracking-wider mb-6">
                     {editEventId ? 'Edit Offering Record' : 'Create Event Offering'}
                   </h3>
                   
@@ -653,7 +653,7 @@ export default function AdminDashboard() {
 
                 {/* Event Directory */}
                 <div className="lg:col-span-7 space-y-6">
-                  <h3 className="font-serif text-xl font-light uppercase tracking-wider">Directory Items ({events.length})</h3>
+                  <h3 className="font-serif text-xl font-bold uppercase tracking-wider">Directory Items ({events.length})</h3>
                   {events.length === 0 ? (
                     <p className="text-sm font-light text-black/40">No event records created.</p>
                   ) : (
@@ -703,7 +703,7 @@ export default function AdminDashboard() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
                 {/* Form to add testimonial */}
                 <div className="lg:col-span-5 border border-black/10 p-8 bg-black/2.5">
-                  <h3 className="font-serif text-xl font-light uppercase tracking-wider mb-6">Catalog Testimonial</h3>
+                  <h3 className="font-serif text-xl font-bold uppercase tracking-wider mb-6">Catalog Testimonial</h3>
                   <form onSubmit={handleAddReview} className="space-y-5">
                     <div>
                       <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Corporate Sponsor / Company Name *</label>
@@ -753,7 +753,7 @@ export default function AdminDashboard() {
 
                 {/* List testimonials */}
                 <div className="lg:col-span-7 space-y-6">
-                  <h3 className="font-serif text-xl font-light uppercase tracking-wider">Testimonials Log ({reviews.length})</h3>
+                  <h3 className="font-serif text-xl font-bold uppercase tracking-wider">Testimonials Log ({reviews.length})</h3>
                   {reviews.length === 0 ? (
                     <p className="text-sm font-light text-black/40">No testimonials cataloged.</p>
                   ) : (
@@ -807,7 +807,7 @@ export default function AdminDashboard() {
             {/* TAB: INQUIRIES LOG */}
             {activeTab === 'inquiries' && (
               <div className="space-y-6">
-                <h3 className="font-serif text-xl font-light uppercase tracking-wider">Client Inquiry Logs ({messages.length})</h3>
+                <h3 className="font-serif text-xl font-bold uppercase tracking-wider">Client Inquiry Logs ({messages.length})</h3>
                 {messages.length === 0 ? (
                   <p className="text-sm font-light text-black/40">No inquiries logged in the system.</p>
                 ) : (
@@ -882,7 +882,7 @@ export default function AdminDashboard() {
 
             <div className="space-y-1">
               <span className="block font-sans text-[9px] tracking-[0.3em] text-black/50 uppercase">INQUIRY DETAIL</span>
-              <h3 className="font-serif text-2xl font-light uppercase tracking-widest">{activeMessage.name}</h3>
+              <h3 className="font-serif text-2xl font-bold uppercase tracking-widest">{activeMessage.name}</h3>
               <p className="text-[10px] tracking-wide text-black/50">{new Date(activeMessage.date).toLocaleString()}</p>
             </div>
 

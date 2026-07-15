@@ -100,7 +100,7 @@ export default function Hero({ initialBanners }: HeroProps) {
                 </span>
                 
                 <h1 
-                  className={`text-white font-serif text-4xl sm:text-6xl md:text-7xl font-light tracking-wider leading-[1.1] transition-all duration-1000 delay-500 uppercase ${
+                  className={`text-white font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-wider leading-[1.1] transition-all duration-1000 delay-500 uppercase ${
                     isActive ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                   }`}
                 >
