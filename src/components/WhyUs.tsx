@@ -69,12 +69,17 @@ export default function WhyUs() {
           </div>
         </Reveal>
 
-        {/* Pillars grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-black/10 border border-black/10">
+        {/* Pillars grid — every card has its own 1px border; the -mt/-ml offsets
+            overlap shared edges so adjacent borders don't double to 2px */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 pt-px pl-px">
           {PILLARS.map((pillar, index) => {
             const Icon = pillar.icon;
             return (
-              <Reveal key={pillar.title} delay={index * 100} className="bg-white">
+              <Reveal
+                key={pillar.title}
+                delay={index * 100}
+                className="bg-white border border-black/15 -mt-px -ml-px"
+              >
                 <div className="group h-full p-8 sm:p-10 hover:bg-black transition-colors duration-500 flex flex-col gap-6 min-h-[280px]">
                   <Icon
                     size={26}
