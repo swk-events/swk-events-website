@@ -38,6 +38,13 @@ export default function Hero({ initialBanners }: HeroProps) {
     }
   };
 
+  const scrollToServices = () => {
+    const el = document.getElementById('services') || document.getElementById('events');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   if (!banners || banners.length === 0) {
     return (
       <section id="home" className="relative h-screen w-full flex items-center justify-center bg-black text-white">
@@ -106,16 +113,29 @@ export default function Hero({ initialBanners }: HeroProps) {
                   {banner.title}
                 </h1>
                 
+                {/* Thin divider accent */}
+                <div
+                  className={`mx-auto h-[1px] bg-white/40 transition-all duration-1000 delay-600 ${
+                    isActive ? 'w-24 opacity-100' : 'w-0 opacity-0'
+                  }`}
+                />
+
                 <div 
-                  className={`pt-6 transition-all duration-1000 delay-700 ${
+                  className={`pt-6 flex flex-col sm:flex-row items-center justify-center gap-4 transition-all duration-1000 delay-700 ${
                     isActive ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                   }`}
                 >
                   <button
                     onClick={scrollToContact}
-                    className="bg-black text-white text-xs font-sans tracking-[0.25em] font-semibold py-4 px-8 border border-white/20 hover:bg-white hover:text-black hover:border-white transition-all duration-300 shadow-xl"
+                    className="w-full sm:w-auto bg-white text-black text-xs font-sans tracking-[0.25em] font-semibold py-4 px-8 border border-white hover:bg-transparent hover:text-white transition-all duration-300 shadow-xl uppercase"
                   >
-                    EXPLORE OUR SERVICES
+                    Start Your Event Journey
+                  </button>
+                  <button
+                    onClick={scrollToServices}
+                    className="w-full sm:w-auto bg-transparent text-white text-xs font-sans tracking-[0.25em] font-semibold py-4 px-8 border border-white/30 hover:border-white hover:bg-white/10 transition-all duration-300 uppercase"
+                  >
+                    View Our Work
                   </button>
                 </div>
               </div>
@@ -156,8 +176,31 @@ export default function Hero({ initialBanners }: HeroProps) {
               />
             ))}
           </div>
+
+          {/* Slide Counter */}
+          <div className="hidden sm:flex absolute bottom-10 right-10 z-30 items-baseline font-serif text-white select-none">
+            <span className="text-2xl font-light">
+              {String(activeIndex + 1).padStart(2, '0')}
+            </span>
+            <span className="mx-2 text-white/40 text-sm">/</span>
+            <span className="text-sm text-white/40">
+              {String(banners.length).padStart(2, '0')}
+            </span>
+          </div>
         </>
       )}
+
+      {/* Scroll-down hint */}
+      <button
+        onClick={scrollToServices}
+        className="hidden sm:flex absolute bottom-10 left-10 z-30 flex-col items-center gap-3 text-white/70 hover:text-white transition-colors group"
+        aria-label="Scroll down"
+      >
+        <span className="font-sans text-[9px] tracking-[0.35em] uppercase [writing-mode:vertical-lr]">
+          Scroll
+        </span>
+        <span className="block w-[1px] h-10 bg-white/50 animate-scroll-hint" />
+      </button>
     </section>
   );
 }

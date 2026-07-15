@@ -16,7 +16,7 @@ export default function Events({ events, onInquire }: EventsProps) {
         {/* Section Header */}
         <div className="space-y-4 mb-20 text-center lg:text-left">
           <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
-            02 / PORTFOLIO
+            04 / PORTFOLIO
           </span>
           <h2 className="font-serif text-3xl sm:text-5xl font-light text-black uppercase">
             Our Curated Offerings

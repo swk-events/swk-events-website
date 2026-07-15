@@ -19,7 +19,7 @@ export default function Reviews({ reviews }: ReviewsProps) {
         {/* Section Header */}
         <div className="space-y-4 mb-20 text-center lg:text-left">
           <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
-            04 / TESTIMONIALS
+            07 / TESTIMONIALS
           </span>
           <h2 className="font-serif text-3xl sm:text-5xl font-light text-black uppercase">
             Client Perspectives

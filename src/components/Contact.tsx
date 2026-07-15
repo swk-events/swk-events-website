@@ -70,7 +70,7 @@ export default function Contact({ events }: ContactProps) {
           <div className="lg:col-span-5 space-y-12">
             <div className="space-y-4">
               <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
-                05 / INQUIRE
+                09 / INQUIRE
               </span>
               <h2 className="font-serif text-3xl sm:text-5xl font-light text-black uppercase leading-tight">
                 Initiate <br />
