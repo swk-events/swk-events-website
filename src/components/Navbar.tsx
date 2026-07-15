@@ -139,29 +139,55 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer Menu — full screen, painted below the header row (z-0 vs z-10)
-          so the logo and close button stay visible on top of the white background */}
+      {/* Backdrop — dims the page behind the dropdown, tap to close */}
+      {isOpen && (
+        <div
+          className="md:hidden fixed inset-0 -z-10 h-dvh bg-black/40"
+          onClick={() => setIsOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Mobile Dropdown Menu — compact panel under the header */}
       <div
-        className={`md:hidden fixed inset-0 z-0 h-dvh bg-white transition-all duration-300 flex flex-col overflow-y-auto ${
-          isOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'
+        className={`md:hidden absolute top-full left-0 right-0 z-0 bg-white border-b border-black/10 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.18)] transition-all duration-300 ${
+          isOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-3 pointer-events-none'
         }`}
       >
-        <div className="m-auto flex flex-col items-center space-y-8 text-center py-24">
-          {navItems.map((item) => {
+        <div className="px-6 pt-1 pb-5">
+          {navItems.map((item, index) => {
             const active = isActive(item.href);
             return (
               <Link
                 key={item.name}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
-                className={`font-serif text-2xl tracking-[0.1em] transition-colors ${
-                  active ? 'text-black font-semibold underline underline-offset-8 decoration-1' : 'text-black/75 hover:text-black'
-                }`}
+                className="group flex items-center justify-between py-3 border-b border-black/5"
               >
-                {item.name}
+                <span className="flex items-baseline gap-3">
+                  <span className="font-sans text-[9px] tracking-[0.2em] text-black/35">
+                    0{index + 1}
+                  </span>
+                  <span
+                    className={`font-serif text-lg tracking-[0.08em] transition-colors ${
+                      active ? 'text-black font-semibold' : 'text-black/70 group-hover:text-black'
+                    }`}
+                  >
+                    {item.name}
+                  </span>
+                </span>
+                {active && <span className="w-1.5 h-1.5 rounded-full bg-black" aria-hidden="true" />}
               </Link>
             );
           })}
+
+          <Link
+            href="/contact"
+            onClick={() => setIsOpen(false)}
+            className="mt-5 block text-center bg-black text-white text-[10px] font-sans tracking-[0.25em] font-semibold py-3.5 uppercase border border-black active:bg-white active:text-black transition-colors"
+          >
+            Start Your Event Journey
+          </Link>
         </div>
       </div>
     </nav>
