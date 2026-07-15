@@ -56,57 +56,55 @@ function byCreatedAtAsc<T extends { createdAt?: number }>(a: T, b: T) {
   return (a.createdAt ?? 0) - (b.createdAt ?? 0);
 }
 
-async function fetchCollection<T>(name: string): Promise<T[]> {
+/** Convert Firestore Timestamps to millis so data can cross the server/client boundary. */
+function toPlain(value: unknown): unknown {
+  if (value && typeof value === 'object') {
+    if (typeof (value as { toMillis?: unknown }).toMillis === 'function') {
+      return (value as { toMillis: () => number }).toMillis();
+    }
+    if (Array.isArray(value)) return value.map(toPlain);
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, toPlain(v)]));
+  }
+  return value;
+}
+
+async function fetchCollection<T>(name: string, requiredField: string): Promise<T[]> {
   const db = getDb();
   if (!db) return [];
   const snapshot = await getDocs(collection(db, name));
-  return snapshot.docs.map((d) => ({ id: d.id, ...d.data() })) as T[];
+  return snapshot.docs
+    // The Firebase project is shared with another app; skip documents that
+    // don't have this site's shape.
+    .filter((d) => d.data()[requiredField] !== undefined)
+    .map((d) => ({ id: d.id, ...(toPlain(d.data()) as object) })) as T[];
 }
 
 /**
  * Reads all public site content from Firestore.
- * Falls back to the legacy local JSON file while Firebase env vars are not configured,
- * so the site keeps working during setup.
+ * Only the publicly readable collections are fetched here; inquiries are
+ * admin-only (protected by security rules) and are loaded client-side in the
+ * admin console via listInquiries().
  */
 export async function readDb(): Promise<Database> {
   if (!isFirebaseConfigured) {
-    return readLegacyJsonDb();
+    console.error('[db] Firebase is not configured — set NEXT_PUBLIC_FIREBASE_* in .env.local');
+    return EMPTY_DB;
   }
 
   try {
-    const [banners, events, reviews, messages] = await Promise.all([
-      fetchCollection<Banner>('banners'),
-      fetchCollection<EventOffer>('events'),
-      fetchCollection<Review>('reviews'),
-      fetchCollection<MessageInquiry>('inquiries'),
+    const [banners, events, reviews] = await Promise.all([
+      fetchCollection<Banner>('banners', 'url'),
+      fetchCollection<EventOffer>('events', 'title'),
+      fetchCollection<Review>('reviews', 'company'),
     ]);
 
     banners.sort(byCreatedAtAsc);
     events.sort(byCreatedAtAsc);
     reviews.sort(byCreatedAtAsc);
-    messages.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
-    return { banners, events, reviews, messages };
+    return { banners, events, reviews, messages: [] };
   } catch (error) {
-    console.error('Error reading from Firestore:', error);
-    return EMPTY_DB;
-  }
-}
-
-/** Legacy file-based storage, used only before Firebase is configured. */
-async function readLegacyJsonDb(): Promise<Database> {
-  try {
-    const [{ default: fs }, { default: path }] = await Promise.all([
-      import('fs/promises'),
-      import('path'),
-    ]);
-    const filePath = path.join(process.cwd(), 'src/data/db.json');
-    const data = await fs.readFile(filePath, 'utf-8');
-    console.warn(
-      '[db] Firebase is not configured (missing NEXT_PUBLIC_FIREBASE_* env vars) — serving content from src/data/db.json.'
-    );
-    return JSON.parse(data);
-  } catch {
+    console.error('[db] Error reading from Firestore:', error);
     return EMPTY_DB;
   }
 }

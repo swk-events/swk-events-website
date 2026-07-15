@@ -29,9 +29,13 @@ function byCreatedAtAsc<T extends { createdAt?: number }>(a: T, b: T) {
   return (a.createdAt ?? 0) - (b.createdAt ?? 0);
 }
 
-async function listCollection<T>(name: string): Promise<T[]> {
+async function listCollection<T>(name: string, requiredField: string): Promise<T[]> {
   const snapshot = await getDocs(collection(requireDb(), name));
-  return snapshot.docs.map((d) => ({ id: d.id, ...d.data() })) as T[];
+  return snapshot.docs
+    // The Firebase project is shared with another app; only surface documents
+    // that match this site's shape so we never show or delete foreign data.
+    .filter((d) => d.data()[requiredField] !== undefined)
+    .map((d) => ({ id: d.id, ...d.data() })) as T[];
 }
 
 /* ---------- Storage ---------- */
@@ -51,7 +55,7 @@ export async function uploadMedia(file: File, folder: 'banners' | 'events'): Pro
 /* ---------- Banners ---------- */
 
 export async function listBanners(): Promise<Banner[]> {
-  const banners = await listCollection<Banner>('banners');
+  const banners = await listCollection<Banner>('banners', 'url');
   return banners.sort(byCreatedAtAsc);
 }
 
@@ -66,7 +70,7 @@ export async function deleteBanner(id: string): Promise<void> {
 /* ---------- Events ---------- */
 
 export async function listEvents(): Promise<EventOffer[]> {
-  const events = await listCollection<EventOffer>('events');
+  const events = await listCollection<EventOffer>('events', 'title');
   return events.sort(byCreatedAtAsc);
 }
 
@@ -85,7 +89,7 @@ export async function deleteEvent(id: string): Promise<void> {
 /* ---------- Reviews ---------- */
 
 export async function listReviews(): Promise<Review[]> {
-  const reviews = await listCollection<Review>('reviews');
+  const reviews = await listCollection<Review>('reviews', 'company');
   return reviews.sort(byCreatedAtAsc);
 }
 
@@ -104,7 +108,7 @@ export async function deleteReview(id: string): Promise<void> {
 /* ---------- Inquiries ---------- */
 
 export async function listInquiries(): Promise<MessageInquiry[]> {
-  const inquiries = await listCollection<MessageInquiry>('inquiries');
+  const inquiries = await listCollection<MessageInquiry>('inquiries', 'message');
   return inquiries.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 }
 
