@@ -56,7 +56,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: '7',
-    url: 'https://images.unsplash.com/photo-1505232458729-26417ff63bc0?auto=format&fit=crop&w=800&q=80',
+    url: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80',
     category: 'DESIGN',
     aspect: 'aspect-[3/4]',
     title: 'Al Fresco Table Settings'
