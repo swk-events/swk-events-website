@@ -85,7 +85,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${cormorant.variable} h-full scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-white text-[#0A0A0A] font-sans antialiased">
+      <body className="min-h-full flex flex-col bg-background text-[#0A0A0A] font-sans antialiased">
         <Navbar />
         <main className="flex-grow flex flex-col">
           {children}

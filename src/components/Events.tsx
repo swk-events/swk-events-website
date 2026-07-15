@@ -11,7 +11,7 @@ interface EventsProps {
 
 export default function Events({ events, onInquire }: EventsProps) {
   return (
-    <section id="events" className="py-24 sm:py-32 bg-white border-t border-black/5">
+    <section id="events" className="py-24 sm:py-32 bg-background border-t border-black/5">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
         
         {/* Section Header */}

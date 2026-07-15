@@ -51,7 +51,7 @@ export default function Contact({ events }: ContactProps) {
   };
 
   return (
-    <section id="contact" className="py-24 sm:py-32 bg-white border-t border-black/5">
+    <section id="contact" className="py-24 sm:py-32 bg-background border-t border-black/5">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
           

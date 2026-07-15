@@ -15,7 +15,7 @@ export default function EventsClient({ initialEvents }: EventsClientProps) {
   const [activeInquiryEvent, setActiveInquiryEvent] = useState<EventOffer | null>(null);
 
   return (
-    <div className="pt-20 bg-white">
+    <div className="pt-20 bg-background">
       {/* 1. Page Header */}
       <section className="max-w-7xl mx-auto px-6 sm:px-12 pt-16 sm:pt-24 pb-16 border-b border-black/5">
         <Reveal>

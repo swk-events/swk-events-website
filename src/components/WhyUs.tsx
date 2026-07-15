@@ -34,7 +34,7 @@ const MARQUEE_WORDS = [
 
 export default function WhyUs() {
   return (
-    <section id="why-us" className="bg-white border-t border-black/5 overflow-hidden">
+    <section id="why-us" className="bg-background border-t border-black/5 overflow-hidden">
       {/* Identity marquee band */}
       <div className="py-10 border-b border-black/10 select-none" aria-hidden="true">
         <div className="flex whitespace-nowrap animate-marquee w-max">

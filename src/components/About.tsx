@@ -33,7 +33,7 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="bg-white">
+    <section id="about" className="bg-background">
       {/* 1. Main Brand Story Section */}
       <div className="py-24 sm:py-32 max-w-7xl mx-auto px-6 sm:px-12 border-b border-black/5">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">

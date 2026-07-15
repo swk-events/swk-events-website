@@ -63,9 +63,9 @@ export default function Navbar() {
         isOpen
           ? // Opaque white, no backdrop-blur: a blur filter turns the nav into the
             // containing block for the fixed drawer and breaks its full-screen layout
-            'bg-white py-4'
+            'bg-background py-4'
           : solid
-          ? 'bg-white/90 backdrop-blur-md border-b border-black/5 py-4'
+          ? 'bg-background/90 backdrop-blur-md border-b border-black/5 py-4'
           : 'bg-transparent py-6'
       }`}
     >
@@ -150,7 +150,7 @@ export default function Navbar() {
 
       {/* Mobile Dropdown Menu — compact panel under the header */}
       <div
-        className={`md:hidden absolute top-full left-0 right-0 z-0 bg-white border-b border-black/10 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.18)] transition-all duration-300 ${
+        className={`md:hidden absolute top-full left-0 right-0 z-0 bg-background border-b border-black/10 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.18)] transition-all duration-300 ${
           isOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-3 pointer-events-none'
         }`}
       >
