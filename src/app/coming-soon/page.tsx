@@ -42,15 +42,6 @@ export default function ComingSoonPage() {
             <ArrowLeft size={14} className="transition-transform duration-300 group-hover:-translate-x-1" />
             Back To Home
           </Link>
-          <a
-            href="https://wa.me/971506746177?text=Hello%20SwK%2C%20I%20would%20like%20to%20plan%20an%20event."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 text-white text-xs font-sans tracking-[0.25em] font-semibold py-4 px-10 border border-white/30 hover:border-white hover:bg-white hover:text-black transition-all duration-300 uppercase"
-          >
-            <MessageCircle size={14} />
-            WhatsApp Us
-          </a>
         </div>
       </div>
     </section>
