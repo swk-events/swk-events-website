@@ -12,11 +12,20 @@
   --font-serif: var(--font-serif);
 }
 
+/* Prevent horizontal scroll on mobile: overflow must be cut on <html>,
+   not just <body>, because mobile browsers scroll the root element.
+   `clip` avoids creating a new scroll container (unlike `hidden`). */
+html {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), sans-serif;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Custom premium scrollbar */
