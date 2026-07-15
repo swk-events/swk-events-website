@@ -151,11 +151,17 @@ export default function AdminDashboard() {
         mediaUrl = await uploadMedia(bannerFile, 'banners');
       }
 
+      // Auto-detect video media so a wrong radio selection can't break the slide
+      const isVideo =
+        bannerFile?.type.startsWith('video/') ||
+        /\.(mp4|webm|mov)(\?|$)/i.test(mediaUrl) ||
+        bannerType === 'video';
+
       const payload = {
         url: mediaUrl,
         title: bannerTitle || 'UNRIVALED ELEGANCE',
         subtitle: bannerSubtitle,
-        type: bannerType,
+        type: (isVideo ? 'video' : 'image') as 'video' | 'image',
       };
 
       if (editBannerId) {
