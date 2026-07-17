@@ -36,26 +36,31 @@ const PROCESS_STEPS = [
     num: '01',
     title: 'DISCOVER',
     desc: 'Understanding your objectives, audience, and unique event vision.',
+    image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80',
   },
   {
     num: '02',
     title: 'DESIGN',
     desc: 'Developing creative concepts, themes, bespoke layouts, and sensory experiences.',
+    image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80',
   },
   {
     num: '03',
     title: 'PLAN',
     desc: 'Managing budgets, timelines, elite vendors, logistics, and master schedules.',
+    image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80',
   },
   {
     num: '04',
     title: 'EXECUTE',
     desc: 'Delivering flawless on-site coordination with our single dedicated management team.',
+    image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80',
   },
   {
     num: '05',
     title: 'CELEBRATE',
     desc: 'Creating memorable moments while ensuring every detail exceeds expectations.',
+    image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80',
   },
 ];
 
@@ -365,17 +370,28 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
           {PROCESS_STEPS.map((step, index) => (
             <Reveal key={step.num} delay={index * 80}>
-              <div className="border border-black/10 p-6 bg-black/2.5 hover:bg-black/5 transition-all duration-300 flex flex-col justify-between h-56">
-                <span className="font-serif text-4xl font-light text-black/40 block">
-                  {step.num}
-                </span>
-                <div className="space-y-2 mt-auto">
-                  <h3 className="font-sans text-xs tracking-widest font-semibold text-black uppercase">
-                    {step.title}
-                  </h3>
-                  <p className="font-sans text-[11px] text-black/70 leading-relaxed font-light">
-                    {step.desc}
-                  </p>
+              <div className="group relative border border-black/10 overflow-hidden bg-white hover:border-black transition-all duration-300 flex flex-col justify-between h-56">
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                  <img
+                    src={step.image}
+                    alt=""
+                    aria-hidden="true"
+                    className="h-full w-full object-cover scale-105 group-hover:scale-100 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-black/55" />
+                </div>
+                <div className="relative z-10 p-6 flex flex-col justify-between h-full">
+                  <span className="font-serif text-4xl font-light text-black/40 group-hover:text-white transition-colors duration-500 block">
+                    {step.num}
+                  </span>
+                  <div className="space-y-2 mt-auto">
+                    <h3 className="font-sans text-xs tracking-widest font-semibold text-black group-hover:text-white uppercase transition-colors duration-500">
+                      {step.title}
+                    </h3>
+                    <p className="font-sans text-[11px] text-black/70 group-hover:text-white/80 leading-relaxed font-light transition-colors duration-500">
+                      {step.desc}
+                    </p>
+                  </div>
                 </div>
               </div>
             </Reveal>
