@@ -34,11 +34,12 @@ const NAV_LINKS = [
 ];
 
 const SERVICES = [
-  'Corporate Events & Conferences',
-  'Product Launches & Activations',
-  'Gala Dinners & Award Ceremonies',
-  'Weddings & Private Celebrations',
-  'Hybrid & Virtual Events',
+  'Corporate Events',
+  'Product Launches',
+  'Gala Dinners',
+  'Weddings',
+  'Exhibitions & Trade Shows',
+  'Luxury Events',
 ];
 
 export default function Footer() {
