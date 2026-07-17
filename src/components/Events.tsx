@@ -12,6 +12,8 @@ interface EventsProps {
 }
 
 export default function Events({ events, onInquire }: EventsProps) {
+  const previewEvents = events.slice(0, 4);
+
   return (
     <section id="events" className="py-24 sm:py-32 bg-background border-t border-black/5">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
@@ -31,7 +33,7 @@ export default function Events({ events, onInquire }: EventsProps) {
 
         {/* Dynamic Alternating Events List */}
         <div className="space-y-24 sm:space-y-32">
-          {events.map((event, index) => {
+          {previewEvents.map((event, index) => {
             const isEven = index % 2 === 0;
             return (
               <div
@@ -105,18 +107,20 @@ export default function Events({ events, onInquire }: EventsProps) {
           })}
         </div>
 
-        {/* View all events */}
-        <Reveal>
-          <div className="mt-24 sm:mt-32 text-center">
-            <Link
-              href="/events"
-              className="group inline-flex items-center gap-3 border border-black text-black text-xs font-sans tracking-[0.25em] font-semibold py-4 px-10 hover:bg-black hover:text-white transition-all duration-300 uppercase"
-            >
-              View All Events
-              <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </div>
-        </Reveal>
+        {/* View all events — only when there are more than the homepage preview */}
+        {events.length > 4 && (
+          <Reveal>
+            <div className="mt-24 sm:mt-32 text-center">
+              <Link
+                href="/events"
+                className="group inline-flex items-center gap-3 border border-black text-black text-xs font-sans tracking-[0.25em] font-semibold py-4 px-10 hover:bg-black hover:text-white transition-all duration-300 uppercase"
+              >
+                View All Events
+                <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </Reveal>
+        )}
 
       </div>
     </section>
