@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import Reveal from './Reveal';
+import preEventPlanningImage from '../assets/pre-event-planning.jpg';
+import eventDayManagementImage from '../assets/Evnt-day-mgmnt.jpg';
 
 interface Service {
   num: string;
@@ -16,45 +18,31 @@ interface Service {
 const SERVICES: Service[] = [
   {
     num: '01',
-    title: 'Business Events',
-    desc: 'Extraordinary conferences and summits that inspire, educate, and propel organizations forward.',
-    items: ['Conferences', 'All Hands', 'Annual Kick-Offs', 'Leadership Meets', 'Summits', 'Customer Meets'],
-    image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80',
+    title: 'Pre-Event Planning',
+    desc: 'Successful events begin with meticulous planning. Our pre-event planning process covers every aspect of preparation, including concept development, budgeting, venue sourcing, event design, vendor coordination, production planning, logistics, scheduling, guest management, permits, and contingency planning. Working closely with our clients, we develop a comprehensive event roadmap that ensures every element is aligned, organized, and ready for flawless execution..',
+    items: ['Event concept and theme development', 'Budget planning and cost control', 'Venue sourcing and booking', 'Event timeline and project management', 'Vendor sourcing and negotiation', 'Event permits and approvals'],
+    image: preEventPlanningImage.src,
   },
   {
     num: '02',
-    title: 'Celebration Galore',
-    desc: 'Corporate celebrations that go beyond marking a date on the calendar — with style and distinction.',
-    items: ['Annual Days', 'Themed Celebrations', 'Rewards & Recognition', 'Gala Nights', 'Family Days', 'Team Offsites'],
-    image: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80',
+    title: 'Event Day Management',
+    desc: 'On the day of the event, our dedicated team takes complete control of the execution, allowing clients to focus on their guests and objectives. We oversee venue setup, supplier coordination, technical production, stage management, registration, guest flow, entertainment scheduling, catering coordination, and real-time problem solving. With experienced event managers on-site, we ensure every aspect runs smoothly, delivering a seamless and memorable experience from start to finish.',
+    items: ['On-site coordination', 'Vendor management', 'Guest assistance', 'Program execution', 'Troubleshooting', 'VIP management'],
+    image: eventDayManagementImage.src,
   },
   {
     num: '03',
-    title: 'Launches & Inaugurations',
-    desc: 'End-to-end execution of launches and inaugurations tailored to your brand identity.',
+    title: 'End-to-End Event Management',
+    desc: 'Our integrated approach ensures consistency, efficiency, and exceptional quality, transforming ideas into unforgettable experiences while delivering complete peace of mind.',
     items: ['Product Launches', 'Office Launches', 'Brand Showcases', 'VIP Guest Management', 'Media Briefings', 'Ribbon Ceremonies'],
-    image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80',
+    image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=85',
   },
   {
     num: '04',
-    title: 'Weddings & Private Affairs',
-    desc: 'Intimate celebrations crafted from concept design to complete execution, with every detail considered.',
-    items: ['Destination Weddings', 'Receptions', 'Floral Production', 'Entertainment', 'Private Parties', 'Anniversaries'],
-    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    num: '05',
-    title: 'Hybrid & Virtual Events',
-    desc: 'Seamlessly combining in-person and virtual components for dynamic, borderless experiences.',
-    items: ['Hybrid Townhalls', 'Virtual Summits', 'Online Launches', 'Hybrid Conferences', 'Remote Engagement', 'Live Streaming'],
-    image: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    num: '06',
     title: 'Special Projects',
     desc: 'Tailor-made experiences where every detail aligns with your unique vision and objectives.',
     items: ['Delegation Visits', 'Investor Meets', 'CSR Showcases', 'Government Events', 'Exhibitions', 'Cultural Programs'],
-    image: 'https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=900&q=80',
+    image: 'https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=85',
   },
 ];
 
