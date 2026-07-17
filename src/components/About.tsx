@@ -2,6 +2,8 @@
 
 import React from 'react';
 import Reveal from './Reveal';
+import diwaliStageImage from '../assets/images/chinese.jpg';
+import foodImage from '../assets/images/food.jpg';
 
 export default function About() {
   const processSteps = [
@@ -92,8 +94,8 @@ export default function About() {
               {/* Main Image */}
               <div className="absolute top-0 right-0 w-[85%] h-[80%] overflow-hidden border border-black/5 bg-neutral-200">
                 <img
-                  src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1000&q=80"
-                  alt="SwK Luxury Dinner Setup"
+                  src={diwaliStageImage.src}
+                  alt="Diwali event stage produced by SwK"
                   className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-[1000ms] ease-out"
                 />
               </div>
@@ -101,8 +103,8 @@ export default function About() {
               {/* Overlapping Detailed Image */}
               <div className="absolute bottom-0 left-0 w-[55%] h-[55%] overflow-hidden border border-black/10 shadow-2xl bg-neutral-300 z-20">
                 <img
-                  src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
-                  alt="SwK Floral Table Arrangement"
+                  src={foodImage.src}
+                  alt="Cultural performance managed by SwK"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-[1500ms] ease-out"
                 />
               </div>
