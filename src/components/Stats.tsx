@@ -71,18 +71,18 @@ export default function Stats() {
             />
           </div>
 
-          <div className="overflow-hidden">
+          <div className="overflow-hidden pb-4">
             <h2
-              className={`font-serif text-5xl font-bold leading-[0.82] tracking-[-0.035em] text-white transition-all delay-400 duration-1000 sm:text-7xl lg:text-[6.5rem] ${
+              className={`font-serif text-5xl font-bold leading-[0.95] tracking-[-0.035em] text-white transition-all delay-400 duration-1000 sm:text-7xl lg:text-[6.5rem] ${
                 inView ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
               }`}
             >
               Elevating
             </h2>
           </div>
-          <div className="overflow-hidden pb-3 sm:pl-[18%]">
+          <div className="overflow-hidden pb-4 sm:pl-[18%]">
             <h2
-              className={`font-serif text-5xl font-light italic leading-[0.95] tracking-[-0.035em] text-white transition-all delay-600 duration-1000 sm:text-7xl lg:text-[6.5rem] ${
+              className={`font-serif text-5xl font-light italic leading-[1.05] tracking-[-0.035em] text-white transition-all delay-600 duration-1000 sm:text-7xl lg:text-[6.5rem] ${
                 inView ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
               }`}
             >
