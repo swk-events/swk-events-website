@@ -61,7 +61,7 @@ export default function Stats() {
             }`}
           >
             <span className="font-sans text-[9px] font-medium uppercase tracking-[0.35em] text-white/60">
-              The SwK Standard
+              The <span className="normal-case">SwK</span> Standard
             </span>
             <span
               aria-hidden="true"

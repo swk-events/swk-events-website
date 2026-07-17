@@ -183,7 +183,7 @@ export default function Footer() {
       <div className="border-t border-white/10 relative z-10">
         <div className="max-w-7xl mx-auto px-6 sm:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] tracking-[0.15em]">
           <span className="font-light text-white/40 uppercase">
-            &copy; {new Date().getFullYear()} SwK Event Planner. All rights reserved.
+            &copy; {new Date().getFullYear()} <span className="normal-case">SwK</span> Event Planner. All rights reserved.
           </span>
           <span className="font-light text-white/40 uppercase">
             Crafted in Dubai — Operating Globally

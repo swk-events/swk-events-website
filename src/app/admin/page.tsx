@@ -335,7 +335,7 @@ export default function AdminDashboard() {
       <header className="border-b border-black/10 bg-black/2.5 py-6">
         <div className="max-w-7xl mx-auto px-6 sm:px-12 flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
           <div className="flex items-baseline">
-            <h1 className="font-serif text-2xl font-bold tracking-widest uppercase">SwK</h1>
+            <h1 className="font-serif text-2xl font-bold tracking-widest normal-case">SwK</h1>
             <span className="font-sans text-[10px] tracking-[0.2em] text-black/50 ml-2 uppercase font-semibold">
               Admin Console
             </span>

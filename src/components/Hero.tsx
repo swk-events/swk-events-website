@@ -43,7 +43,9 @@ export default function Hero({ initialBanners }: HeroProps) {
     return (
       <section id="home" className="relative h-screen w-full flex items-center justify-center bg-black text-white">
         <div className="text-center">
-          <h1 className="font-serif text-4xl tracking-widest uppercase">SwK EVENT PLANNER</h1>
+          <h1 className="font-serif text-4xl tracking-widest uppercase">
+            <span className="normal-case">SwK</span> EVENT PLANNER
+          </h1>
           <p className="font-sans text-xs tracking-widest text-white/60 mt-4 uppercase">Luxury Event Curators</p>
         </div>
       </section>

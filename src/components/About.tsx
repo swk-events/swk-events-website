@@ -46,7 +46,7 @@ export default function About() {
               </span>
               <h2 className="font-serif text-3xl sm:text-5xl font-bold text-black leading-tight uppercase">
                 About <br />
-                SwK Events
+                <span className="normal-case">SwK</span> Events
               </h2>
             </div>
             
