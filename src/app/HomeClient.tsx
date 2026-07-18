@@ -51,7 +51,7 @@ export default function HomeClient({ initialData }: HomeClientProps) {
       <WhyUs />
 
       {/* Gallery Section */}
-      <Gallery />
+      <Gallery items={initialData.gallery} />
 
       {/* Testimonials Section */}
       <Reviews reviews={initialData.reviews} />

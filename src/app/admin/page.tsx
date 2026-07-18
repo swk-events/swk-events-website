@@ -4,21 +4,22 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
-import { Banner, EventOffer, Review, MessageInquiry } from '@/lib/db';
+import { Banner, EventOffer, Review, MessageInquiry, GalleryItem } from '@/lib/db';
 import { getAuthClient, isFirebaseConfigured } from '@/lib/firebase';
 import {
   listBanners, addBanner, updateBanner, deleteBanner,
   listEvents, addEvent, updateEvent, deleteEvent,
+  listGallery, addGalleryItem, updateGalleryItem, deleteGalleryItem,
   listReviews, addReview, setReviewApproval, deleteReview,
   listInquiries, deleteInquiry,
   uploadMedia,
 } from '@/lib/firestore';
 import { 
   Trash2, Plus, LogOut, CheckCircle, XCircle, Eye, 
-  Settings, Image as ImageIcon, Briefcase, Star, MessageSquare 
+  Settings, Image as ImageIcon, Briefcase, Star, MessageSquare, Images 
 } from 'lucide-react';
 
-type Tab = 'banners' | 'events' | 'reviews' | 'inquiries';
+type Tab = 'banners' | 'events' | 'gallery' | 'reviews' | 'inquiries';
 
 export default function AdminDashboard() {
   const router = useRouter();
@@ -28,6 +29,7 @@ export default function AdminDashboard() {
   // Data State
   const [banners, setBanners] = useState<Banner[]>([]);
   const [events, setEvents] = useState<EventOffer[]>([]);
+  const [galleryItems, setGalleryItems] = useState<GalleryItem[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [messages, setMessages] = useState<MessageInquiry[]>([]);
   const [loading, setLoading] = useState(true);
@@ -49,6 +51,14 @@ export default function AdminDashboard() {
   const [eventDescription, setEventDescription] = useState('');
   const [eventScope, setEventScope] = useState('');
   const [eventUploading, setEventUploading] = useState(false);
+
+  // Form States - Gallery
+  const [editGalleryId, setEditGalleryId] = useState<string | null>(null);
+  const [galleryCategory, setGalleryCategory] = useState('');
+  const [galleryTitle, setGalleryTitle] = useState('');
+  const [galleryUrl, setGalleryUrl] = useState('');
+  const [galleryFiles, setGalleryFiles] = useState<File[]>([]);
+  const [galleryUploading, setGalleryUploading] = useState(false);
 
   // Form States - Review
   const [reviewCompany, setReviewCompany] = useState('');
@@ -75,15 +85,17 @@ export default function AdminDashboard() {
   const fetchData = async () => {
     setLoading(true);
     try {
-      const [bannersData, eventsData, reviewsData, inquiriesData] = await Promise.all([
+      const [bannersData, eventsData, galleryData, reviewsData, inquiriesData] = await Promise.all([
         listBanners(),
         listEvents(),
+        listGallery(),
         listReviews(),
         listInquiries(),
       ]);
 
       setBanners(bannersData);
       setEvents(eventsData);
+      setGalleryItems(galleryData);
       setReviews(reviewsData);
       setMessages(inquiriesData);
     } catch {
@@ -264,6 +276,83 @@ export default function AdminDashboard() {
     }
   };
 
+  // CRUD Gallery
+  const resetGalleryForm = () => {
+    setEditGalleryId(null);
+    setGalleryCategory('');
+    setGalleryTitle('');
+    setGalleryUrl('');
+    setGalleryFiles([]);
+  };
+
+  const handleSaveGallery = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!galleryCategory.trim() || !galleryTitle.trim()) return;
+    if (!galleryUrl && galleryFiles.length === 0) return;
+
+    try {
+      setGalleryUploading(true);
+      const category = galleryCategory.trim().toUpperCase();
+      const title = galleryTitle.trim();
+
+      if (editGalleryId) {
+        let imageUrl = galleryUrl;
+        if (galleryFiles[0]) {
+          imageUrl = await uploadMedia(galleryFiles[0], 'gallery');
+        }
+        await updateGalleryItem(editGalleryId, { url: imageUrl, category, title });
+        resetGalleryForm();
+        await fetchData();
+        showStatus('Gallery photo updated.');
+        return;
+      }
+
+      if (galleryFiles.length > 0) {
+        for (const file of galleryFiles) {
+          const imageUrl = await uploadMedia(file, 'gallery');
+          await addGalleryItem({ url: imageUrl, category, title });
+        }
+        resetGalleryForm();
+        await fetchData();
+        showStatus(
+          galleryFiles.length === 1
+            ? 'Gallery photo added.'
+            : `${galleryFiles.length} gallery photos added.`
+        );
+        return;
+      }
+
+      await addGalleryItem({ url: galleryUrl, category, title });
+      resetGalleryForm();
+      await fetchData();
+      showStatus('Gallery photo added.');
+    } catch {
+      showStatus(`Error ${editGalleryId ? 'updating' : 'adding'} gallery photo.`, true);
+    } finally {
+      setGalleryUploading(false);
+    }
+  };
+
+  const handleEditGalleryClick = (item: GalleryItem) => {
+    setEditGalleryId(item.id);
+    setGalleryCategory(item.category);
+    setGalleryTitle(item.title);
+    setGalleryUrl(item.url);
+    setGalleryFiles([]);
+    document.getElementById('gallery-form-top')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleDeleteGallery = async (id: string) => {
+    if (!confirm('Remove this photo from the public gallery?')) return;
+    try {
+      await deleteGalleryItem(id);
+      fetchData();
+      showStatus('Gallery photo removed.');
+    } catch {
+      showStatus('Error removing gallery photo.', true);
+    }
+  };
+
   // CRUD Review
   const handleAddReview = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -378,6 +467,7 @@ export default function AdminDashboard() {
           {[
             { id: 'banners', name: 'Banners', icon: <ImageIcon size={14} /> },
             { id: 'events', name: 'Events CRUD', icon: <Briefcase size={14} /> },
+            { id: 'gallery', name: 'Gallery', icon: <Images size={14} /> },
             { id: 'reviews', name: 'Reviews CMS', icon: <Star size={14} /> },
             { id: 'inquiries', name: 'Inquiries Log', icon: <MessageSquare size={14} /> }
           ].map((tab) => (
@@ -794,6 +884,185 @@ export default function AdminDashboard() {
                             >
                               <Trash2 size={10} />
                               <span>Delete Review</span>
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* TAB: GALLERY */}
+            {activeTab === 'gallery' && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:h-full lg:min-h-0 lg:overflow-hidden">
+                <div id="gallery-form-top" className="lg:col-span-5 lg:self-start border border-black/10 p-8 bg-black/2.5">
+                  <h3 className="font-serif text-xl font-bold uppercase tracking-wider mb-6">
+                    {editGalleryId ? 'Edit Gallery Photo' : 'Add Gallery Photos'}
+                  </h3>
+
+                  <form onSubmit={handleSaveGallery} className="space-y-5">
+                    <div>
+                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Event Category *</label>
+                      <input
+                        type="text"
+                        required
+                        list="gallery-category-suggestions"
+                        placeholder="e.g. Weddings, Corporate, Galas"
+                        value={galleryCategory}
+                        onChange={(e) => setGalleryCategory(e.target.value)}
+                        className="w-full bg-transparent border-b border-black/20 focus:border-black py-2 text-sm focus:outline-none placeholder:text-black/30 transition-colors"
+                      />
+                      <datalist id="gallery-category-suggestions">
+                        {Array.from(new Set(galleryItems.map((item) => item.category))).map((cat) => (
+                          <option key={cat} value={cat} />
+                        ))}
+                      </datalist>
+                      <p className="mt-1 text-[9px] text-black/40 tracking-wide uppercase">
+                        New categories appear in the gallery page filter
+                      </p>
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Event Name *</label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="e.g. Grand Ballroom Entrance"
+                        value={galleryTitle}
+                        onChange={(e) => setGalleryTitle(e.target.value)}
+                        className="w-full bg-transparent border-b border-black/20 focus:border-black py-2 text-sm focus:outline-none placeholder:text-black/30 transition-colors"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">
+                        {editGalleryId ? 'Replace Photo' : 'Upload Photos'}
+                      </label>
+                      <input
+                        key={editGalleryId ?? 'new-gallery'}
+                        type="file"
+                        accept="image/*"
+                        multiple={!editGalleryId}
+                        onChange={(e) => {
+                          const selected = Array.from(e.target.files || []);
+                          setGalleryFiles(editGalleryId ? selected.slice(0, 1) : selected);
+                        }}
+                        className="w-full text-xs text-black/70 file:mr-4 file:py-2 file:px-4 file:border file:border-black/20 file:bg-transparent file:text-[10px] file:tracking-widest file:uppercase file:cursor-pointer hover:file:border-black transition-colors"
+                      />
+                      {galleryFiles.length > 0 && (
+                        <div className="mt-3 space-y-2">
+                          <p className="text-[9px] text-black/50 tracking-wide uppercase">
+                            {galleryFiles.length} file{galleryFiles.length === 1 ? '' : 's'} selected
+                          </p>
+                          <ul className="max-h-28 overflow-y-auto space-y-1 border border-black/10 p-2">
+                            {galleryFiles.map((file, index) => (
+                              <li
+                                key={`${file.name}-${file.lastModified}-${index}`}
+                                className="flex items-center justify-between gap-3 text-[10px] text-black/70"
+                              >
+                                <span className="truncate">{file.name}</span>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setGalleryFiles((prev) => prev.filter((_, i) => i !== index))
+                                  }
+                                  className="shrink-0 uppercase tracking-wider text-red-900 hover:underline"
+                                >
+                                  Remove
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      <p className="mt-1 text-[9px] text-black/40 tracking-wide uppercase">
+                        {editGalleryId
+                          ? 'Images compressed to WebP · Stored in Firebase Storage'
+                          : 'Select multiple images · Compressed to WebP · Stored in Firebase Storage'}
+                      </p>
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">
+                        {galleryFiles.length > 0 ? 'Or Photo URL (ignored when files selected)' : 'Or Photo URL'}
+                      </label>
+                      <input
+                        type="url"
+                        placeholder="https://images.unsplash.com/..."
+                        value={galleryUrl}
+                        onChange={(e) => setGalleryUrl(e.target.value)}
+                        className="w-full bg-transparent border-b border-black/20 focus:border-black py-2 text-sm focus:outline-none placeholder:text-black/30 transition-colors"
+                      />
+                    </div>
+
+                    <div className="flex gap-3">
+                      <button
+                        type="submit"
+                        disabled={galleryUploading}
+                        className="flex-1 bg-black text-white hover:bg-neutral-900 disabled:bg-neutral-700 border border-black hover:bg-transparent hover:text-black py-3 px-6 text-xs tracking-widest uppercase transition-all font-semibold"
+                      >
+                        {galleryUploading
+                          ? 'Saving...'
+                          : editGalleryId
+                            ? 'Save Changes'
+                            : galleryFiles.length > 1
+                              ? `Publish ${galleryFiles.length} Photos`
+                              : 'Publish Photo'}
+                      </button>
+                      {editGalleryId && (
+                        <button
+                          type="button"
+                          onClick={resetGalleryForm}
+                          disabled={galleryUploading}
+                          className="border border-black/20 hover:border-black py-3 px-5 text-xs tracking-widest uppercase transition-all"
+                        >
+                          Cancel
+                        </button>
+                      )}
+                    </div>
+                  </form>
+                </div>
+
+                <div className="lg:col-span-7 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:pr-3 space-y-6">
+                  <h3 className="font-serif text-xl font-bold uppercase tracking-wider">
+                    Gallery Photos ({galleryItems.length})
+                  </h3>
+                  {galleryItems.length === 0 ? (
+                    <p className="text-sm font-light text-black/40">No gallery photos uploaded yet.</p>
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {galleryItems.map((item) => (
+                        <div
+                          key={item.id}
+                          className="border border-black/10 p-4 bg-white/20 flex flex-col justify-between space-y-4"
+                        >
+                          <div className="relative aspect-video w-full overflow-hidden bg-black border border-black/10">
+                            <img src={item.url} alt={item.title} className="w-full h-full object-cover" />
+                            <span className="absolute top-2 left-2 bg-black text-white text-[8px] tracking-widest py-1 px-2 uppercase">
+                              {item.category}
+                            </span>
+                          </div>
+
+                          <div className="space-y-1">
+                            <h4 className="font-serif text-sm font-semibold uppercase">{item.title}</h4>
+                            <p className="text-[10px] tracking-wide text-black/60 uppercase">{item.category}</p>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-2">
+                            <button
+                              onClick={() => handleEditGalleryClick(item)}
+                              className="text-center border border-black/20 hover:border-black text-xs tracking-widest py-2 transition-colors uppercase"
+                            >
+                              Edit
+                            </button>
+                            <button
+                              onClick={() => handleDeleteGallery(item.id)}
+                              className="flex items-center justify-center space-x-2 text-xs tracking-widest border border-red-900/30 text-red-950 hover:bg-red-900 hover:text-white py-2 transition-all uppercase"
+                            >
+                              <Trash2 size={12} />
+                              <span>Remove</span>
                             </button>
                           </div>
                         </div>

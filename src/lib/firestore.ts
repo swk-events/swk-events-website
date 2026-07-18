@@ -15,7 +15,7 @@ import {
 } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { getDb, getStorageClient } from './firebase';
-import { Banner, EventOffer, Review, MessageInquiry } from './db';
+import { Banner, EventOffer, Review, MessageInquiry, GalleryItem } from './db';
 import { optimizeImageForUpload } from './optimizeImage';
 
 function requireDb() {
@@ -43,7 +43,10 @@ async function listCollection<T>(name: string, requiredField: string): Promise<T
 
 /** Uploads a media file to Firebase Storage and returns its public download URL.
  *  Images are compressed and converted to WebP before upload; videos pass through. */
-export async function uploadMedia(file: File, folder: 'banners' | 'events'): Promise<string> {
+export async function uploadMedia(
+  file: File,
+  folder: 'banners' | 'events' | 'gallery'
+): Promise<string> {
   const storage = getStorageClient();
   if (!storage) {
     throw new Error('Firebase Storage is not configured.');
@@ -95,6 +98,30 @@ export async function updateEvent(id: string, data: Omit<EventOffer, 'id' | 'cre
 
 export async function deleteEvent(id: string): Promise<void> {
   await deleteDoc(doc(requireDb(), 'events', id));
+}
+
+/* ---------- Gallery ---------- */
+
+export async function listGallery(): Promise<GalleryItem[]> {
+  const items = await listCollection<GalleryItem>('gallery', 'url');
+  return items.sort(byCreatedAtAsc);
+}
+
+export async function addGalleryItem(
+  data: Omit<GalleryItem, 'id' | 'createdAt'>
+): Promise<void> {
+  await addDoc(collection(requireDb(), 'gallery'), { ...data, createdAt: Date.now() });
+}
+
+export async function updateGalleryItem(
+  id: string,
+  data: Omit<GalleryItem, 'id' | 'createdAt'>
+): Promise<void> {
+  await updateDoc(doc(requireDb(), 'gallery', id), { ...data });
+}
+
+export async function deleteGalleryItem(id: string): Promise<void> {
+  await deleteDoc(doc(requireDb(), 'gallery', id));
 }
 
 /* ---------- Reviews ---------- */

@@ -38,11 +38,20 @@ export interface MessageInquiry {
   date: string;
 }
 
+export interface GalleryItem {
+  id: string;
+  url: string;
+  category: string;
+  title: string;
+  createdAt?: number;
+}
+
 export interface Database {
   banners: Banner[];
   events: EventOffer[];
   reviews: Review[];
   messages: MessageInquiry[];
+  gallery: GalleryItem[];
 }
 
 const EMPTY_DB: Database = {
@@ -50,6 +59,7 @@ const EMPTY_DB: Database = {
   events: [],
   reviews: [],
   messages: [],
+  gallery: [],
 };
 
 function byCreatedAtAsc<T extends { createdAt?: number }>(a: T, b: T) {
@@ -92,17 +102,19 @@ export async function readDb(): Promise<Database> {
   }
 
   try {
-    const [banners, events, reviews] = await Promise.all([
+    const [banners, events, reviews, gallery] = await Promise.all([
       fetchCollection<Banner>('banners', 'url'),
       fetchCollection<EventOffer>('events', 'title'),
       fetchCollection<Review>('reviews', 'company'),
+      fetchCollection<GalleryItem>('gallery', 'url'),
     ]);
 
     banners.sort(byCreatedAtAsc);
     events.sort(byCreatedAtAsc);
     reviews.sort(byCreatedAtAsc);
+    gallery.sort(byCreatedAtAsc);
 
-    return { banners, events, reviews, messages: [] };
+    return { banners, events, reviews, messages: [], gallery };
   } catch (error) {
     console.error('[db] Error reading from Firestore:', error);
     return EMPTY_DB;

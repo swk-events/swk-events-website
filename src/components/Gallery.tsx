@@ -3,54 +3,14 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { X, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
+import { GalleryItem } from '@/lib/db';
 
-interface GalleryItem {
-  id: string;
-  url: string;
-  category: string;
-  aspect: string;
-  title: string;
+interface GalleryProps {
+  items: GalleryItem[];
 }
 
-const GALLERY_ITEMS: GalleryItem[] = [
-  {
-    id: '1',
-    url: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80',
-    category: 'RECEPTION',
-    aspect: 'aspect-[3/4]',
-    title: 'Crystal Glassware & Candlelight'
-  },
-  {
-    id: '2',
-    url: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=80',
-    category: 'PRODUCTION',
-    aspect: 'aspect-[4/3]',
-    title: 'Keynote Stage Production'
-  },
-  {
-    id: '4',
-    url: 'https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=800&q=80',
-    category: 'DESIGN',
-    aspect: 'aspect-[3/4]',
-    title: 'Cascading Floral Arches'
-  },
-  {
-    id: '5',
-    url: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80',
-    category: 'GALAS',
-    aspect: 'aspect-[4/3]',
-    title: 'Historic Hall Transformation'
-  },
-  {
-    id: '7',
-    url: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80',
-    category: 'DESIGN',
-    aspect: 'aspect-[3/4]',
-    title: 'Al Fresco Table Settings'
-  }
-];
-
-export default function Gallery() {
+export default function Gallery({ items }: GalleryProps) {
+  const previewItems = items.slice(0, 5);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   useEffect(() => {
@@ -74,21 +34,23 @@ export default function Gallery() {
 
   const handlePrev = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (lightboxIndex === null) return;
-    setLightboxIndex((prev) => (prev !== null && prev > 0 ? prev - 1 : GALLERY_ITEMS.length - 1));
+    if (lightboxIndex === null || previewItems.length === 0) return;
+    setLightboxIndex((prev) =>
+      prev !== null && prev > 0 ? prev - 1 : previewItems.length - 1
+    );
   };
 
   const handleNext = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (lightboxIndex === null) return;
-    setLightboxIndex((prev) => (prev !== null && prev < GALLERY_ITEMS.length - 1 ? prev + 1 : 0));
+    if (lightboxIndex === null || previewItems.length === 0) return;
+    setLightboxIndex((prev) =>
+      prev !== null && prev < previewItems.length - 1 ? prev + 1 : 0
+    );
   };
 
   return (
     <section id="gallery" className="py-24 sm:py-32 bg-background border-t border-black/5">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
-        
-        {/* Section Header */}
         <div className="space-y-4 mb-20 text-center lg:text-left">
           <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
             06 / GALLERY
@@ -101,36 +63,38 @@ export default function Gallery() {
           </p>
         </div>
 
-        {/* Masonry Columns Layout */}
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
-          {GALLERY_ITEMS.map((item, index) => (
-            <div
-              key={item.id}
-              onClick={() => openLightbox(index)}
-              className="break-inside-avoid relative overflow-hidden group cursor-pointer border border-black/5 mb-6"
-            >
-              {/* Image */}
-              <img
-                src={item.url}
-                alt={item.title}
-                className="w-full object-cover group-hover:scale-[1.03] transition-all duration-[800ms] ease-out"
-                loading="lazy"
-              />
-              
-              {/* Luxury Minimal Hover Overlay */}
-              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
-                <span className="font-sans text-[9px] tracking-[0.3em] text-white/70 uppercase mb-2">
-                  {item.category}
-                </span>
-                <h4 className="font-serif text-lg text-white font-bold uppercase tracking-wider">
-                  {item.title}
-                </h4>
-              </div>
-            </div>
-          ))}
-        </div>
+        {previewItems.length === 0 ? (
+          <div className="text-center py-16 text-black/40 font-sans text-xs uppercase tracking-widest">
+            Gallery photos coming soon.
+          </div>
+        ) : (
+          <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+            {previewItems.map((item, index) => (
+              <div
+                key={item.id}
+                onClick={() => openLightbox(index)}
+                className="break-inside-avoid relative overflow-hidden group cursor-pointer border border-black/5 mb-6"
+              >
+                <img
+                  src={item.url}
+                  alt={item.title}
+                  className="w-full object-cover group-hover:scale-[1.03] transition-all duration-[800ms] ease-out"
+                  loading="lazy"
+                />
 
-        {/* View full gallery */}
+                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                  <span className="font-sans text-[9px] tracking-[0.3em] text-white/70 uppercase mb-2">
+                    {item.category}
+                  </span>
+                  <h4 className="font-serif text-lg text-white font-bold uppercase tracking-wider">
+                    {item.title}
+                  </h4>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
         <div className="mt-16 text-center">
           <Link
             href="/gallery"
@@ -142,13 +106,11 @@ export default function Gallery() {
         </div>
       </div>
 
-      {/* Lightbox / Slider Dialog */}
-      {lightboxIndex !== null && (
+      {lightboxIndex !== null && previewItems[lightboxIndex] && (
         <div
           onClick={closeLightbox}
           className="fixed inset-0 bg-black/95 z-[100] flex items-center justify-center p-6 sm:p-12 animate-fade-in"
         >
-          {/* Close Button */}
           <button
             onClick={closeLightbox}
             className="absolute top-8 right-8 text-white/60 hover:text-white p-2 hover:bg-white/5 rounded-full transition-colors z-[110]"
@@ -157,7 +119,6 @@ export default function Gallery() {
             <X size={24} />
           </button>
 
-          {/* Prev Control */}
           <button
             onClick={handlePrev}
             className="absolute left-6 top-1/2 -translate-y-1/2 text-white/50 hover:text-white p-3 border border-white/10 bg-black/30 rounded-full transition-all z-[110]"
@@ -166,7 +127,6 @@ export default function Gallery() {
             <ChevronLeft size={20} />
           </button>
 
-          {/* Next Control */}
           <button
             onClick={handleNext}
             className="absolute right-6 top-1/2 -translate-y-1/2 text-white/50 hover:text-white p-3 border border-white/10 bg-black/30 rounded-full transition-all z-[110]"
@@ -175,21 +135,20 @@ export default function Gallery() {
             <ChevronRight size={20} />
           </button>
 
-          {/* Active Image Containment */}
           <div className="max-w-5xl max-h-[80vh] flex flex-col items-center justify-center text-center space-y-4">
             <img
-              src={GALLERY_ITEMS[lightboxIndex].url}
-              alt={GALLERY_ITEMS[lightboxIndex].title}
+              src={previewItems[lightboxIndex].url}
+              alt={previewItems[lightboxIndex].title}
               className="max-h-[70vh] max-w-full object-contain border border-white/10"
-              onClick={(e) => e.stopPropagation()} // Prevent click propagation closing modal
+              onClick={(e) => e.stopPropagation()}
             />
-            
+
             <div className="space-y-1">
               <span className="font-sans text-[10px] tracking-[0.3em] text-white/60 uppercase">
-                {GALLERY_ITEMS[lightboxIndex].category}
+                {previewItems[lightboxIndex].category}
               </span>
               <h3 className="font-serif text-lg text-white font-bold tracking-wide uppercase">
-                {GALLERY_ITEMS[lightboxIndex].title}
+                {previewItems[lightboxIndex].title}
               </h3>
             </div>
           </div>

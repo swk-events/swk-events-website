@@ -4,102 +4,35 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import Reveal from '@/components/Reveal';
+import { GalleryItem } from '@/lib/db';
 
-interface GalleryItem {
-  id: string;
-  url: string;
-  category: string;
-  title: string;
+interface GalleryClientProps {
+  initialItems: GalleryItem[];
 }
 
-const GALLERY_ITEMS: GalleryItem[] = [
-  {
-    id: '1',
-    url: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80',
-    category: 'RECEPTIONS',
-    title: 'Crystal Glassware & Candlelight',
-  },
-  {
-    id: '2',
-    url: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1000&q=80',
-    category: 'PRODUCTION',
-    title: 'Keynote Stage Production',
-  },
-  {
-    id: '3',
-    url: 'https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=1000&q=80',
-    category: 'CULINARY',
-    title: 'Bespoke Dessert Plating',
-  },
-  {
-    id: '4',
-    url: 'https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1000&q=80',
-    category: 'DESIGN',
-    title: 'Cascading Floral Arches',
-  },
-  {
-    id: '5',
-    url: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80',
-    category: 'GALAS',
-    title: 'Historic Hall Transformation',
-  },
-  {
-    id: '6',
-    url: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1000&q=80',
-    category: 'CELEBRATIONS',
-    title: 'Bespoke Ambient Lighting',
-  },
-  {
-    id: '7',
-    url: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80',
-    category: 'DESIGN',
-    title: 'Al Fresco Table Settings',
-  },
-  {
-    id: '8',
-    url: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=80',
-    category: 'RECEPTIONS',
-    title: 'Grand Ballroom Entrance',
-  },
-  {
-    id: '9',
-    url: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=80',
-    category: 'PRODUCTION',
-    title: 'Corporate Summit Staging',
-  },
-  {
-    id: '10',
-    url: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1000&q=80',
-    category: 'CELEBRATIONS',
-    title: 'Open-Air Concert Evening',
-  },
-  {
-    id: '11',
-    url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80',
-    category: 'GALAS',
-    title: 'Golden Hour Ceremony',
-  },
-  {
-    id: '12',
-    url: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80',
-    category: 'CULINARY',
-    title: 'Signature Long-Table Dining',
-  },
-];
-
-const CATEGORIES = ['ALL', ...Array.from(new Set(GALLERY_ITEMS.map((i) => i.category)))];
-
-export default function GalleryClient() {
+export default function GalleryClient({ initialItems }: GalleryClientProps) {
   const [activeCategory, setActiveCategory] = useState('ALL');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const categories = useMemo(
+    () => ['ALL', ...Array.from(new Set(initialItems.map((i) => i.category).filter(Boolean)))],
+    [initialItems]
+  );
 
   const visibleItems = useMemo(
     () =>
       activeCategory === 'ALL'
-        ? GALLERY_ITEMS
-        : GALLERY_ITEMS.filter((i) => i.category === activeCategory),
-    [activeCategory]
+        ? initialItems
+        : initialItems.filter((i) => i.category === activeCategory),
+    [activeCategory, initialItems]
   );
+
+  // Reset filter if the active category was removed
+  useEffect(() => {
+    if (activeCategory !== 'ALL' && !categories.includes(activeCategory)) {
+      setActiveCategory('ALL');
+    }
+  }, [activeCategory, categories]);
 
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
 
@@ -112,7 +45,6 @@ export default function GalleryClient() {
     [visibleItems.length]
   );
 
-  // Lock scroll + keyboard navigation while lightbox is open
   useEffect(() => {
     if (lightboxIndex === null) return;
 
@@ -132,7 +64,6 @@ export default function GalleryClient() {
 
   return (
     <div className="pt-20 bg-background">
-      {/* 1. Page Header */}
       <section className="max-w-7xl mx-auto px-6 sm:px-12 pt-16 sm:pt-24 pb-12">
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
@@ -153,11 +84,10 @@ export default function GalleryClient() {
         </Reveal>
       </section>
 
-      {/* 2. Category Filter */}
       <section className="max-w-7xl mx-auto px-6 sm:px-12 pb-12 border-b border-black/5">
         <Reveal delay={100}>
           <div className="flex flex-wrap gap-2">
-            {CATEGORIES.map((cat) => (
+            {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
@@ -174,7 +104,6 @@ export default function GalleryClient() {
         </Reveal>
       </section>
 
-      {/* 3. Masonry Grid */}
       <section className="max-w-7xl mx-auto px-6 sm:px-12 py-16 sm:py-20">
         <div key={activeCategory} className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
           {visibleItems.map((item, index) => (
@@ -189,7 +118,6 @@ export default function GalleryClient() {
                   loading="lazy"
                   className="w-full object-cover group-hover:scale-[1.04] transition-transform duration-[900ms] ease-out"
                 />
-                {/* Hover overlay */}
                 <figcaption className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
                   <span className="font-sans text-[9px] tracking-[0.3em] text-white/70 uppercase mb-2 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
                     {item.category}
@@ -198,7 +126,6 @@ export default function GalleryClient() {
                     {item.title}
                   </h2>
                 </figcaption>
-                {/* Corner index */}
                 <span className="absolute top-4 right-4 font-serif text-sm text-white/0 group-hover:text-white/60 transition-colors duration-500 select-none">
                   {String(index + 1).padStart(2, '0')}
                 </span>
@@ -209,12 +136,13 @@ export default function GalleryClient() {
 
         {visibleItems.length === 0 && (
           <div className="text-center py-24 text-black/40 font-sans text-xs uppercase tracking-widest">
-            No moments in this category yet.
+            {initialItems.length === 0
+              ? 'No gallery photos yet.'
+              : 'No moments in this category yet.'}
           </div>
         )}
       </section>
 
-      {/* 4. CTA band */}
       <section className="bg-black text-white relative overflow-hidden">
         <div
           aria-hidden="true"
@@ -242,7 +170,6 @@ export default function GalleryClient() {
         </div>
       </section>
 
-      {/* Lightbox */}
       {lightboxIndex !== null && visibleItems[lightboxIndex] && (
         <div
           onClick={closeLightbox}
