@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { Banner } from '@/lib/db';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -9,20 +9,139 @@ interface HeroProps {
   initialBanners: Banner[];
 }
 
+/**
+ * Hero sequence:
+ * 1. Video sits flush at viewport top (top: 0, full h-dvh)
+ * 2. Black mask covers until the active video can play
+ * 3. Mask fades out, then video.play() runs
+ */
 export default function Hero({ initialBanners }: HeroProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [maskGone, setMaskGone] = useState(false);
+  const [uiReady, setUiReady] = useState(false);
   const banners = initialBanners;
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+  const introDoneRef = useRef(false);
+  const timersRef = useRef<number[]>([]);
 
-  // Autoplay functionality
+  const clearTimers = () => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+  };
+
+  const finishIntroAndPlay = (video?: HTMLVideoElement | null) => {
+    if (introDoneRef.current) {
+      if (video) void video.play().catch(() => undefined);
+      return;
+    }
+    introDoneRef.current = true;
+
+    // Fade the mask first…
+    setMaskGone(true);
+
+    // …then start playback after the fade, then show UI
+    const playTimer = window.setTimeout(() => {
+      if (video) void video.play().catch(() => undefined);
+      const uiTimer = window.setTimeout(() => setUiReady(true), 200);
+      timersRef.current.push(uiTimer);
+    }, 650);
+    timersRef.current.push(playTimer);
+  };
+
+  // Pin scroll to top and wait for the first video (or skip mask for image-only hero)
   useEffect(() => {
-    if (banners.length <= 1) return;
-    
+    window.scrollTo(0, 0);
+    clearTimers();
+    introDoneRef.current = false;
+    setMaskGone(false);
+    setUiReady(false);
+
+    const first = banners[0];
+    if (!first) return;
+
+    if (first.type !== 'video') {
+      setMaskGone(true);
+      setUiReady(true);
+      introDoneRef.current = true;
+      return;
+    }
+
+    let cancelled = false;
+    let attempts = 0;
+
+    const tryReveal = () => {
+      if (cancelled || introDoneRef.current) return;
+      const video = videoRefs.current[0];
+
+      if (!video) {
+        if (attempts++ < 40) {
+          timersRef.current.push(window.setTimeout(tryReveal, 50));
+        } else {
+          // Give up on waiting for the element — don't leave a permanent black screen
+          finishIntroAndPlay(null);
+        }
+        return;
+      }
+
+      const reveal = () => {
+        if (cancelled) return;
+        finishIntroAndPlay(video);
+      };
+
+      if (video.readyState >= 3) {
+        reveal();
+        return;
+      }
+
+      const onCanPlay = () => {
+        video.removeEventListener('canplay', onCanPlay);
+        video.removeEventListener('loadeddata', onCanPlay);
+        reveal();
+      };
+
+      video.addEventListener('canplay', onCanPlay);
+      video.addEventListener('loadeddata', onCanPlay);
+
+      // Safety: never stay masked longer than 2.5s
+      timersRef.current.push(
+        window.setTimeout(() => {
+          video.removeEventListener('canplay', onCanPlay);
+          video.removeEventListener('loadeddata', onCanPlay);
+          reveal();
+        }, 2500)
+      );
+    };
+
+    tryReveal();
+
+    return () => {
+      cancelled = true;
+      clearTimers();
+    };
+    // Only run the intro once when banners first load
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [banners]);
+
+  // Keep the active video playing; pause others
+  useEffect(() => {
+    videoRefs.current.forEach((video, index) => {
+      if (!video) return;
+      if (index === activeIndex && banners[index]?.type === 'video') {
+        if (maskGone) void video.play().catch(() => undefined);
+      } else {
+        video.pause();
+      }
+    });
+  }, [activeIndex, banners, maskGone]);
+
+  // Slide autoplay after intro
+  useEffect(() => {
+    if (banners.length <= 1 || !maskGone) return;
     const interval = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % banners.length);
-    }, 5000); // 5 seconds per slide
-    
+    }, 5000);
     return () => clearInterval(interval);
-  }, [banners.length]);
+  }, [banners.length, maskGone]);
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev - 1 + banners.length) % banners.length);
@@ -34,14 +153,12 @@ export default function Hero({ initialBanners }: HeroProps) {
 
   const scrollToServices = () => {
     const el = document.getElementById('services') || document.getElementById('events');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   if (!banners || banners.length === 0) {
     return (
-      <section id="home" className="relative h-screen w-full flex items-center justify-center bg-black text-white">
+      <section id="home" className="relative h-dvh w-full flex items-center justify-center bg-black text-white">
         <div className="text-center">
           <h1 className="font-serif text-4xl tracking-widest uppercase">
             <span className="normal-case">SwK</span> EVENT PLANNER
@@ -53,72 +170,71 @@ export default function Hero({ initialBanners }: HeroProps) {
   }
 
   return (
-    <section id="home" className="relative h-screen w-full overflow-hidden bg-black">
-      {/* Slides */}
+    <section id="home" className="relative top-0 h-dvh w-full overflow-hidden bg-black">
       {banners.map((banner, index) => {
         const isActive = index === activeIndex;
         return (
           <div
             key={banner.id}
-            className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
+            className={`absolute top-0 left-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
               isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
             }`}
           >
             {banner.type === 'video' ? (
               <video
-                src={banner.url}
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="absolute inset-0 w-full h-full object-cover scale-[1.03] transition-transform duration-[5000ms] ease-out"
-                style={{
-                  transform: isActive ? 'scale(1.0)' : 'scale(1.05)'
+                ref={(el) => {
+                  videoRefs.current[index] = el;
                 }}
+                src={banner.url}
+                muted
+                loop
+                playsInline
+                preload="auto"
+                // Paused until mask fades on first load; later slides autoplay via effect
+                className="absolute top-0 left-0 w-full h-full object-cover object-center"
               />
             ) : (
               <img
                 src={banner.url}
                 alt={banner.title}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-[5000ms] ease-out"
-                style={{
-                  transform: isActive ? 'scale(1.0)' : 'scale(1.05)'
-                }}
+                className="absolute top-0 left-0 w-full h-full object-cover transition-transform duration-[5000ms] ease-out"
+                style={{ transform: isActive ? 'scale(1)' : 'scale(1.05)' }}
               />
             )}
-            
-            {/* Soft Dark Vignette Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/40 to-black/50 z-10" />
 
-            {/* Slider Content Overlay */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center z-20 text-center px-6">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/35 to-black/45 z-10" />
+
+            <div
+              className={`absolute inset-0 flex flex-col items-center justify-center z-20 text-center px-6 transition-opacity duration-700 ${
+                isActive && uiReady ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
               <div className="max-w-4xl space-y-6">
-                <span 
+                <span
                   className={`block text-white/80 font-sans text-xs sm:text-sm font-light tracking-[0.4em] uppercase transition-all duration-1000 delay-300 ${
-                    isActive ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                    isActive && uiReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                   }`}
                 >
                   {banner.subtitle || 'LUXURY EVENT CURATORS'}
                 </span>
-                
-                <h1 
+
+                <h1
                   className={`text-white font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-wider leading-[1.1] transition-all duration-1000 delay-500 uppercase ${
-                    isActive ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                    isActive && uiReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                   }`}
                 >
                   {banner.title}
                 </h1>
-                
-                {/* Thin divider accent */}
+
                 <div
                   className={`mx-auto h-[1px] bg-white/40 transition-all duration-1000 delay-600 ${
-                    isActive ? 'w-24 opacity-100' : 'w-0 opacity-0'
+                    isActive && uiReady ? 'w-24 opacity-100' : 'w-0 opacity-0'
                   }`}
                 />
 
-                <div 
+                <div
                   className={`pt-6 flex flex-col sm:flex-row items-center justify-center gap-4 transition-all duration-1000 delay-700 ${
-                    isActive ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                    isActive && uiReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                   }`}
                 >
                   <Link
@@ -140,27 +256,41 @@ export default function Hero({ initialBanners }: HeroProps) {
         );
       })}
 
-      {/* Slide Navigation Controls */}
+      {/* Intro mask: full viewport, fades once video is ready, then play starts */}
+      <div
+        aria-hidden="true"
+        className={`absolute top-0 left-0 z-40 h-full w-full bg-black pointer-events-none transition-opacity duration-[650ms] ease-out ${
+          maskGone ? 'opacity-0' : 'opacity-100'
+        }`}
+      />
+
       {banners.length > 1 && (
         <>
           <button
             onClick={handlePrev}
-            className="absolute left-6 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full border border-white/10 bg-black/25 text-white hover:bg-white hover:text-black transition-colors duration-300"
+            className={`absolute left-6 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full border border-white/10 bg-black/25 text-white hover:bg-white hover:text-black transition-all duration-300 ${
+              uiReady ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            }`}
             aria-label="Previous slide"
           >
             <ChevronLeft size={20} />
           </button>
-          
+
           <button
             onClick={handleNext}
-            className="absolute right-6 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full border border-white/10 bg-black/25 text-white hover:bg-white hover:text-black transition-colors duration-300"
+            className={`absolute right-6 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full border border-white/10 bg-black/25 text-white hover:bg-white hover:text-black transition-all duration-300 ${
+              uiReady ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            }`}
             aria-label="Next slide"
           >
             <ChevronRight size={20} />
           </button>
 
-          {/* Dots Indicator */}
-          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 flex space-x-3">
+          <div
+            className={`absolute bottom-10 left-1/2 -translate-x-1/2 z-30 flex space-x-3 transition-opacity duration-500 ${
+              uiReady ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
             {banners.map((_, index) => (
               <button
                 key={index}
@@ -173,23 +303,23 @@ export default function Hero({ initialBanners }: HeroProps) {
             ))}
           </div>
 
-          {/* Slide Counter */}
-          <div className="hidden sm:flex absolute bottom-10 right-10 z-30 items-baseline font-serif text-white select-none">
-            <span className="text-2xl font-light">
-              {String(activeIndex + 1).padStart(2, '0')}
-            </span>
+          <div
+            className={`hidden sm:flex absolute bottom-10 right-10 z-30 items-baseline font-serif text-white select-none transition-opacity duration-500 ${
+              uiReady ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            <span className="text-2xl font-light">{String(activeIndex + 1).padStart(2, '0')}</span>
             <span className="mx-2 text-white/40 text-sm">/</span>
-            <span className="text-sm text-white/40">
-              {String(banners.length).padStart(2, '0')}
-            </span>
+            <span className="text-sm text-white/40">{String(banners.length).padStart(2, '0')}</span>
           </div>
         </>
       )}
 
-      {/* Scroll-down hint */}
       <button
         onClick={scrollToServices}
-        className="hidden sm:flex absolute bottom-10 left-10 z-30 flex-col items-center gap-3 text-white/70 hover:text-white transition-colors group"
+        className={`hidden sm:flex absolute bottom-10 left-10 z-30 flex-col items-center gap-3 text-white/70 hover:text-white transition-all group ${
+          uiReady ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        }`}
         aria-label="Scroll down"
       >
         <span className="font-sans text-[9px] tracking-[0.35em] uppercase [writing-mode:vertical-lr]">

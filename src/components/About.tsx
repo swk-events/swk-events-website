@@ -2,8 +2,8 @@
 
 import React from 'react';
 import Reveal from './Reveal';
-import diwaliStageImage from '../assets/images/chinese.jpg';
-import foodImage from '../assets/images/food.jpg';
+import diwaliStageImage from '../assets/images/diwali.webp';
+import aboutImage from '../assets/images/space.webp';
 
 export default function About() {
   const processSteps = [
@@ -94,7 +94,7 @@ export default function About() {
               {/* Main Image */}
               <div className="absolute top-0 right-0 w-[85%] h-[80%] overflow-hidden border border-black/5 bg-neutral-200">
                 <img
-                  src={diwaliStageImage.src}
+                  src={aboutImage.src}
                   alt="Diwali event stage produced by SwK"
                   className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-[1000ms] ease-out"
                 />
@@ -103,7 +103,7 @@ export default function About() {
               {/* Overlapping Detailed Image */}
               <div className="absolute bottom-0 left-0 w-[55%] h-[55%] overflow-hidden border border-black/10 shadow-2xl bg-neutral-300 z-20">
                 <img
-                  src={foodImage.src}
+                  src={diwaliStageImage.src}
                   alt="Cultural performance managed by SwK"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-[1500ms] ease-out"
                 />
