@@ -16,6 +16,7 @@ import {
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { getDb, getStorageClient } from './firebase';
 import { Banner, EventOffer, Review, MessageInquiry } from './db';
+import { optimizeImageForUpload } from './optimizeImage';
 
 function requireDb() {
   const db = getDb();
@@ -40,15 +41,18 @@ async function listCollection<T>(name: string, requiredField: string): Promise<T
 
 /* ---------- Storage ---------- */
 
-/** Uploads a media file to Firebase Storage and returns its public download URL. */
+/** Uploads a media file to Firebase Storage and returns its public download URL.
+ *  Images are compressed and converted to WebP before upload; videos pass through. */
 export async function uploadMedia(file: File, folder: 'banners' | 'events'): Promise<string> {
   const storage = getStorageClient();
   if (!storage) {
     throw new Error('Firebase Storage is not configured.');
   }
-  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+
+  const optimized = await optimizeImageForUpload(file);
+  const safeName = optimized.name.replace(/[^a-zA-Z0-9._-]/g, '_');
   const fileRef = ref(storage, `${folder}/${Date.now()}-${safeName}`);
-  await uploadBytes(fileRef, file, { contentType: file.type });
+  await uploadBytes(fileRef, optimized, { contentType: optimized.type });
   return getDownloadURL(fileRef);
 }
 

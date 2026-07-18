@@ -448,7 +448,7 @@ export default function AdminDashboard() {
                         onChange={(e) => setBannerFile(e.target.files?.[0] || null)}
                         className="w-full text-xs text-black/70 file:mr-4 file:py-2 file:px-4 file:border file:border-black/20 file:bg-transparent file:text-[10px] file:tracking-widest file:uppercase file:cursor-pointer hover:file:border-black transition-colors"
                       />
-                      <p className="mt-1 text-[9px] text-black/40 tracking-wide uppercase">Stored in Firebase Storage</p>
+                      <p className="mt-1 text-[9px] text-black/40 tracking-wide uppercase">Images compressed to WebP · Stored in Firebase Storage</p>
                     </div>
 
                     <div>
@@ -585,7 +585,7 @@ export default function AdminDashboard() {
                         onChange={(e) => setEventFile(e.target.files?.[0] || null)}
                         className="w-full text-xs text-black/70 file:mr-4 file:py-2 file:px-4 file:border file:border-black/20 file:bg-transparent file:text-[10px] file:tracking-widest file:uppercase file:cursor-pointer hover:file:border-black transition-colors"
                       />
-                      <p className="mt-1 text-[9px] text-black/40 tracking-wide uppercase">Stored in Firebase Storage</p>
+                      <p className="mt-1 text-[9px] text-black/40 tracking-wide uppercase">Images compressed to WebP · Stored in Firebase Storage</p>
                     </div>
 
                     <div>
