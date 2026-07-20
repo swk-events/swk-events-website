@@ -4,8 +4,8 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import Reveal from './Reveal';
-import preEventPlanningImage from '../assets/images/pre-event-planning.png';
-import eventDayManagementImage from '../assets/images/event-day-management.png';
+import preEventPlanningImage from '../assets/images/pre-event-planning.jpg';
+import eventDayManagementImage from '../assets/images/plan.jpg';
 import endToEnd from '../assets/images/end-to-end.jpg';
 import specialProjects from '../assets/images/special-projects.jpg';
 
