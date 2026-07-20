@@ -2,8 +2,8 @@
 
 import React from 'react';
 import Reveal from './Reveal';
-import diwaliStageImage from '../assets/images/diwali.webp';
-import aboutImage from '../assets/images/space.webp';
+import diwaliStageImage from '../assets/images/event.jpg';
+import aboutImage from '../assets/images/table.jpg';
 
 export default function About() {
   const processSteps = [
@@ -42,11 +42,11 @@ export default function About() {
   return (
     <section id="about" className="bg-background">
       {/* 1. Main Brand Story Section */}
-      <div className="py-24 sm:py-32 max-w-7xl mx-auto px-6 sm:px-12 border-b border-black/5">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+      <div className="py-12 px-6 sm:py-32 sm:px-12 max-w-7xl mx-auto border-b border-black/5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-20 items-center">
           
           {/* Left Column: Story/Copy */}
-          <div className="lg:col-span-6 space-y-8">
+          <div className="lg:col-span-6 space-y-6 sm:space-y-8">
             <div className="space-y-3">
               <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
                 01 / THE STUDIO
@@ -87,42 +87,52 @@ export default function About() {
             </div>
           </div>
           
-          {/* Right Column: Editorial Overlapping Images */}
-          <div className="lg:col-span-6 relative mt-12 lg:mt-0 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[480px] h-[550px]">
-              
-              {/* Main Image */}
-              <div className="absolute top-0 right-0 w-[85%] h-[80%] overflow-hidden border border-black/5 bg-neutral-200">
-                <img
-                  src={aboutImage.src}
-                  alt="Diwali event stage produced by SwK"
-                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-[1000ms] ease-out"
-                />
-              </div>
-              
-              {/* Overlapping Detailed Image */}
-              <div className="absolute bottom-0 left-0 w-[55%] h-[55%] overflow-hidden border border-black/10 shadow-2xl bg-neutral-300 z-20">
-                <img
-                  src={diwaliStageImage.src}
-                  alt="Cultural performance managed by SwK"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-[1500ms] ease-out"
-                />
-              </div>
-              
-              {/* Decorative Monogram Outline/Frame */}
-              <div className="absolute top-12 left-12 w-[80%] h-[75%] border border-black/10 -z-10 pointer-events-none flex items-center justify-center font-serif text-[12rem] text-black/2 font-bold select-none tracking-widest">
-                SwK
-              </div>
-              
+          {/* Right Column: Editorial image composition */}
+          <div className="lg:col-span-6 mt-8 sm:mt-10 lg:mt-0">
+            <div className="relative mx-auto w-full max-w-[520px]">
+              {/* Offset architectural frame */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-4 top-8 bottom-8 left-8 border border-black/10 sm:left-10"
+              />
+
+              {/* Primary portrait image */}
+              <Reveal from="right" className="relative z-10 ml-0 mr-6 mt-8 sm:mr-10 sm:mt-10">
+                <div className="overflow-hidden border border-black/10 bg-neutral-200">
+                  <div className="aspect-[4/5] overflow-hidden">
+                    <img
+                      src={aboutImage.src}
+                      alt="Elegant event table styling by SwK"
+                      className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out hover:scale-[1.03]"
+                    />
+                  </div>
+                </div>
+              </Reveal>
+
+              {/* Secondary landscape inset */}
+              <Reveal from="left" delay={120} className="absolute -bottom-6 left-6 z-20 w-[62%] sm:-bottom-8 sm:left-10 sm:w-[58%]">
+                <div className="border-[6px] border-background bg-background shadow-[0_18px_40px_rgba(0,0,0,0.12)]">
+                  <div className="aspect-[5/4] overflow-hidden border border-black/10">
+                    <img
+                      src={diwaliStageImage.src}
+                      alt="Grand event venue produced by SwK"
+                      className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out hover:scale-[1.04]"
+                    />
+                  </div>
+                </div>
+              </Reveal>
             </div>
+
+            {/* Space for the overlapping inset on mobile */}
+            <div className="h-10 sm:h-14" aria-hidden="true" />
           </div>
           
         </div>
       </div>
 
       {/* 2. Last Minute Promise Section */}
-      <div className="py-24 max-w-7xl mx-auto px-6 sm:px-12 border-b border-black/5">
-        <div className="bg-black/5 border border-black/15 p-8 sm:p-16 max-w-5xl mx-auto relative overflow-hidden">
+      <div className="py-14 px-4 sm:py-24 sm:px-12 max-w-7xl mx-auto border-b border-black/5">
+        <div className="bg-black/5 border border-black/15 p-6 sm:p-16 max-w-5xl mx-auto relative overflow-hidden">
           {/* Faint luxury background lettering */}
           <div className="absolute right-4 bottom-4 font-serif text-[8rem] font-bold text-black/[0.03] select-none pointer-events-none">
             Promise
@@ -152,7 +162,7 @@ export default function About() {
       </div>
 
       {/* 3. The 5-Step Process Section */}
-      <div className="py-24 sm:py-32 max-w-7xl mx-auto px-6 sm:px-12 relative overflow-hidden">
+      <div className="py-14 px-4 sm:py-32 sm:px-12 max-w-7xl mx-auto relative overflow-hidden">
         {/* Faded black logo watermark behind the section */}
         <img
           src="/swk-icon.png"
@@ -161,7 +171,7 @@ export default function About() {
           className="absolute -top-8 -right-10 sm:right-4 w-64 sm:w-[26rem] opacity-[0.05] select-none pointer-events-none [mask-image:linear-gradient(to_bottom,black_30%,transparent_95%)]"
         />
 
-        <div className="space-y-4 mb-20 text-center lg:text-left relative">
+        <div className="space-y-4 mb-12 sm:mb-20 text-center lg:text-left relative">
           <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
             02 / THE METHODOLOGY
           </span>
