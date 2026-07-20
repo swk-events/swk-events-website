@@ -43,7 +43,14 @@ export interface GalleryItem {
   url: string;
   category: string;
   title: string;
+  featured?: boolean;
   createdAt?: number;
+}
+
+export const MAX_FEATURED_GALLERY = 6;
+
+export function getFeaturedGalleryItems(items: GalleryItem[]): GalleryItem[] {
+  return items.filter((item) => item.featured).slice(0, MAX_FEATURED_GALLERY);
 }
 
 export interface Database {

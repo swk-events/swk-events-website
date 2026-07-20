@@ -4,12 +4,12 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
-import { Banner, EventOffer, Review, MessageInquiry, GalleryItem } from '@/lib/db';
+import { Banner, EventOffer, Review, MessageInquiry, GalleryItem, MAX_FEATURED_GALLERY } from '@/lib/db';
 import { getAuthClient, isFirebaseConfigured } from '@/lib/firebase';
 import {
   listBanners, addBanner, updateBanner, deleteBanner,
   listEvents, addEvent, updateEvent, deleteEvent,
-  listGallery, addGalleryItem, updateGalleryItem, deleteGalleryItem,
+  listGallery, addGalleryItem, updateGalleryItem, deleteGalleryItem, setGalleryFeatured,
   listReviews, addReview, setReviewApproval, deleteReview,
   listInquiries, deleteInquiry,
   uploadMedia,
@@ -300,7 +300,13 @@ export default function AdminDashboard() {
         if (galleryFiles[0]) {
           imageUrl = await uploadMedia(galleryFiles[0], 'gallery');
         }
-        await updateGalleryItem(editGalleryId, { url: imageUrl, category, title });
+        const existing = galleryItems.find((item) => item.id === editGalleryId);
+        await updateGalleryItem(editGalleryId, {
+          url: imageUrl,
+          category,
+          title,
+          featured: existing?.featured ?? false,
+        });
         resetGalleryForm();
         await fetchData();
         showStatus('Gallery photo updated.');
@@ -310,7 +316,7 @@ export default function AdminDashboard() {
       if (galleryFiles.length > 0) {
         for (const file of galleryFiles) {
           const imageUrl = await uploadMedia(file, 'gallery');
-          await addGalleryItem({ url: imageUrl, category, title });
+          await addGalleryItem({ url: imageUrl, category, title, featured: false });
         }
         resetGalleryForm();
         await fetchData();
@@ -322,7 +328,7 @@ export default function AdminDashboard() {
         return;
       }
 
-      await addGalleryItem({ url: galleryUrl, category, title });
+      await addGalleryItem({ url: galleryUrl, category, title, featured: false });
       resetGalleryForm();
       await fetchData();
       showStatus('Gallery photo added.');
@@ -350,6 +356,27 @@ export default function AdminDashboard() {
       showStatus('Gallery photo removed.');
     } catch {
       showStatus('Error removing gallery photo.', true);
+    }
+  };
+
+  const featuredCount = galleryItems.filter((item) => item.featured).length;
+
+  const handleToggleGalleryFeatured = async (item: GalleryItem) => {
+    if (!item.featured && featuredCount >= MAX_FEATURED_GALLERY) {
+      showStatus(`Maximum ${MAX_FEATURED_GALLERY} featured photos allowed on the homepage.`, true);
+      return;
+    }
+
+    try {
+      await setGalleryFeatured(item.id, !item.featured);
+      fetchData();
+      showStatus(
+        !item.featured
+          ? 'Photo featured on homepage.'
+          : 'Photo removed from homepage feature.'
+      );
+    } catch {
+      showStatus('Error updating featured status.', true);
     }
   };
 
@@ -1026,9 +1053,14 @@ export default function AdminDashboard() {
                 </div>
 
                 <div className="lg:col-span-7 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:pr-3 space-y-6">
-                  <h3 className="font-serif text-xl font-bold uppercase tracking-wider">
-                    Gallery Photos ({galleryItems.length})
-                  </h3>
+                  <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+                    <h3 className="font-serif text-xl font-bold uppercase tracking-wider">
+                      Gallery Photos ({galleryItems.length})
+                    </h3>
+                    <p className="font-sans text-[10px] tracking-widest text-black/50 uppercase">
+                      Featured on homepage: {featuredCount}/{MAX_FEATURED_GALLERY}
+                    </p>
+                  </div>
                   {galleryItems.length === 0 ? (
                     <p className="text-sm font-light text-black/40">No gallery photos uploaded yet.</p>
                   ) : (
@@ -1036,19 +1068,42 @@ export default function AdminDashboard() {
                       {galleryItems.map((item) => (
                         <div
                           key={item.id}
-                          className="border border-black/10 p-4 bg-white/20 flex flex-col justify-between space-y-4"
+                          className={`border p-4 bg-white/20 flex flex-col justify-between space-y-4 ${
+                            item.featured ? 'border-black' : 'border-black/10'
+                          }`}
                         >
                           <div className="relative aspect-video w-full overflow-hidden bg-black border border-black/10">
                             <img src={item.url} alt={item.title} className="w-full h-full object-cover" />
                             <span className="absolute top-2 left-2 bg-black text-white text-[8px] tracking-widest py-1 px-2 uppercase">
                               {item.category}
                             </span>
+                            {item.featured && (
+                              <span className="absolute top-2 right-2 flex items-center gap-1 bg-white text-black text-[8px] tracking-widest py-1 px-2 uppercase">
+                                <Star size={10} className="fill-black" />
+                                Featured
+                              </span>
+                            )}
                           </div>
 
                           <div className="space-y-1">
                             <h4 className="font-serif text-sm font-semibold uppercase">{item.title}</h4>
                             <p className="text-[10px] tracking-wide text-black/60 uppercase">{item.category}</p>
                           </div>
+
+                          <button
+                            onClick={() => handleToggleGalleryFeatured(item)}
+                            disabled={!item.featured && featuredCount >= MAX_FEATURED_GALLERY}
+                            className={`w-full flex items-center justify-center gap-2 text-[10px] tracking-widest py-2 border transition-all uppercase ${
+                              item.featured
+                                ? 'bg-black text-white border-black hover:bg-transparent hover:text-black'
+                                : featuredCount >= MAX_FEATURED_GALLERY
+                                  ? 'border-black/10 text-black/30 cursor-not-allowed'
+                                  : 'border-black/20 hover:border-black text-black/70'
+                            }`}
+                          >
+                            <Star size={12} className={item.featured ? 'fill-white' : ''} />
+                            {item.featured ? 'Remove from Homepage' : 'Feature on Homepage'}
+                          </button>
 
                           <div className="grid grid-cols-2 gap-2">
                             <button

@@ -3,14 +3,14 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { X, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
-import { GalleryItem } from '@/lib/db';
+import { GalleryItem, getFeaturedGalleryItems } from '@/lib/db';
 
 interface GalleryProps {
   items: GalleryItem[];
 }
 
 export default function Gallery({ items }: GalleryProps) {
-  const previewItems = items.slice(0, 5);
+  const previewItems = getFeaturedGalleryItems(items);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   useEffect(() => {
@@ -65,7 +65,7 @@ export default function Gallery({ items }: GalleryProps) {
 
         {previewItems.length === 0 ? (
           <div className="text-center py-16 text-black/40 font-sans text-xs uppercase tracking-widest">
-            Gallery photos coming soon.
+            Gallery photos coming soon. Feature up to 6 photos in the admin panel.
           </div>
         ) : (
           <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">

@@ -120,6 +120,10 @@ export async function updateGalleryItem(
   await updateDoc(doc(requireDb(), 'gallery', id), { ...data });
 }
 
+export async function setGalleryFeatured(id: string, featured: boolean): Promise<void> {
+  await updateDoc(doc(requireDb(), 'gallery', id), { featured });
+}
+
 export async function deleteGalleryItem(id: string): Promise<void> {
   await deleteDoc(doc(requireDb(), 'gallery', id));
 }
