@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Reveal from './Reveal';
-import diwaliStageImage from '../assets/images/event.jpg';
+import diwaliStageImage from '../assets/images/event-day-management.png';
 import aboutImage from '../assets/images/table.jpg';
 
 export default function About() {
