@@ -25,25 +25,8 @@ export default function Stats() {
   return (
     <section
       ref={sectionRef}
-      className="relative isolate min-h-[220px] overflow-hidden text-white sm:min-h-[340px]"
+      className="relative isolate min-h-[220px] overflow-hidden bg-black text-white sm:min-h-[340px]"
     >
-      {/* Full-bleed background image */}
-      <div
-        className={`absolute inset-0 -z-20 overflow-hidden transition-[clip-path] duration-[1400ms] ease-out ${
-          inView ? '[clip-path:inset(0_0_0_0)]' : '[clip-path:inset(0_0_0_100%)]'
-        }`}
-      >
-        <img
-          src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1920&q=90"
-          alt=""
-          aria-hidden="true"
-          className={`h-full w-full object-cover transition-transform duration-[1800ms] ease-out ${
-            inView ? 'scale-100' : 'scale-110'
-          }`}
-        />
-        <div className="absolute inset-0 bg-black/60" />
-      </div>
-
       <div className="mx-auto flex min-h-[220px] max-w-7xl items-center px-6 py-8 sm:min-h-[340px] sm:px-12 sm:py-14">
         <div className="relative w-full">
           <div className="overflow-hidden pb-2 sm:pb-4">
