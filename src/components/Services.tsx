@@ -4,8 +4,10 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import Reveal from './Reveal';
-import preEventPlanningImage from '../assets/pre-event-planning.jpg';
-import eventDayManagementImage from '../assets/Evnt-day-mgmnt.jpg';
+import preEventPlanningImage from '../assets/images/pre-event-planning.png';
+import eventDayManagementImage from '../assets/images/event-day-management.png';
+import endToEnd from '../assets/images/end-to-end.jpg';
+import specialProjects from '../assets/images/special-projects.jpg';
 
 interface Service {
   num: string;
@@ -35,14 +37,14 @@ const SERVICES: Service[] = [
     title: 'End-to-End Event Management',
     desc: 'Our integrated approach ensures consistency, efficiency, and exceptional quality, transforming ideas into unforgettable experiences while delivering complete peace of mind.',
     items: ['Product Launches', 'Office Launches', 'Brand Showcases', 'VIP Guest Management', 'Media Briefings', 'Ribbon Ceremonies'],
-    image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=85',
+    image: endToEnd.src,
   },
   {
     num: '04',
     title: 'Special Projects',
     desc: 'Tailor-made experiences where every detail aligns with your unique vision and objectives.',
     items: ['Delegation Visits', 'Investor Meets', 'CSR Showcases', 'Government Events', 'Exhibitions', 'Cultural Programs'],
-    image: 'https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=85',
+    image: specialProjects.src,
   },
 ];
 
