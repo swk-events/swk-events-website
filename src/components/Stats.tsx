@@ -49,15 +49,6 @@ export default function Stats() {
           </div>
         </div>
       </div>
-
-      <span
-        aria-hidden="true"
-        className={`absolute bottom-5 right-6 font-serif text-[10px] tracking-[0.3em] text-white/40 transition-opacity delay-1000 duration-700 sm:right-12 ${
-          inView ? 'opacity-100' : 'opacity-0'
-        }`}
-      >
-        EST. 2005
-      </span>
     </section>
   );
 }
