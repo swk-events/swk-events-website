@@ -4,6 +4,11 @@ import React from 'react';
 import Reveal from './Reveal';
 import diwaliStageImage from '../assets/images/event-day-management.png';
 import aboutImage from '../assets/images/table.jpg';
+import discover from '../assets/images/discover.jpg';
+import design from '../assets/images/design.png';
+import planb from '../assets/images/planb.jpg';
+import execute from '../assets/images/execute.jpg';
+import celebrate from '../assets/images/celebrate.jpg';
 
 export default function About() {
   const processSteps = [
@@ -11,31 +16,31 @@ export default function About() {
       num: '01',
       title: 'DISCOVER',
       desc: 'Understanding your objectives, audience, and unique event vision.',
-      image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80',
+      image: discover.src,
     },
     {
       num: '02',
       title: 'DESIGN',
       desc: 'Developing creative concepts, themes, bespoke layouts, and sensory experiences.',
-      image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80',
+      image: design.src,
     },
     {
       num: '03',
       title: 'PLAN',
       desc: 'Managing budgets, timelines, elite vendors, logistics, and master schedules.',
-      image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80',
+      image: planb.src,
     },
     {
       num: '04',
       title: 'EXECUTE',
       desc: 'Delivering flawless on-site coordination with our single dedicated management team.',
-      image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80',
+      image: execute.src,
     },
     {
       num: '05',
       title: 'CELEBRATE',
       desc: 'Creating memorable moments while ensuring every detail exceeds expectations.',
-      image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80',
+      image: celebrate.src,
     },
   ];
 
