@@ -44,14 +44,6 @@ export default function Stats() {
         <div className="absolute inset-0 bg-black/60" />
       </div>
 
-      {/* The seam draws vertically after the image opens. */}
-      <div
-        aria-hidden="true"
-        className={`absolute inset-y-0 left-[42%] hidden w-px origin-top bg-white/20 transition-transform delay-500 duration-1000 sm:block ${
-          inView ? 'scale-y-100' : 'scale-y-0'
-        }`}
-      />
-
       <div className="mx-auto flex min-h-[220px] max-w-7xl items-center px-6 py-8 sm:min-h-[340px] sm:px-12 sm:py-14">
         <div className="relative w-full">
           <div className="overflow-hidden pb-2 sm:pb-4">
