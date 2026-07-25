@@ -10,9 +10,13 @@ interface GalleryClientProps {
   initialItems: GalleryItem[];
 }
 
+const LOADER_SESSION_KEY = 'swk_gallery_loader_seen';
+
 export default function GalleryClient({ initialItems }: GalleryClientProps) {
   const [activeCategory, setActiveCategory] = useState('ALL');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [showLoader, setShowLoader] = useState(false);
+  const [loaderGone, setLoaderGone] = useState(true);
 
   const categories = useMemo(
     () => ['ALL', ...Array.from(new Set(initialItems.map((i) => i.category).filter(Boolean)))],
@@ -27,7 +31,28 @@ export default function GalleryClient({ initialItems }: GalleryClientProps) {
     [activeCategory, initialItems]
   );
 
-  // Reset filter if the active category was removed
+  // Initial page loader — only the first visit this session
+  useEffect(() => {
+    let fadeTimer: number | undefined;
+
+    const alreadySeen = sessionStorage.getItem(LOADER_SESSION_KEY) === '1';
+    if (alreadySeen) return;
+
+    setLoaderGone(false);
+    setShowLoader(true);
+
+    const holdTimer = window.setTimeout(() => {
+      sessionStorage.setItem(LOADER_SESSION_KEY, '1');
+      setShowLoader(false);
+      fadeTimer = window.setTimeout(() => setLoaderGone(true), 500);
+    }, 1200);
+
+    return () => {
+      window.clearTimeout(holdTimer);
+      if (fadeTimer) window.clearTimeout(fadeTimer);
+    };
+  }, []);
+
   useEffect(() => {
     if (activeCategory !== 'ALL' && !categories.includes(activeCategory)) {
       setActiveCategory('ALL');
@@ -64,6 +89,26 @@ export default function GalleryClient({ initialItems }: GalleryClientProps) {
 
   return (
     <div className="pt-20 bg-background">
+      {!loaderGone && (
+        <div
+          aria-hidden={!showLoader}
+          className={`fixed inset-0 z-[90] flex items-center justify-center bg-background transition-opacity duration-500 ease-out ${
+            showLoader ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+          }`}
+        >
+          <div className="text-center space-y-5">
+            <img
+              src="/swk-icon.png"
+              alt=""
+              className="mx-auto h-14 w-auto object-contain opacity-90"
+            />
+            <span className="block font-sans text-[10px] tracking-[0.4em] text-black/45 uppercase animate-pulse">
+              Loading Archive
+            </span>
+          </div>
+        </div>
+      )}
+
       <section className="max-w-7xl mx-auto px-6 sm:px-12 pt-16 sm:pt-24 pb-12">
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
@@ -115,7 +160,6 @@ export default function GalleryClient({ initialItems }: GalleryClientProps) {
                 <img
                   src={item.url}
                   alt={item.title}
-                  loading="lazy"
                   className="w-full object-cover group-hover:scale-[1.04] transition-transform duration-[900ms] ease-out"
                 />
                 <figcaption className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
@@ -220,7 +264,8 @@ export default function GalleryClient({ initialItems }: GalleryClientProps) {
                 {visibleItems[lightboxIndex].title}
               </h3>
               <span className="block font-serif text-sm text-white/40 pt-1">
-                {String(lightboxIndex + 1).padStart(2, '0')} / {String(visibleItems.length).padStart(2, '0')}
+                {String(lightboxIndex + 1).padStart(2, '0')} /{' '}
+                {String(visibleItems.length).padStart(2, '0')}
               </span>
             </div>
           </div>
