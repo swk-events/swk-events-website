@@ -125,7 +125,7 @@ export default function EventsClient({ initialEvents }: EventsClientProps) {
                         type="button"
                         onClick={() => scrollToEvent(event.id)}
                         aria-current={isActive ? 'true' : undefined}
-                        className={`group relative w-full flex items-baseline gap-4 py-4 border-b border-black/10 text-left transition-colors ${
+                        className={`group relative w-full flex items-baseline gap-4 py-4 pl-3 border-b border-black/10 text-left transition-colors ${
                           isActive ? 'bg-black/[0.03]' : 'hover:bg-black/[0.02]'
                         }`}
                       >
