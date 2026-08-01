@@ -89,11 +89,11 @@ export default function EventsClient({ initialEvents }: EventsClientProps) {
             </h1>
             <div className="mt-8 flex flex-col sm:flex-row sm:items-end gap-6 sm:gap-16">
               <p className="max-w-md font-sans text-sm text-white/70 font-light leading-relaxed">
-                Tailored architecture, production, and direction for high-concept gatherings —
+                Tailored architecture, production, and direction for high-concept gatherings,
                 delivered end to end by one dedicated team.
               </p>
               <span className="font-sans text-[10px] tracking-[0.3em] text-white/45 uppercase shrink-0">
-                {String(initialEvents.length).padStart(2, '0')} Disciplines — Dubai & Worldwide
+                {String(initialEvents.length).padStart(2, '0')} Disciplines · Dubai & Worldwide
               </span>
             </div>
           </Reveal>

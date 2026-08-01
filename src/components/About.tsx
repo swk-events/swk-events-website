@@ -68,10 +68,10 @@ export default function About() {
             
             <div className="space-y-6 font-sans text-sm text-black/75 leading-relaxed font-light">
               <p>
-                SwK Event Planner is a Dubai-based premier event management company specializing in delivering exceptional events with precision, creativity, and flawless execution. Led by founder <strong>Suzan Kouli</strong>, who brings over 20 years of industry experience, our studio has successfully managed events of every scale—from intimate celebrations to large-scale corporate productions.
+                SwK Event Planner is a Dubai-based premier event management company specializing in delivering exceptional events with precision, creativity, and flawless execution. Led by founder <strong>Suzan Kouli</strong>, who brings over 20 years of industry experience, our studio has successfully managed events of every scale, from intimate celebrations to large-scale corporate productions.
               </p>
               <p>
-                Our core strength lies in providing complete end-to-end event solutions. Rather than coordinating multiple vendors, you work with a single experienced team that manages every aspect of the event—encompassing concept development, budgeting, venue sourcing, vendor coordination, production, installation, and post-event dismantling.
+                Our core strength lies in providing complete end-to-end event solutions. Rather than coordinating multiple vendors, you work with a single experienced team that manages every aspect of the event, encompassing concept development, budgeting, venue sourcing, vendor coordination, production, installation, and post-event dismantling.
               </p>
             </div>
             
@@ -156,10 +156,10 @@ export default function About() {
             
             <div className="md:col-span-8 space-y-4">
               <p className="font-serif text-lg text-black/90 font-light italic leading-relaxed">
-                &ldquo;Because great events aren&apos;t defined by how much time you have—they&apos;re defined by how well they&apos;re delivered.&rdquo;
+                &ldquo;Because great events aren&apos;t defined by how much time you have. They&apos;re defined by how well they&apos;re delivered.&rdquo;
               </p>
               <p className="font-sans text-xs sm:text-sm text-black/75 font-light leading-relaxed">
-                The Last Minute Promise is more than our ability to respond quickly—it&apos;s our commitment to reliability, flexibility, and excellence. No matter the scale, complexity, or timeframe, we approach every project with the same dedication to creating experiences that exceed expectations and leave lasting impressions.
+                The Last Minute Promise is more than our ability to respond quickly. It&apos;s our commitment to reliability, flexibility, and excellence. No matter the scale, complexity, or timeframe, we approach every project with the same dedication to creating experiences that exceed expectations and leave lasting impressions.
               </p>
             </div>
           </div>

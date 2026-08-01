@@ -27,7 +27,7 @@ export default function Events({ events, onInquire }: EventsProps) {
             Events We Specialize In
           </h2>
           <p className="font-sans text-xs tracking-widest text-black/60 max-w-xl uppercase font-light leading-relaxed mx-auto lg:mx-0">
-            From corporate summits to private celebrations — the occasions we plan and deliver.
+            From corporate summits to private celebrations. The occasions we plan and deliver.
           </p>
         </div>
 

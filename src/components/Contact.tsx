@@ -79,7 +79,7 @@ export default function Contact({ events }: ContactProps) {
               <span className="italic font-light normal-case">Conversation</span>
             </h1>
             <p className="mt-8 max-w-md font-sans text-sm text-white/70 font-light leading-relaxed">
-              Share your occasion with our planning directors — we&apos;ll shape the concept,
+              Share your occasion with our planning directors. We&apos;ll shape the concept,
               logistics, and execution around your vision.
             </p>
           </Reveal>

@@ -66,7 +66,7 @@ export default function Services() {
               </h2>
             </div>
             <p className="font-sans text-xs tracking-widest text-white/50 max-w-md uppercase font-light leading-relaxed lg:text-right">
-              From bold ideas to seamless execution — six disciplines, one dedicated team.
+              From bold ideas to seamless execution. Six disciplines, one dedicated team.
             </p>
           </div>
         </Reveal>
@@ -156,7 +156,7 @@ export default function Services() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-8">
                   <span className="block font-sans text-[10px] tracking-[0.3em] text-white/60 uppercase mb-2">
-                    {SERVICES[activeIndex].num} — SIGNATURE SERVICE
+                    {SERVICES[activeIndex].num} · SIGNATURE SERVICE
                   </span>
                   <h4 className="font-serif text-2xl text-white font-bold uppercase tracking-wider">
                     {SERVICES[activeIndex].title}

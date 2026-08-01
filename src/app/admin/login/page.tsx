@@ -66,13 +66,13 @@ export default function AdminLogin() {
       if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
         setError('INVALID EMAIL OR PASSWORD');
       } else if (code === 'auth/too-many-requests') {
-        setError('TOO MANY ATTEMPTS — TRY AGAIN LATER');
+        setError('TOO MANY ATTEMPTS. TRY AGAIN LATER');
       } else if (code === 'auth/invalid-email') {
         setError('ENTER A VALID EMAIL ADDRESS');
       } else if (code === 'auth/user-disabled') {
         setError('THIS ACCOUNT HAS BEEN DISABLED');
       } else if (code === 'auth/network-request-failed') {
-        setError('NETWORK ERROR — CHECK YOUR CONNECTION');
+        setError('NETWORK ERROR. CHECK YOUR CONNECTION');
       } else {
         setError('INVALID EMAIL OR PASSWORD');
       }

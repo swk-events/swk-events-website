@@ -7,7 +7,7 @@ import Reveal from './Reveal';
 const FAQS = [
   {
     q: 'How far in advance should we book SwK for our event?',
-    a: 'For large-scale corporate events and weddings, we recommend engaging us 3–6 months in advance to secure premium venues and vendors. That said, our Last Minute Promise means we routinely deliver exceptional events on compressed timelines — reach out regardless of your timeframe.',
+    a: 'For large-scale corporate events and weddings, we recommend engaging us 3–6 months in advance to secure premium venues and vendors. That said, our Last Minute Promise means we routinely deliver exceptional events on compressed timelines. Reach out regardless of your timeframe.',
   },
   {
     q: 'What does end-to-end event management include?',
@@ -19,7 +19,7 @@ const FAQS = [
   },
   {
     q: 'Can you work within our budget?',
-    a: 'Absolutely. Every proposal is tailored to your budget and priorities. We are transparent about where each dirham goes and advise on where investment creates the most impact — without compromising the experience.',
+    a: 'Absolutely. Every proposal is tailored to your budget and priorities. We are transparent about where each dirham goes and advise on where investment creates the most impact, without compromising the experience.',
   },
   {
     q: 'What types and sizes of events do you handle?',

@@ -8,7 +8,7 @@ const PILLARS = [
   {
     icon: Compass,
     title: 'Aligned With Your Vision',
-    desc: "We don't just take briefs — we tune into your ambitions. Your goals shape every choice, every detail, every moment.",
+    desc: "We don't just take briefs. We tune into your ambitions. Your goals shape every choice, every detail, every moment.",
   },
   {
     icon: Gem,
@@ -64,7 +64,7 @@ export default function WhyUs() {
               Why Brands Trust <span className="normal-case">SwK</span>
             </h2>
             <p className="font-sans text-xs tracking-widest text-black/60 max-w-xl uppercase font-light leading-relaxed mx-auto">
-              Our proven approach to creating exceptional experiences — every single time.
+              Our proven approach to creating exceptional experiences, every single time.
             </p>
           </div>
         </Reveal>

@@ -20,7 +20,7 @@ const VALUES = [
   {
     num: '01',
     title: 'Precision',
-    desc: 'Every timeline, budget line, and stage cue is planned to the smallest detail — because flawless events are engineered, not improvised.',
+    desc: 'Every timeline, budget line, and stage cue is planned to the smallest detail, because flawless events are engineered, not improvised.',
   },
   {
     num: '02',
@@ -35,7 +35,7 @@ const VALUES = [
   {
     num: '04',
     title: 'Dedication',
-    desc: 'One senior team carries your event from the first call to the final teardown — no handoffs, no outsourced ownership.',
+    desc: 'One senior team carries your event from the first call to the final teardown. No handoffs, no outsourced ownership.',
   },
 ];
 
@@ -91,7 +91,7 @@ const MILESTONES = [
   {
     num: '04',
     year: 'Today',
-    text: 'A full-service studio operating globally from Dubai Marina — delivering everything from intimate dinners to thousand-guest productions.',
+    text: 'A full-service studio operating globally from Dubai Marina, delivering everything from intimate dinners to thousand-guest productions.',
   },
 ];
 
@@ -119,7 +119,7 @@ export default function AboutPage() {
               Event Planner
             </h1>
             <p className="mt-8 max-w-xl font-sans text-sm sm:text-base text-white/75 font-light leading-relaxed">
-              Dubai-based architects of occasions — one team, end to end, from the first concept
+              Dubai-based architects of occasions. One team, end to end, from the first concept
               sketch to the final farewell.
             </p>
           </Reveal>
@@ -197,12 +197,12 @@ export default function AboutPage() {
                   lack of ideas, but for lack of execution. Led by founder{' '}
                   <strong className="font-medium text-black">Suzan Kouli</strong>, who brings over
                   20 years of industry experience, our studio has successfully managed events of
-                  every scale — from intimate celebrations to large-scale corporate productions.
+                  every scale, from intimate celebrations to large-scale corporate productions.
                 </p>
                 <p>
                   Our core strength is complete end-to-end event direction. Rather than
                   coordinating multiple vendors, you work with a single experienced team that
-                  manages every aspect — concept, budgeting, venue, vendors, production,
+                  manages every aspect: concept, budgeting, venue, vendors, production,
                   installation, and teardown.
                 </p>
               </div>
@@ -247,7 +247,7 @@ export default function AboutPage() {
                 <div className="space-y-5 font-sans text-sm text-white/70 font-light leading-relaxed">
                   <p>
                     With more than two decades in the events industry, Suzan has directed
-                    productions across the corporate, luxury, and private spheres — from executive
+                    productions across the corporate, luxury, and private spheres, from executive
                     summits and brand launches to weddings staged for a thousand guests.
                   </p>
                   <p>
@@ -259,7 +259,7 @@ export default function AboutPage() {
                 </div>
                 <blockquote className="border-l border-white/30 pl-6">
                   <p className="font-serif text-lg sm:text-xl text-white/90 font-light italic leading-relaxed">
-                    &ldquo;Great events aren&apos;t defined by how much time you have — they&apos;re
+                    &ldquo;Great events aren&apos;t defined by how much time you have. They&apos;re
                     defined by how well they&apos;re delivered.&rdquo;
                   </p>
                 </blockquote>
@@ -292,7 +292,7 @@ export default function AboutPage() {
                 every single time
               </h3>
               <p className="font-sans text-sm text-black/70 font-light leading-relaxed max-w-md">
-                To relieve our clients of every operational burden by owning the event end to end —
+                To relieve our clients of every operational burden by owning the event end to end,
                 delivering experiences that exceed expectations regardless of scale, complexity, or
                 timeframe.
               </p>
@@ -309,7 +309,7 @@ export default function AboutPage() {
                 trusted event partner
               </h3>
               <p className="font-sans text-sm text-black/70 font-light leading-relaxed max-w-md">
-                To be the first name that comes to mind when an occasion truly matters — known for
+                To be the first name that comes to mind when an occasion truly matters, known for
                 creative impact, absolute reliability, and events people talk about for years.
               </p>
             </div>
@@ -375,11 +375,11 @@ export default function AboutPage() {
                 <span className="italic font-light normal-case">Promise</span>
               </h2>
               <p className="font-serif text-lg sm:text-xl text-white/85 font-light italic leading-relaxed">
-                &ldquo;Because great events aren&apos;t defined by how much time you have —
-                they&apos;re defined by how well they&apos;re delivered.&rdquo;
+                &ldquo;Because great events aren&apos;t defined by how much time you have.
+                They&apos;re defined by how well they&apos;re delivered.&rdquo;
               </p>
               <p className="font-sans text-sm text-white/60 font-light leading-relaxed max-w-2xl">
-                More than speed — reliability, flexibility, and excellence under pressure. No matter
+                More than speed: reliability, flexibility, and excellence under pressure. No matter
                 the scale, complexity, or timeframe, every project receives the same dedication to
                 experiences that exceed expectations.
               </p>

@@ -122,7 +122,7 @@ export default function GalleryClient({ initialItems }: GalleryClientProps) {
               </h1>
             </div>
             <p className="font-sans text-sm text-black/70 font-light leading-relaxed max-w-md">
-              A glimpse into the atmospheres, architectures, and details we construct — from
+              A glimpse into the atmospheres, architectures, and details we construct, from
               candlelit receptions to full-scale stage productions.
             </p>
           </div>

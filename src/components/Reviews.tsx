@@ -132,7 +132,7 @@ export default function Reviews({ reviews }: ReviewsProps) {
 
                   <div className="pt-4 border-t border-black/5">
                     <span className="block font-sans text-[10px] tracking-[0.2em] text-black/60 uppercase">
-                      — {review.company}
+                      {review.company}
                     </span>
                   </div>
                 </article>

@@ -77,7 +77,7 @@ export default function Footer() {
             </Link>
             <p className="text-xs font-light leading-relaxed text-white/50 max-w-xs">
               Dubai-based event management studio crafting luxury and corporate experiences
-              with precision, creativity, and flawless execution — led by founder Suzan Kouli.
+              with precision, creativity, and flawless execution, led by founder Suzan Kouli.
             </p>
             {/* Socials */}
             <div className="flex items-center gap-3 pt-2">
@@ -187,7 +187,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} <span className="normal-case">SwK</span> Event Planner. All rights reserved.
           </span>
           <span className="font-light text-white/40 uppercase">
-            Crafted in Dubai — Operating Globally
+            Crafted in Dubai · Operating Globally
           </span>
         </div>
       </div>
