@@ -25,7 +25,7 @@ const VALUES = [
   {
     num: '02',
     title: 'Creativity',
-    desc: 'From concept to décor, we design experiences that feel original to your brand and your story, never off-the-shelf.',
+    desc: 'From concept to decor, we design experiences that feel original to your brand and your story, never off the shelf.',
   },
   {
     num: '03',
@@ -61,7 +61,7 @@ const PROCESS_STEPS = [
   {
     num: '04',
     title: 'EXECUTE',
-    desc: 'Delivering flawless on-site coordination with our single dedicated management team.',
+    desc: 'Delivering flawless on site coordination with our single dedicated management team.',
     image: execute.src,
   },
   {
@@ -76,7 +76,7 @@ const MILESTONES = [
   {
     num: '01',
     year: 'The Beginning',
-    text: 'Suzan Kouli enters the events industry, building two decades of hands-on experience across weddings, corporate productions, and government functions.',
+    text: 'Suzan Kouli enters the events industry, building two decades of hands on experience across weddings, corporate productions, and government functions.',
   },
   {
     num: '02',
@@ -91,7 +91,7 @@ const MILESTONES = [
   {
     num: '04',
     year: 'Today',
-    text: 'A full-service studio operating globally from Dubai Marina, delivering everything from intimate dinners to thousand-guest productions.',
+    text: 'A full service studio operating globally from Dubai Marina, delivering everything from intimate dinners to thousand guest productions.',
   },
 ];
 
@@ -197,7 +197,7 @@ export default function AboutPage() {
                   lack of ideas, but for lack of execution. Led by founder{' '}
                   <strong className="font-medium text-black">Suzan Kouli</strong>, who brings over
                   20 years of industry experience, our studio has successfully managed events of
-                  every scale, from intimate celebrations to large-scale corporate productions.
+                  every scale, from intimate celebrations to large scale corporate productions.
                 </p>
                 <p>
                   Our core strength is complete end-to-end event direction. Rather than
@@ -253,7 +253,7 @@ export default function AboutPage() {
                   <p>
                     Her philosophy is uncompromising: the client should experience their own event
                     as a guest, not as a project manager. That belief shaped{' '}
-                    <span className="normal-case text-white">SwK</span>&apos;s single-team model,
+                    <span className="normal-case text-white">SwK</span>&apos;s single team model,
                     where one senior crew owns every detail and every outcome.
                   </p>
                 </div>

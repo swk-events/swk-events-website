@@ -28,8 +28,8 @@ const SERVICES: Service[] = [
   {
     num: '02',
     title: 'Event Day Management',
-    desc: 'On the day of the event, our dedicated team takes complete control of the execution, allowing clients to focus on their guests and objectives. We oversee venue setup, supplier coordination, technical production, stage management, registration, guest flow, entertainment scheduling, catering coordination, and real-time problem solving. With experienced event managers on-site, we ensure every aspect runs smoothly, delivering a seamless and memorable experience from start to finish.',
-    items: ['On-site coordination', 'Vendor management', 'Guest assistance', 'Program execution', 'Troubleshooting', 'VIP management'],
+    desc: 'On the day of the event, our dedicated team takes complete control of the execution, allowing clients to focus on their guests and objectives. We oversee venue setup, supplier coordination, technical production, stage management, registration, guest flow, entertainment scheduling, catering coordination, and real-time problem solving. With experienced event managers onsite, we ensure every aspect runs smoothly, delivering a seamless and memorable experience from start to finish.',
+    items: ['Onsite coordination', 'Vendor management', 'Guest assistance', 'Program execution', 'Troubleshooting', 'VIP management'],
     image: eventDayManagementImage.src,
   },
   {
@@ -42,7 +42,7 @@ const SERVICES: Service[] = [
   {
     num: '04',
     title: 'Special Projects',
-    desc: 'Tailor-made experiences where every detail aligns with your unique vision and objectives.',
+    desc: 'Tailor made experiences where every detail aligns with your unique vision and objectives.',
     items: ['Delegation Visits', 'Investor Meets', 'CSR Showcases', 'Government Events', 'Exhibitions', 'Cultural Programs'],
     image: specialProjects.src,
   },

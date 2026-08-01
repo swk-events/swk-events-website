@@ -7,15 +7,15 @@ import Reveal from './Reveal';
 const FAQS = [
   {
     q: 'How far in advance should we book SwK for our event?',
-    a: 'For large-scale corporate events and weddings, we recommend engaging us 3–6 months in advance to secure premium venues and vendors. That said, our Last Minute Promise means we routinely deliver exceptional events on compressed timelines. Reach out regardless of your timeframe.',
+    a: 'For large scale corporate events and weddings, we recommend engaging us 3–6 months in advance to secure premium venues and vendors. That said, our Last Minute Promise means we routinely deliver exceptional events on compressed timelines. Reach out regardless of your timeframe.',
   },
   {
     q: 'What does end-to-end event management include?',
-    a: 'Everything. Concept development, budgeting, venue sourcing, vendor coordination, production, permits and approvals, on-site management, entertainment booking, catering coordination, and post-event dismantling. You work with one dedicated team from the first call to the final teardown.',
+    a: 'Everything. Concept development, budgeting, venue sourcing, vendor coordination, production, permits and approvals, on site management, entertainment booking, catering coordination, and post event dismantling. You work with one dedicated team from the first call to the final teardown.',
   },
   {
     q: 'Do you manage events outside of Dubai?',
-    a: 'Yes. While we are headquartered in Dubai Marina, SwK is licensed to operate globally and has delivered events across the UAE and internationally, including destination weddings and multi-city corporate programs.',
+    a: 'Yes. While we are headquartered in Dubai Marina, SwK is licensed to operate globally and has delivered events across the UAE and internationally, including destination weddings and multi city corporate programs.',
   },
   {
     q: 'Can you work within our budget?',

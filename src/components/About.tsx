@@ -33,7 +33,7 @@ export default function About() {
     {
       num: '04',
       title: 'EXECUTE',
-      desc: 'Delivering flawless on-site coordination with our single dedicated management team.',
+      desc: 'Delivering flawless on site coordination with our single dedicated management team.',
       image: execute.src,
     },
     {
@@ -63,15 +63,15 @@ export default function About() {
             </div>
             
             <p className="font-serif text-lg sm:text-xl text-black/90 font-light italic leading-relaxed">
-              &ldquo;We transform vision into unforgettable experiences, ensuring a smooth and stress-free journey for our clients.&rdquo;
+              &ldquo;We transform vision into unforgettable experiences, ensuring a smooth and stress free journey for our clients.&rdquo;
             </p>
             
             <div className="space-y-6 font-sans text-sm text-black/75 leading-relaxed font-light">
               <p>
-                SwK Event Planner is a Dubai-based premier event management company specializing in delivering exceptional events with precision, creativity, and flawless execution. Led by founder <strong>Suzan Kouli</strong>, who brings over 20 years of industry experience, our studio has successfully managed events of every scale, from intimate celebrations to large-scale corporate productions.
+                SwK Event Planner is a Dubai based premier event management company specializing in delivering exceptional events with precision, creativity, and flawless execution. Led by founder <strong>Suzan Kouli</strong>, who brings over 20 years of industry experience, our studio has successfully managed events of every scale, from intimate celebrations to large scale corporate productions.
               </p>
               <p>
-                Our core strength lies in providing complete end-to-end event solutions. Rather than coordinating multiple vendors, you work with a single experienced team that manages every aspect of the event, encompassing concept development, budgeting, venue sourcing, vendor coordination, production, installation, and post-event dismantling.
+                Our core strength lies in providing complete end-to-end event solutions. Rather than coordinating multiple vendors, you work with a single experienced team that manages every aspect of the event, encompassing concept development, budgeting, venue sourcing, vendor coordination, production, installation, and post event dismantling.
               </p>
             </div>
             
