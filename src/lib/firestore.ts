@@ -139,6 +139,13 @@ export async function addReview(data: Omit<Review, 'id' | 'createdAt'>): Promise
   await addDoc(collection(requireDb(), 'reviews'), { ...data, createdAt: Date.now() });
 }
 
+export async function updateReview(
+  id: string,
+  data: Omit<Review, 'id' | 'createdAt'>
+): Promise<void> {
+  await updateDoc(doc(requireDb(), 'reviews', id), { ...data });
+}
+
 export async function setReviewApproval(id: string, approved: boolean): Promise<void> {
   await updateDoc(doc(requireDb(), 'reviews', id), { approved });
 }

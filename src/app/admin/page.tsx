@@ -10,7 +10,7 @@ import {
   listBanners, addBanner, updateBanner, deleteBanner,
   listEvents, addEvent, updateEvent, deleteEvent,
   listGallery, addGalleryItem, updateGalleryItem, deleteGalleryItem, setGalleryFeatured,
-  listReviews, addReview, setReviewApproval, deleteReview,
+  listReviews, addReview, updateReview, setReviewApproval, deleteReview,
   listInquiries, deleteInquiry,
   uploadMedia,
 } from '@/lib/firestore';
@@ -61,9 +61,11 @@ export default function AdminDashboard() {
   const [galleryUploading, setGalleryUploading] = useState(false);
 
   // Form States - Review
+  const [editReviewId, setEditReviewId] = useState<string | null>(null);
   const [reviewCompany, setReviewCompany] = useState('');
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewText, setReviewText] = useState('');
+  const [reviewApproved, setReviewApproved] = useState(true);
 
   // Active Inquiry detail modal
   const [activeMessage, setActiveMessage] = useState<MessageInquiry | null>(null);
@@ -381,24 +383,47 @@ export default function AdminDashboard() {
   };
 
   // CRUD Review
-  const handleAddReview = async (e: React.FormEvent) => {
+  const resetReviewForm = () => {
+    setEditReviewId(null);
+    setReviewCompany('');
+    setReviewRating(5);
+    setReviewText('');
+    setReviewApproved(true);
+  };
+
+  const handleSaveReview = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!reviewCompany || !reviewText) return;
 
     try {
-      await addReview({
+      const payload = {
         company: reviewCompany,
         rating: reviewRating,
         text: reviewText,
-        approved: true,
-      });
-      setReviewCompany('');
-      setReviewText('');
+        approved: reviewApproved,
+      };
+
+      if (editReviewId) {
+        await updateReview(editReviewId, payload);
+      } else {
+        await addReview({ ...payload, approved: true });
+      }
+
+      resetReviewForm();
       fetchData();
-      showStatus('Testimonial cataloged successfully.');
+      showStatus(editReviewId ? 'Testimonial updated successfully.' : 'Testimonial cataloged successfully.');
     } catch {
-      showStatus('Error cataloging testimonial.', true);
+      showStatus(editReviewId ? 'Error updating testimonial.' : 'Error cataloging testimonial.', true);
     }
+  };
+
+  const handleEditReviewClick = (review: Review) => {
+    setEditReviewId(review.id);
+    setReviewCompany(review.company);
+    setReviewRating(review.rating);
+    setReviewText(review.text);
+    setReviewApproved(review.approved);
+    document.getElementById('review-form-top')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleToggleReviewApproval = async (review: Review) => {
@@ -415,6 +440,7 @@ export default function AdminDashboard() {
     if (!confirm('Delete this review permanently?')) return;
     try {
       await deleteReview(id);
+      if (editReviewId === id) resetReviewForm();
       fetchData();
       showStatus('Review removed successfully.');
     } catch {
@@ -819,9 +845,11 @@ export default function AdminDashboard() {
             {activeTab === 'reviews' && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
                 {/* Form to add testimonial */}
-                <div className="lg:col-span-5 border border-black/10 p-8 bg-black/2.5">
-                  <h3 className="font-serif text-xl font-bold uppercase tracking-wider mb-6">Catalog Testimonial</h3>
-                  <form onSubmit={handleAddReview} className="space-y-5">
+                <div id="review-form-top" className="lg:col-span-5 border border-black/10 p-8 bg-black/2.5">
+                  <h3 className="font-serif text-xl font-bold uppercase tracking-wider mb-6">
+                    {editReviewId ? 'Edit Testimonial' : 'Catalog Testimonial'}
+                  </h3>
+                  <form onSubmit={handleSaveReview} className="space-y-5">
                     <div>
                       <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Corporate Sponsor / Company Name *</label>
                       <input 
@@ -859,12 +887,23 @@ export default function AdminDashboard() {
                       />
                     </div>
 
-                    <button 
-                      type="submit"
-                      className="w-full bg-black text-white hover:bg-neutral-900 border border-black hover:bg-transparent hover:text-black py-3 px-6 text-xs tracking-widest uppercase transition-all font-semibold"
-                    >
-                      Publish Testimonial
-                    </button>
+                    <div className="flex gap-3">
+                      <button 
+                        type="submit"
+                        className="flex-1 bg-black text-white hover:bg-neutral-900 border border-black hover:bg-transparent hover:text-black py-3 px-6 text-xs tracking-widest uppercase transition-all font-semibold"
+                      >
+                        {editReviewId ? 'Save Changes' : 'Publish Testimonial'}
+                      </button>
+                      {editReviewId && (
+                        <button
+                          type="button"
+                          onClick={resetReviewForm}
+                          className="border border-black/20 hover:border-black py-3 px-5 text-xs tracking-widest uppercase transition-all"
+                        >
+                          Cancel
+                        </button>
+                      )}
+                    </div>
                   </form>
                 </div>
 
@@ -904,7 +943,13 @@ export default function AdminDashboard() {
 
                           <p className="font-serif text-xs font-light italic leading-relaxed text-black/80">&ldquo;{rev.text}&rdquo;</p>
                           
-                          <div className="pt-2 flex justify-end">
+                          <div className="pt-2 flex justify-end gap-4">
+                            <button
+                              onClick={() => handleEditReviewClick(rev)}
+                              className="text-[9px] tracking-widest uppercase text-black/70 hover:text-black hover:underline"
+                            >
+                              Edit
+                            </button>
                             <button
                               onClick={() => handleDeleteReview(rev.id)}
                               className="text-[9px] tracking-widest uppercase text-red-900 hover:underline flex items-center space-x-1"
