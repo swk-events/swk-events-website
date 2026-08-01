@@ -446,9 +446,9 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-black font-sans pb-24 lg:h-dvh lg:min-h-0 lg:overflow-hidden lg:pb-0 lg:flex lg:flex-col">
+    <div className="min-h-screen bg-white text-black font-sans pb-24">
       {/* Top Banner Bar */}
-      <header className="border-b border-black/10 bg-white py-6 shrink-0 z-40">
+      <header className="border-b border-black/10 bg-white py-6 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-6 sm:px-12 flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
           <div className="flex items-baseline">
             <h1 className="font-serif text-2xl font-bold tracking-widest normal-case">SwK</h1>
@@ -476,7 +476,7 @@ export default function AdminDashboard() {
       </header>
 
       {/* Main Container */}
-      <main className="w-full max-w-7xl mx-auto px-6 sm:px-12 mt-12 lg:flex lg:flex-1 lg:min-h-0 lg:flex-col lg:overflow-hidden lg:pb-8">
+      <main className="w-full max-w-7xl mx-auto px-6 sm:px-12 mt-12 pb-16">
         {/* Status Messages */}
         {successMsg && (
           <div className="mb-6 bg-black text-white text-xs py-3 px-6 uppercase tracking-wider animate-fade-in border border-black">
@@ -490,7 +490,7 @@ export default function AdminDashboard() {
         )}
 
         {/* Tab Controls */}
-        <div className="flex flex-wrap border-b border-black/10 mb-10 gap-2 shrink-0 bg-white z-30">
+        <div className="flex flex-wrap border-b border-black/10 mb-10 gap-2 sticky top-[73px] z-30 bg-white">
           {[
             { id: 'banners', name: 'Banners', icon: <ImageIcon size={14} /> },
             { id: 'events', name: 'Events CRUD', icon: <Briefcase size={14} /> },
@@ -520,15 +520,15 @@ export default function AdminDashboard() {
             </span>
           </div>
         ) : (
-          <div className="space-y-12 lg:flex-1 lg:min-h-0 lg:overflow-hidden">
+          <div className="space-y-12">
             
             {/* TABS CONTAINER */}
 
             {/* TAB: BANNERS */}
             {activeTab === 'banners' && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:h-full lg:min-h-0 lg:overflow-hidden">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
                 {/* Form to add or edit */}
-                <div id="banner-form-top" className="lg:col-span-5 lg:self-start border border-black/10 p-8 bg-black/2.5">
+                <div id="banner-form-top" className="lg:col-span-5 border border-black/10 p-8 bg-black/2.5">
                   <h3 className="font-serif text-xl font-bold uppercase tracking-wider mb-6">
                     {editBannerId ? 'Edit Slider Item' : 'Add Slider Medium'}
                   </h3>
@@ -624,7 +624,7 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* List banners */}
-                <div className="lg:col-span-7 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:pr-3 space-y-6">
+                <div className="lg:col-span-7 space-y-6">
                   <h3 className="font-serif text-xl font-bold uppercase tracking-wider">Active Slider Items ({banners.length})</h3>
                   {banners.length === 0 ? (
                     <p className="text-sm font-light text-black/40">No slider banners created.</p>
@@ -674,9 +674,9 @@ export default function AdminDashboard() {
 
             {/* TAB: EVENTS CRUD */}
             {activeTab === 'events' && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:h-full lg:min-h-0 lg:overflow-hidden">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
                 {/* Event Form */}
-                <div id="event-form-top" className="lg:col-span-5 lg:self-start border border-black/10 p-8 bg-black/2.5">
+                <div id="event-form-top" className="lg:col-span-5 border border-black/10 p-8 bg-black/2.5">
                   <h3 className="font-serif text-xl font-bold uppercase tracking-wider mb-6">
                     {editEventId ? 'Edit Offering Record' : 'Create Event Offering'}
                   </h3>
@@ -769,7 +769,7 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* Event Directory */}
-                <div className="lg:col-span-7 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:pr-3 space-y-6">
+                <div className="lg:col-span-7 space-y-6">
                   <h3 className="font-serif text-xl font-bold uppercase tracking-wider">Directory Items ({events.length})</h3>
                   {events.length === 0 ? (
                     <p className="text-sm font-light text-black/40">No event records created.</p>
@@ -817,9 +817,9 @@ export default function AdminDashboard() {
 
             {/* TAB: REVIEWS CMS */}
             {activeTab === 'reviews' && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:h-full lg:min-h-0 lg:overflow-hidden">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
                 {/* Form to add testimonial */}
-                <div className="lg:col-span-5 lg:self-start border border-black/10 p-8 bg-black/2.5">
+                <div className="lg:col-span-5 border border-black/10 p-8 bg-black/2.5">
                   <h3 className="font-serif text-xl font-bold uppercase tracking-wider mb-6">Catalog Testimonial</h3>
                   <form onSubmit={handleAddReview} className="space-y-5">
                     <div>
@@ -869,7 +869,7 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* List testimonials */}
-                <div className="lg:col-span-7 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:pr-3 space-y-6">
+                <div className="lg:col-span-7 space-y-6">
                   <h3 className="font-serif text-xl font-bold uppercase tracking-wider">Testimonials Log ({reviews.length})</h3>
                   {reviews.length === 0 ? (
                     <p className="text-sm font-light text-black/40">No testimonials cataloged.</p>
@@ -923,8 +923,8 @@ export default function AdminDashboard() {
 
             {/* TAB: GALLERY */}
             {activeTab === 'gallery' && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:h-full lg:min-h-0 lg:overflow-hidden">
-                <div id="gallery-form-top" className="lg:col-span-5 lg:self-start border border-black/10 p-8 bg-black/2.5">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <div id="gallery-form-top" className="lg:col-span-5 border border-black/10 p-8 bg-black/2.5">
                   <h3 className="font-serif text-xl font-bold uppercase tracking-wider mb-6">
                     {editGalleryId ? 'Edit Gallery Photo' : 'Add Gallery Photos'}
                   </h3>
@@ -1052,7 +1052,7 @@ export default function AdminDashboard() {
                   </form>
                 </div>
 
-                <div className="lg:col-span-7 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:pr-3 space-y-6">
+                <div className="lg:col-span-7 space-y-6">
                   <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
                     <h3 className="font-serif text-xl font-bold uppercase tracking-wider">
                       Gallery Photos ({galleryItems.length})
@@ -1130,7 +1130,7 @@ export default function AdminDashboard() {
 
             {/* TAB: INQUIRIES LOG */}
             {activeTab === 'inquiries' && (
-              <div className="h-full min-h-0 overflow-y-auto overscroll-contain pr-3 space-y-6">
+              <div className="space-y-6">
                 <h3 className="font-serif text-xl font-bold uppercase tracking-wider">Client Inquiry Logs ({messages.length})</h3>
                 {messages.length === 0 ? (
                   <p className="text-sm font-light text-black/40">No inquiries logged in the system.</p>
