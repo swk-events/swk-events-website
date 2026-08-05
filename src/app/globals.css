@@ -8,8 +8,54 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-serif: var(--font-serif);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-big-caslon);
+}
+
+/* All heading tags use Big Caslon in normal/title case, lighter weight */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-big-caslon), ui-serif, Georgia, serif;
+  font-weight: 400;
+  text-transform: none;
+}
+
+@layer utilities {
+  h1.uppercase,
+  h2.uppercase,
+  h3.uppercase,
+  h4.uppercase,
+  h5.uppercase,
+  h6.uppercase {
+    text-transform: none;
+  }
+
+  h1.font-bold,
+  h2.font-bold,
+  h3.font-bold,
+  h4.font-bold,
+  h5.font-bold,
+  h6.font-bold,
+  h1.font-semibold,
+  h2.font-semibold,
+  h3.font-semibold,
+  h4.font-semibold,
+  h5.font-semibold,
+  h6.font-semibold {
+    font-weight: 400;
+  }
+}
+
+/* Italic subheadings in paragraphs keep Cormorant Garamond */
+p.italic,
+p .italic,
+p.font-serif.italic,
+p.italic.font-serif {
+  font-family: var(--font-cormorant), ui-serif, Georgia, serif;
 }
 
 /* Prevent horizontal scroll on mobile: overflow must be cut on <html>,
@@ -23,7 +69,7 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), sans-serif;
+  font-family: var(--font-inter), var(--font-sans), sans-serif;
   overflow-x: hidden;
   overflow-x: clip;
 }

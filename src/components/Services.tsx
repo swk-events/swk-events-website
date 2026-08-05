@@ -62,7 +62,7 @@ export default function Services() {
                 03 / OUR SERVICES
               </span>
               <h2 className="font-serif text-3xl sm:text-5xl font-bold uppercase leading-tight">
-              WHAT WE CRAFT
+              What We Craft
               </h2>
             </div>
             <p className="font-sans text-xs tracking-widest text-white/50 max-w-md uppercase font-light leading-relaxed lg:text-right">

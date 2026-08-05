@@ -14,31 +14,31 @@ export default function About() {
   const processSteps = [
     {
       num: '01',
-      title: 'DISCOVER',
+      title: 'Discover',
       desc: 'Understanding your objectives, audience, and unique event vision.',
       image: discover.src,
     },
     {
       num: '02',
-      title: 'DESIGN',
+      title: 'Design',
       desc: 'Developing creative concepts, themes, bespoke layouts, and sensory experiences.',
       image: design.src,
     },
     {
       num: '03',
-      title: 'PLAN',
+      title: 'Plan',
       desc: 'Managing budgets, timelines, elite vendors, logistics, and master schedules.',
       image: planb.src,
     },
     {
       num: '04',
-      title: 'EXECUTE',
+      title: 'Execute',
       desc: 'Delivering flawless on site coordination with our single dedicated management team.',
       image: execute.src,
     },
     {
       num: '05',
-      title: 'CELEBRATE',
+      title: 'Celebrate',
       desc: 'Creating memorable moments while ensuring every detail exceeds expectations.',
       image: celebrate.src,
     },

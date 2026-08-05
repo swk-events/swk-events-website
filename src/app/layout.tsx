@@ -1,15 +1,24 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 
+const bigCaslon = localFont({
+  src: "../../public/Fonts/BigCaslon.ttf",
+  variable: "--font-big-caslon",
+  display: "swap",
+  weight: "300",
+});
+
 const cormorant = Cormorant_Garamond({
-  variable: "--font-serif",
+  variable: "--font-cormorant",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 const inter = Inter({
-  variable: "--font-sans",
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -83,7 +92,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${cormorant.variable} h-full scroll-smooth`}
+      className={`${inter.variable} ${bigCaslon.variable} ${cormorant.variable} h-full scroll-smooth`}
     >
       <body className="min-h-full flex flex-col bg-background text-[#0A0A0A] font-sans antialiased">
         <Navbar />
