@@ -9,6 +9,14 @@ interface HeroProps {
   initialBanners: Banner[];
 }
 
+/** Title case for hero copy (CMS titles are often stored in ALL CAPS). */
+function toTitleCase(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/\b([a-z])/g, (char) => char.toUpperCase())
+    .replace(/\bSwk\b/g, 'SwK');
+}
+
 /**
  * Hero sequence:
  * 1. Video sits flush at viewport top (top: 0, full h-dvh)
@@ -160,10 +168,10 @@ export default function Hero({ initialBanners }: HeroProps) {
     return (
       <section id="home" className="relative h-dvh w-full flex items-center justify-center bg-black text-white">
         <div className="text-center">
-          <h1 className="font-serif text-4xl tracking-widest uppercase">
-            <span className="normal-case">SwK</span> EVENT PLANNER
+          <h1 className="font-serif text-4xl tracking-wide">
+            <span className="normal-case">SwK</span> Event Planner
           </h1>
-          <p className="font-sans text-xs tracking-widest text-white/60 mt-4 uppercase">Luxury Event Curators</p>
+          <p className="font-sans text-xs tracking-widest text-white/60 mt-4">Luxury Event Curators</p>
         </div>
       </section>
     );
@@ -211,19 +219,19 @@ export default function Hero({ initialBanners }: HeroProps) {
             >
               <div className="max-w-4xl space-y-6">
                 <span
-                  className={`block text-white/80 font-sans text-xs sm:text-sm font-light tracking-[0.4em] uppercase transition-all duration-1000 delay-300 ${
+                  className={`block text-white/80 font-sans text-xs sm:text-sm font-light tracking-[0.25em] transition-all duration-1000 delay-300 ${
                     isActive && uiReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                   }`}
                 >
-                  {banner.subtitle || 'LUXURY EVENT CURATORS'}
+                  {toTitleCase(banner.subtitle || 'Luxury Event Curators')}
                 </span>
 
                 <h1
-                  className={`text-white font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-wider leading-[1.1] transition-all duration-1000 delay-500 uppercase ${
+                  className={`text-white font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-wide leading-[1.1] transition-all duration-1000 delay-500 ${
                     isActive && uiReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                   }`}
                 >
-                  {banner.title}
+                  {toTitleCase(banner.title)}
                 </h1>
 
                 <div
