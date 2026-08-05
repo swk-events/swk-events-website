@@ -25,24 +25,25 @@ export default function Stats() {
   return (
     <section
       ref={sectionRef}
-      className="relative isolate min-h-[220px] overflow-hidden bg-black text-white sm:min-h-[340px]"
+      className="relative isolate overflow-hidden bg-black text-white"
     >
-      <div className="mx-auto flex min-h-[220px] max-w-7xl items-center px-6 py-8 sm:min-h-[340px] sm:px-12 sm:py-14">
+      <div className="mx-auto flex max-w-7xl items-center px-6 py-5 sm:px-12 sm:py-7">
         <div className="relative w-full">
-          <div className="overflow-hidden pb-2 sm:pb-4">
+          <div className="overflow-hidden pb-0.5 sm:pb-1">
             <h2
-              className={`font-serif text-5xl font-bold leading-[0.95] tracking-[-0.035em] text-white transition-all delay-400 duration-1000 sm:text-7xl lg:text-[6.5rem] ${
+              className={`font-serif text-3xl font-bold leading-[0.95] tracking-[-0.035em] text-white transition-all delay-400 duration-1000 sm:text-5xl lg:text-6xl ${
                 inView ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
               }`}
             >
               Elevating
             </h2>
           </div>
-          <div className="overflow-hidden pb-2 sm:pb-4 sm:pl-[18%]">
+          <div className="overflow-hidden pb-0.5 sm:pb-1 sm:pl-[18%]">
             <h2
-              className={`font-serif text-5xl font-light italic leading-[1.05] tracking-[-0.035em] text-white transition-all delay-600 duration-1000 sm:text-7xl lg:text-[6.5rem] ${
+              className={`text-3xl font-light italic leading-[1.05] tracking-[-0.035em] text-white transition-all delay-600 duration-1000 sm:text-5xl lg:text-6xl ${
                 inView ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
               }`}
+              style={{ fontFamily: 'var(--font-cormorant), ui-serif, Georgia, serif' }}
             >
               Every Occasion
             </h2>
