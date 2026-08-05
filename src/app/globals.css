@@ -50,6 +50,14 @@ h6 {
   }
 }
 
+/* Italic display accents — Cormorant Garamond (same as “Every Occasion”) */
+.font-cormorant-italic {
+  font-family: var(--font-cormorant), ui-serif, Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  text-transform: none;
+}
+
 /* Italic subheadings in paragraphs keep Cormorant Garamond */
 p.italic,
 p .italic,

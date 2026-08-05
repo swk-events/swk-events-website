@@ -15,7 +15,7 @@ const FAQS = [
   },
   {
     q: 'Do you manage events outside of Dubai?',
-    a: 'Yes. While we are headquartered in Dubai Marina, SwK is licensed to operate globally and has delivered events across the UAE and internationally, including destination weddings and multi city corporate programs.',
+    a: 'Yes. While we are headquartered in Dubai, SwK is licensed to operate globally and has delivered events across the UAE and internationally, including destination weddings and multi city corporate programs.',
   },
   {
     q: 'Can you work within our budget?',

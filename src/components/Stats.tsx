@@ -40,10 +40,9 @@ export default function Stats() {
           </div>
           <div className="overflow-hidden pb-0.5 sm:pb-1 sm:pl-[18%]">
             <h2
-              className={`text-3xl font-light italic leading-[1.05] tracking-[-0.035em] text-white transition-all delay-600 duration-1000 sm:text-5xl lg:text-6xl ${
+              className={`font-cormorant-italic text-3xl leading-[1.05] tracking-[-0.035em] text-white transition-all delay-600 duration-1000 sm:text-5xl lg:text-6xl ${
                 inView ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
               }`}
-              style={{ fontFamily: 'var(--font-cormorant), ui-serif, Georgia, serif' }}
             >
               Every Occasion
             </h2>

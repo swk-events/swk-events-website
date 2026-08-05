@@ -85,7 +85,7 @@ export default function EventsClient({ initialEvents }: EventsClientProps) {
             <h1 className="font-serif text-5xl sm:text-7xl lg:text-[6.5rem] font-bold text-white uppercase leading-[0.95] max-w-5xl">
               Events We
               <br />
-              <span className="italic font-light normal-case">Specialize In</span>
+              <span className="font-cormorant-italic">Specialize In</span>
             </h1>
             <div className="mt-8 flex flex-col sm:flex-row sm:items-end gap-6 sm:gap-16">
               <p className="max-w-md font-sans text-sm text-white/70 font-light leading-relaxed">

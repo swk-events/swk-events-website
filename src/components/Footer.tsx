@@ -158,7 +158,6 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin size={15} className="text-white/40 mt-0.5 shrink-0" />
                 <span className="text-white/50 leading-relaxed">
-                  Marina Plaza, Dubai Marina<br />
                   Dubai, United Arab Emirates
                 </span>
               </li>
