@@ -4,10 +4,11 @@ import React, { useState } from 'react';
 import Hero from '@/components/Hero';
 import Stats from '@/components/Stats';
 import About from '@/components/About';
+import Gallery from '@/components/Gallery';
+import Process from '@/components/Process';
 import Services from '@/components/Services';
 import Events from '@/components/Events';
 import WhyUs from '@/components/WhyUs';
-import Gallery from '@/components/Gallery';
 import Reviews from '@/components/Reviews';
 import Faq from '@/components/Faq';
 import CtaBand from '@/components/CtaBand';
@@ -38,8 +39,14 @@ export default function HomeClient({ initialData }: HomeClientProps) {
       {/* Animated Achievements Band */}
       <Stats />
 
-      {/* About Section */}
+      {/* About Section (story + Last Minute Promise) */}
       <About />
+
+      {/* Gallery Section — after Last Minute Promise */}
+      <Gallery items={initialData.gallery} />
+
+      {/* 5-step process */}
+      <Process />
 
       {/* Interactive Services Section */}
       <Services />
@@ -49,9 +56,6 @@ export default function HomeClient({ initialData }: HomeClientProps) {
 
       {/* Marquee + Why Us Pillars */}
       <WhyUs />
-
-      {/* Gallery Section */}
-      <Gallery items={initialData.gallery} />
 
       {/* Testimonials Section */}
       <Reviews reviews={initialData.reviews} />
