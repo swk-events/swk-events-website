@@ -42,7 +42,6 @@ export default function Navbar() {
     { name: 'ABOUT', href: '/about' },
     { name: 'EVENTS', href: '/events' },
     { name: 'GALLERY', href: '/gallery' },
-    { name: 'REVIEWS', href: '/reviews' },
     { name: 'CONTACT', href: '/contact' },
   ];
 
