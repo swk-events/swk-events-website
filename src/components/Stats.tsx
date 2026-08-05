@@ -27,7 +27,7 @@ export default function Stats() {
       ref={sectionRef}
       className="relative isolate overflow-hidden bg-black text-white"
     >
-      <div className="mx-auto flex max-w-7xl items-center px-6 py-5 sm:px-12 sm:py-7">
+      <div className="mx-auto flex max-w-7xl items-center px-6 py-2 sm:px-12 sm:py-3">
         <div className="relative w-full">
           <div className="overflow-hidden pb-0.5 sm:pb-1">
             <h2

@@ -68,7 +68,7 @@ export default function Contact({ events }: ContactProps) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/25" />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 pb-14 sm:pb-20 pt-32">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 pb-6 sm:pb-8 pt-32">
           <Reveal>
             <span className="block font-sans text-[10px] tracking-[0.4em] text-white/55 uppercase mb-6">
               Inquire
@@ -87,7 +87,7 @@ export default function Contact({ events }: ContactProps) {
       </section>
 
       {/* Details + form */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-12 py-16 sm:py-28">
+      <section className="max-w-7xl mx-auto px-6 sm:px-12 py-6 sm:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-start">
           {/* Sticky contact details */}
           <aside className="lg:col-span-4 space-y-10 lg:sticky lg:top-28">
@@ -331,7 +331,7 @@ export default function Contact({ events }: ContactProps) {
 
       {/* Closing band */}
       <section className="bg-black text-white">
-        <div className="max-w-7xl mx-auto px-6 sm:px-12 py-16 sm:py-24 text-center">
+        <div className="max-w-7xl mx-auto px-6 sm:px-12 py-6 sm:py-10 text-center">
           <Reveal>
             <span className="block font-sans text-xs tracking-[0.35em] text-white/45 uppercase mb-6">
               Prefer To Browse First

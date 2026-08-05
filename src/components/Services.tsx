@@ -52,11 +52,11 @@ export default function Services() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section id="services" className="py-24 sm:py-32 bg-[#0F0E0D] text-white relative overflow-hidden">
+    <section id="services" className="py-10 sm:py-12 bg-[#0F0E0D] text-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
         {/* Section Header */}
         <Reveal>
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-16 sm:mb-20">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-6 sm:mb-8">
             <div className="space-y-4">
               <span className="block font-sans text-xs tracking-[0.3em] text-white/40 uppercase">
                 03 / OUR SERVICES

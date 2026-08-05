@@ -47,7 +47,7 @@ export default function About() {
   return (
     <section id="about" className="bg-background">
       {/* 1. Main Brand Story Section */}
-      <div className="py-12 px-6 sm:py-32 sm:px-12 max-w-7xl mx-auto border-b border-black/5">
+      <div className="py-5 px-6 sm:py-12 sm:px-12 max-w-7xl mx-auto border-b border-black/5">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-20 items-center">
           
           {/* Left Column: Story/Copy */}
@@ -136,7 +136,7 @@ export default function About() {
       </div>
 
       {/* 2. Last Minute Promise Section */}
-      <div className="py-14 px-4 sm:py-24 sm:px-12 max-w-7xl mx-auto border-b border-black/5">
+      <div className="py-6 px-4 sm:py-10 sm:px-12 max-w-7xl mx-auto border-b border-black/5">
         <div className="bg-black/5 border border-black/15 p-6 sm:p-16 max-w-5xl mx-auto relative overflow-hidden">
           {/* Faint luxury background lettering */}
           <div className="absolute right-4 bottom-4 font-serif text-[8rem] font-bold text-black/[0.03] select-none pointer-events-none">
@@ -167,7 +167,7 @@ export default function About() {
       </div>
 
       {/* 3. The 5-Step Process Section */}
-      <div className="py-14 px-4 sm:py-32 sm:px-12 max-w-7xl mx-auto relative overflow-hidden">
+      <div className="py-6 px-4 sm:py-12 sm:px-12 max-w-7xl mx-auto relative overflow-hidden">
         {/* Faded black logo watermark behind the section */}
         <img
           src="/swk-icon.png"
@@ -176,7 +176,7 @@ export default function About() {
           className="absolute -top-8 -right-10 sm:right-4 w-64 sm:w-[26rem] opacity-[0.05] select-none pointer-events-none [mask-image:linear-gradient(to_bottom,black_30%,transparent_95%)]"
         />
 
-        <div className="space-y-4 mb-12 sm:mb-20 text-center lg:text-left relative">
+        <div className="space-y-4 mb-5 sm:mb-8 text-center lg:text-left relative">
           <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
             02 / THE METHODOLOGY
           </span>

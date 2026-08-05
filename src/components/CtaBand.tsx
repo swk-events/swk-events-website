@@ -63,7 +63,7 @@ export default function CtaBand() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/90" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 py-20 sm:py-28">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 py-8 sm:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-center">
           <div className="lg:col-span-5">
             <Reveal>

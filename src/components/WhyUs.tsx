@@ -53,10 +53,10 @@ export default function WhyUs() {
         </div>
       </div>
 
-      <div className="py-24 sm:py-32 max-w-7xl mx-auto px-6 sm:px-12">
+      <div className="py-10 sm:py-12 max-w-7xl mx-auto px-6 sm:px-12">
         {/* Section Header */}
         <Reveal>
-          <div className="space-y-4 mb-16 sm:mb-20 text-center">
+          <div className="space-y-4 mb-6 sm:mb-8 text-center">
             <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
               05 / THE DIFFERENCE
             </span>

@@ -49,9 +49,9 @@ export default function Gallery({ items }: GalleryProps) {
   };
 
   return (
-    <section id="gallery" className="py-24 sm:py-32 bg-background border-t border-black/5">
+    <section id="gallery" className="py-10 sm:py-12 bg-background border-t border-black/5">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
-        <div className="space-y-4 mb-20 text-center lg:text-left">
+        <div className="space-y-4 mb-8 text-center lg:text-left">
           <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
             06 / GALLERY
           </span>

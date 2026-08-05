@@ -48,7 +48,7 @@ export default function Reviews({ reviews }: ReviewsProps) {
   return (
     <section
       id="reviews"
-      className="py-24 sm:py-32 bg-background border-t border-black/5"
+      className="py-10 sm:py-12 bg-background border-t border-black/5"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -59,7 +59,7 @@ export default function Reviews({ reviews }: ReviewsProps) {
       }}
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-16 sm:mb-20">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-6 sm:mb-8">
           <div className="space-y-4 text-center lg:text-left">
             <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
               07 / TESTIMONIALS

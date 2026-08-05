@@ -77,7 +77,7 @@ export default function EventsClient({ initialEvents }: EventsClientProps) {
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/30" />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 pb-14 sm:pb-20 pt-32">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 pb-6 sm:pb-8 pt-32">
           <Reveal>
             <span className="block font-sans text-[10px] tracking-[0.4em] text-white/55 uppercase mb-6">
               The Portfolio
@@ -102,13 +102,13 @@ export default function EventsClient({ initialEvents }: EventsClientProps) {
 
       {/* 2. Listing — sticky index + alternating cases */}
       {initialEvents.length === 0 ? (
-        <section className="max-w-7xl mx-auto px-6 sm:px-12 py-24 text-center">
+        <section className="max-w-7xl mx-auto px-6 sm:px-12 py-10 text-center">
           <p className="font-sans text-xs uppercase tracking-widest text-black/40">
             Our event listings are being updated. Please check back shortly.
           </p>
         </section>
       ) : (
-        <section className="max-w-7xl mx-auto px-6 sm:px-12 py-16 sm:py-28">
+        <section className="max-w-7xl mx-auto px-6 sm:px-12 py-6 sm:py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Sticky index */}
             <aside className="hidden lg:block lg:col-span-3 lg:sticky lg:top-28">
@@ -267,7 +267,7 @@ export default function EventsClient({ initialEvents }: EventsClientProps) {
         >
           SwK
         </div>
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 py-20 sm:py-28">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 py-8 sm:py-12">
           <Reveal>
             <div className="max-w-3xl mx-auto text-center space-y-6">
               <span className="block font-sans text-xs tracking-[0.35em] text-white/45 uppercase">

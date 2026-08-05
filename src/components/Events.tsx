@@ -15,11 +15,11 @@ export default function Events({ events, onInquire }: EventsProps) {
   const previewEvents = events.slice(0, 4);
 
   return (
-    <section id="events" className="py-24 sm:py-32 bg-background border-t border-black/5">
+    <section id="events" className="py-10 sm:py-12 bg-background border-t border-black/5">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
         
         {/* Section Header */}
-        <div className="space-y-4 mb-20 text-center lg:text-left">
+        <div className="space-y-4 mb-8 text-center lg:text-left">
           <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase">
             04 / PORTFOLIO
           </span>
@@ -32,7 +32,7 @@ export default function Events({ events, onInquire }: EventsProps) {
         </div>
 
         {/* Dynamic Alternating Events List */}
-        <div className="space-y-24 sm:space-y-32">
+        <div className="space-y-10 sm:space-y-12">
           {previewEvents.map((event, index) => {
             const isEven = index % 2 === 0;
             return (

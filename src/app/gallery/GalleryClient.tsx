@@ -109,7 +109,7 @@ export default function GalleryClient({ initialItems }: GalleryClientProps) {
         </div>
       )}
 
-      <section className="max-w-7xl mx-auto px-6 sm:px-12 pt-16 sm:pt-24 pb-12">
+      <section className="max-w-7xl mx-auto px-6 sm:px-12 pt-6 sm:pt-10 pb-5">
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
             <div>
@@ -149,7 +149,7 @@ export default function GalleryClient({ initialItems }: GalleryClientProps) {
         </Reveal>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 sm:px-12 py-16 sm:py-20">
+      <section className="max-w-7xl mx-auto px-6 sm:px-12 py-6 sm:py-8">
         <div key={activeCategory} className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
           {visibleItems.map((item, index) => (
             <Reveal key={item.id} delay={(index % 3) * 80} className="break-inside-avoid mb-6">
@@ -194,7 +194,7 @@ export default function GalleryClient({ initialItems }: GalleryClientProps) {
         >
           SwK
         </div>
-        <div className="max-w-7xl mx-auto px-6 sm:px-12 py-20 sm:py-28 relative z-10 text-center">
+        <div className="max-w-7xl mx-auto px-6 sm:px-12 py-8 sm:py-12 relative z-10 text-center">
           <Reveal>
             <span className="block font-sans text-xs tracking-[0.35em] text-white/50 uppercase mb-6">
               YOUR EVENT, OUR NEXT FRAME

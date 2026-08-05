@@ -108,7 +108,7 @@ export default function AboutPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/25" />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 pb-14 sm:pb-20 pt-32">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 pb-6 sm:pb-8 pt-32">
           <Reveal>
             <span className="block font-sans text-[10px] tracking-[0.4em] text-white/55 uppercase mb-6">
               About the Studio
@@ -127,7 +127,7 @@ export default function AboutPage() {
       </section>
 
       {/* 2. Story — editorial split */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-12 py-16 sm:py-28 border-b border-black/5">
+      <section className="max-w-7xl mx-auto px-6 sm:px-12 py-6 sm:py-12 border-b border-black/5">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-5 space-y-8 lg:sticky lg:top-28">
             <Reveal>
@@ -231,7 +231,7 @@ export default function AboutPage() {
             </div>
           </Reveal>
 
-          <div className="bg-black text-white flex items-center px-6 sm:px-12 lg:px-16 py-16 sm:py-20">
+          <div className="bg-black text-white flex items-center px-6 sm:px-12 lg:px-16 py-6 sm:py-8">
             <Reveal from="right">
               <div className="max-w-lg space-y-8">
                 <div className="space-y-3">
@@ -270,12 +270,12 @@ export default function AboutPage() {
       </section>
 
       {/* 4. Mission + Vision — single composition band */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-12 py-16 sm:py-28 border-b border-black/5">
+      <section className="max-w-7xl mx-auto px-6 sm:px-12 py-6 sm:py-12 border-b border-black/5">
         <Reveal>
           <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase mb-4">
             03 / Direction
           </span>
-          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-black uppercase leading-[1.05] max-w-3xl mb-16">
+          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-black uppercase leading-[1.05] max-w-3xl mb-6">
             Mission &amp; Vision
           </h2>
         </Reveal>
@@ -318,10 +318,10 @@ export default function AboutPage() {
       </section>
 
       {/* 5. Values — numbered list, not cards */}
-      <section className="bg-black text-white py-16 sm:py-28">
+      <section className="bg-black text-white py-6 sm:py-12">
         <div className="max-w-7xl mx-auto px-6 sm:px-12">
           <Reveal>
-            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14 sm:mb-20">
+            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-6 sm:mb-8">
               <div>
                 <span className="block font-sans text-xs tracking-[0.3em] text-white/45 uppercase mb-4">
                   04 / What Guides Us
@@ -337,7 +337,7 @@ export default function AboutPage() {
           <div className="divide-y divide-white/10 border-y border-white/10">
             {VALUES.map((value, index) => (
               <Reveal key={value.num} delay={index * 80}>
-                <div className="group grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-8 py-8 sm:py-10 items-start">
+                <div className="group grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-8 py-3 sm:py-4 items-start">
                   <span className="sm:col-span-2 font-serif text-3xl font-light text-white/30 group-hover:text-white/60 transition-colors duration-500">
                     {value.num}
                   </span>
@@ -363,7 +363,7 @@ export default function AboutPage() {
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-black/75" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 py-20 sm:py-28">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 py-8 sm:py-12">
           <Reveal>
             <div className="max-w-3xl space-y-6 text-white">
               <span className="block font-sans text-[10px] tracking-[0.3em] text-white/50 uppercase">
@@ -389,7 +389,7 @@ export default function AboutPage() {
       </section>
 
       {/* 7. Journey — editorial chapters (sticky title like Story) */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-12 py-16 sm:py-28 border-b border-black/5">
+      <section className="max-w-7xl mx-auto px-6 sm:px-12 py-6 sm:py-12 border-b border-black/5">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
             <Reveal>
@@ -423,7 +423,7 @@ export default function AboutPage() {
             <div className="divide-y divide-black/10 border-y border-black/10">
               {MILESTONES.map((m, index) => (
                 <Reveal key={m.num} delay={index * 90}>
-                  <article className="group grid grid-cols-[auto_1fr] gap-6 sm:gap-10 py-8 sm:py-12 items-start">
+                  <article className="group grid grid-cols-[auto_1fr] gap-6 sm:gap-10 py-3 sm:py-5 items-start">
                     <span className="font-serif text-5xl sm:text-7xl font-light text-black/15 leading-none group-hover:text-black/35 transition-colors duration-500 tabular-nums">
                       {m.num}
                     </span>
@@ -450,9 +450,9 @@ export default function AboutPage() {
       </section>
 
       {/* 8. Process */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-12 py-16 sm:py-28">
+      <section className="max-w-7xl mx-auto px-6 sm:px-12 py-6 sm:py-12">
         <Reveal>
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14 sm:mb-20">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-6 sm:mb-8">
             <div>
               <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase mb-4">
                 06 / The Methodology
@@ -500,7 +500,7 @@ export default function AboutPage() {
       <Stats />
 
       {/* 10. Closing CTA */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-12 py-20 sm:py-28 text-center">
+      <section className="max-w-7xl mx-auto px-6 sm:px-12 py-8 sm:py-12 text-center">
         <Reveal>
           <span className="block font-sans text-xs tracking-[0.35em] text-black/50 uppercase mb-6">
             Ready When You Are
