@@ -71,32 +71,24 @@ export default function Navbar() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 flex justify-between items-center">
         {/* Brand Logo */}
         <Link href="/" className="group flex items-center select-none">
-          <span className="relative block h-10 sm:h-12 w-[64px] sm:w-[84px]">
-            {/* Both variants stacked; cross-fade on scroll */}
+          <span className="relative block h-9 sm:h-11 w-[140px] sm:w-[180px]">
+            {/* Black wordmark for solid/light header */}
             <img
-              src="/swk-icon-white.png"
+              src="/SwK_Logo_header.svg"
               alt="SwK Event Planner"
-              className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${
-                solid ? 'opacity-0' : 'opacity-100'
-              }`}
-            />
-            <img
-              src="/swk-icon.png"
-              alt=""
-              aria-hidden="true"
-              className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${
+              className={`absolute inset-0 h-full w-full object-contain object-left transition-opacity duration-500 ${
                 solid ? 'opacity-100' : 'opacity-0'
               }`}
             />
-          </span>
-          <span
-            className={`font-sans text-[10px] tracking-[0.35em] ml-3 transition-colors duration-500 uppercase font-medium ${
-              solid
-                ? 'text-black/65 group-hover:text-black'
-                : 'text-white/80 group-hover:text-white'
-            }`}
-          >
-            Event<br />Planner
+            {/* White wordmark for transparent hero header */}
+            <img
+              src="/SwK_Logo_header.svg"
+              alt=""
+              aria-hidden="true"
+              className={`absolute inset-0 h-full w-full object-contain object-left brightness-0 invert transition-opacity duration-500 ${
+                solid ? 'opacity-0' : 'opacity-100'
+              }`}
+            />
           </span>
         </Link>
 

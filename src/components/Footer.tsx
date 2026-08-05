@@ -65,15 +65,12 @@ export default function Footer() {
 
           {/* Brand column */}
           <div className="lg:col-span-4 space-y-6">
-            <Link href="/" className="inline-flex items-center gap-3 select-none">
+            <Link href="/" className="inline-flex items-center select-none">
               <img
-                src="/swk-icon-white.png"
+                src="/SwK_Logo_Footer.svg"
                 alt="SwK Event Planner"
-                className="h-12 w-auto object-contain"
+                className="h-24 w-auto object-contain brightness-0 invert sm:h-28"
               />
-              <span className="font-sans text-[10px] tracking-[0.35em] text-white/80 uppercase font-medium">
-                Event <br /> Planner
-              </span>
             </Link>
             <p className="text-xs font-light leading-relaxed text-white/50 max-w-xs">
               Dubai-based event management studio crafting luxury and corporate experiences
