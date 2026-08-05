@@ -219,11 +219,11 @@ export default function Hero({ initialBanners }: HeroProps) {
             >
               <div className="max-w-4xl space-y-6">
                 <span
-                  className={`block text-white/80 font-sans text-xs sm:text-sm font-light tracking-[0.25em] transition-all duration-1000 delay-300 ${
+                  className={`block text-white/80 font-sans text-xs sm:text-sm font-light tracking-[0.4em] uppercase transition-all duration-1000 delay-300 ${
                     isActive && uiReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                   }`}
                 >
-                  {toTitleCase(banner.subtitle || 'Luxury Event Curators')}
+                  {banner.subtitle || 'Luxury Event Curators'}
                 </span>
 
                 <h1
