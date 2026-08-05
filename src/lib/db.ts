@@ -7,6 +7,8 @@ export interface Banner {
   title: string;
   subtitle: string;
   type: 'video' | 'image';
+  /** Display order on the homepage hero (lower = earlier). */
+  order?: number;
   createdAt?: number;
 }
 
@@ -73,6 +75,19 @@ function byCreatedAtAsc<T extends { createdAt?: number }>(a: T, b: T) {
   return (a.createdAt ?? 0) - (b.createdAt ?? 0);
 }
 
+/** Homepage hero order: explicit `order` first, then createdAt for older docs. */
+export function sortBanners(banners: Banner[]): Banner[] {
+  const hasOrder = banners.some((b) => typeof b.order === 'number');
+  return [...banners].sort((a, b) => {
+    if (hasOrder) {
+      const ao = a.order ?? Number.MAX_SAFE_INTEGER;
+      const bo = b.order ?? Number.MAX_SAFE_INTEGER;
+      if (ao !== bo) return ao - bo;
+    }
+    return (a.createdAt ?? 0) - (b.createdAt ?? 0);
+  });
+}
+
 /** Convert Firestore Timestamps to millis so data can cross the server/client boundary. */
 function toPlain(value: unknown): unknown {
   if (value && typeof value === 'object') {
@@ -117,11 +132,12 @@ export async function readDb(): Promise<Database> {
     ]);
 
     banners.sort(byCreatedAtAsc);
+    const sortedBanners = sortBanners(banners);
     events.sort(byCreatedAtAsc);
     reviews.sort(byCreatedAtAsc);
     gallery.sort(byCreatedAtAsc);
 
-    return { banners, events, reviews, messages: [], gallery };
+    return { banners: sortedBanners, events, reviews, messages: [], gallery };
   } catch (error) {
     console.error('[db] Error reading from Firestore:', error);
     return EMPTY_DB;

@@ -7,7 +7,7 @@ import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { Banner, EventOffer, Review, MessageInquiry, GalleryItem, MAX_FEATURED_GALLERY } from '@/lib/db';
 import { getAuthClient, isFirebaseConfigured } from '@/lib/firebase';
 import {
-  listBanners, addBanner, updateBanner, deleteBanner,
+  listBanners, addBanner, updateBanner, deleteBanner, reorderBanners,
   listEvents, addEvent, updateEvent, deleteEvent,
   listGallery, addGalleryItem, updateGalleryItem, deleteGalleryItem, setGalleryFeatured,
   listReviews, addReview, updateReview, setReviewApproval, deleteReview,
@@ -16,7 +16,8 @@ import {
 } from '@/lib/firestore';
 import { 
   Trash2, Plus, LogOut, CheckCircle, XCircle, Eye, 
-  Settings, Image as ImageIcon, Briefcase, Star, MessageSquare, Images 
+  Settings, Image as ImageIcon, Briefcase, Star, MessageSquare, Images,
+  ChevronUp, ChevronDown
 } from 'lucide-react';
 
 type Tab = 'banners' | 'events' | 'gallery' | 'reviews' | 'inquiries';
@@ -179,9 +180,17 @@ export default function AdminDashboard() {
       };
 
       if (editBannerId) {
-        await updateBanner(editBannerId, payload);
+        const existing = banners.find((b) => b.id === editBannerId);
+        await updateBanner(editBannerId, {
+          ...payload,
+          ...(typeof existing?.order === 'number' ? { order: existing.order } : {}),
+        });
       } else {
-        await addBanner(payload);
+        const nextOrder =
+          banners.length === 0
+            ? 0
+            : Math.max(...banners.map((b, i) => (typeof b.order === 'number' ? b.order : i))) + 1;
+        await addBanner({ ...payload, order: nextOrder });
       }
 
       const wasEditing = Boolean(editBannerId);
@@ -213,6 +222,26 @@ export default function AdminDashboard() {
       showStatus('Banner deleted successfully.');
     } catch {
       showStatus('Error deleting banner.', true);
+    }
+  };
+
+  const handleMoveBanner = async (id: string, direction: -1 | 1) => {
+    const index = banners.findIndex((b) => b.id === id);
+    const target = index + direction;
+    if (index < 0 || target < 0 || target >= banners.length) return;
+
+    const next = [...banners];
+    const [item] = next.splice(index, 1);
+    next.splice(target, 0, item);
+    const withOrder = next.map((b, i) => ({ ...b, order: i }));
+    setBanners(withOrder);
+
+    try {
+      await reorderBanners(withOrder.map((b) => b.id));
+      showStatus('Banner order updated.');
+    } catch {
+      fetchData();
+      showStatus('Error updating banner order.', true);
     }
   };
 
@@ -651,43 +680,75 @@ export default function AdminDashboard() {
 
                 {/* List banners */}
                 <div className="lg:col-span-7 space-y-6">
-                  <h3 className="font-serif text-xl font-bold uppercase tracking-wider">Active Slider Items ({banners.length})</h3>
+                  <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+                    <h3 className="font-serif text-xl font-bold uppercase tracking-wider">
+                      Active Slider Items ({banners.length})
+                    </h3>
+                    <p className="font-sans text-[10px] tracking-widest text-black/45 uppercase">
+                      Use arrows to set homepage order
+                    </p>
+                  </div>
                   {banners.length === 0 ? (
                     <p className="text-sm font-light text-black/40">No slider banners created.</p>
                   ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      {banners.map((b) => (
-                        <div key={b.id} className="border border-black/10 p-4 bg-white/20 flex flex-col justify-between space-y-4">
-                          <div className="relative aspect-video w-full overflow-hidden bg-black border border-black/10">
+                    <div className="space-y-4">
+                      {banners.map((b, index) => (
+                        <div
+                          key={b.id}
+                          className="border border-black/10 p-4 bg-white/20 flex flex-col sm:flex-row gap-4"
+                        >
+                          <div className="relative aspect-video sm:aspect-auto sm:w-40 sm:h-24 shrink-0 overflow-hidden bg-black border border-black/10">
                             {b.type === 'video' ? (
                               <video src={b.url} muted className="w-full h-full object-cover opacity-80" />
                             ) : (
                               <img src={b.url} alt={b.title} className="w-full h-full object-cover" />
                             )}
                             <span className="absolute top-2 left-2 bg-black text-white text-[8px] tracking-widest py-1 px-2 uppercase">
-                              {b.type}
+                              {String(index + 1).padStart(2, '0')} · {b.type}
                             </span>
                           </div>
-                          
-                          <div className="space-y-1">
+
+                          <div className="flex-1 min-w-0 space-y-1">
                             <h4 className="font-serif text-sm font-semibold uppercase">{b.title}</h4>
                             <p className="text-[10px] tracking-wide text-black/60 truncate">{b.subtitle}</p>
                             <p className="text-[9px] text-black/40 truncate">{b.url}</p>
                           </div>
 
-                          <div className="grid grid-cols-2 gap-2">
+                          <div className="flex sm:flex-col gap-2 shrink-0">
                             <button
+                              type="button"
+                              onClick={() => handleMoveBanner(b.id, -1)}
+                              disabled={index === 0}
+                              className="inline-flex items-center justify-center gap-1 border border-black/20 hover:border-black disabled:opacity-30 disabled:cursor-not-allowed text-[10px] tracking-widest uppercase py-2 px-3 transition-colors"
+                              aria-label="Move banner earlier"
+                            >
+                              <ChevronUp size={12} />
+                              Up
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleMoveBanner(b.id, 1)}
+                              disabled={index === banners.length - 1}
+                              className="inline-flex items-center justify-center gap-1 border border-black/20 hover:border-black disabled:opacity-30 disabled:cursor-not-allowed text-[10px] tracking-widest uppercase py-2 px-3 transition-colors"
+                              aria-label="Move banner later"
+                            >
+                              <ChevronDown size={12} />
+                              Down
+                            </button>
+                            <button
+                              type="button"
                               onClick={() => handleEditBannerClick(b)}
-                              className="text-center border border-black/20 hover:border-black text-xs tracking-widest py-2 transition-colors uppercase"
+                              className="text-center border border-black/20 hover:border-black text-[10px] tracking-widest py-2 px-3 transition-colors uppercase"
                             >
                               Edit
                             </button>
                             <button
+                              type="button"
                               onClick={() => handleDeleteBanner(b.id)}
-                              className="flex items-center justify-center space-x-2 text-xs tracking-widest border border-red-900/30 text-red-950 hover:bg-red-900 hover:text-white py-2 transition-all uppercase"
+                              className="inline-flex items-center justify-center gap-1 text-[10px] tracking-widest border border-red-900/30 text-red-950 hover:bg-red-900 hover:text-white py-2 px-3 transition-all uppercase"
                             >
                               <Trash2 size={12} />
-                              <span>Remove</span>
+                              Remove
                             </button>
                           </div>
                         </div>

@@ -15,7 +15,7 @@ import {
 } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { getDb, getStorageClient } from './firebase';
-import { Banner, EventOffer, Review, MessageInquiry, GalleryItem } from './db';
+import { Banner, EventOffer, Review, MessageInquiry, GalleryItem, sortBanners } from './db';
 import { optimizeImageForUpload } from './optimizeImage';
 
 function requireDb() {
@@ -63,7 +63,7 @@ export async function uploadMedia(
 
 export async function listBanners(): Promise<Banner[]> {
   const banners = await listCollection<Banner>('banners', 'url');
-  return banners.sort(byCreatedAtAsc);
+  return sortBanners(banners);
 }
 
 export async function addBanner(data: Omit<Banner, 'id' | 'createdAt'>): Promise<void> {
@@ -72,9 +72,17 @@ export async function addBanner(data: Omit<Banner, 'id' | 'createdAt'>): Promise
 
 export async function updateBanner(
   id: string,
-  data: Omit<Banner, 'id' | 'createdAt'>
+  data: Partial<Omit<Banner, 'id' | 'createdAt'>>
 ): Promise<void> {
   await updateDoc(doc(requireDb(), 'banners', id), { ...data });
+}
+
+/** Persist homepage hero order from an ordered list of banner ids. */
+export async function reorderBanners(orderedIds: string[]): Promise<void> {
+  const db = requireDb();
+  await Promise.all(
+    orderedIds.map((id, index) => updateDoc(doc(db, 'banners', id), { order: index }))
+  );
 }
 
 export async function deleteBanner(id: string): Promise<void> {
