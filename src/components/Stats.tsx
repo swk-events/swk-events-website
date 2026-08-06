@@ -27,26 +27,15 @@ export default function Stats() {
       ref={sectionRef}
       className="relative isolate overflow-hidden bg-black text-white"
     >
-      <div className="mx-auto flex max-w-7xl items-center px-6 py-2 sm:px-12 sm:py-3">
-        <div className="relative w-full">
-          <div className="overflow-hidden pb-0.5 sm:pb-1">
-            <h2
-              className={`font-serif text-3xl font-bold leading-[0.95] tracking-[-0.035em] text-white transition-all delay-400 duration-1000 sm:text-5xl lg:text-6xl ${
-                inView ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
-              }`}
-            >
-              Elevating
-            </h2>
-          </div>
-          <div className="overflow-hidden pb-0.5 sm:pb-1 sm:pl-[18%]">
-            <h2
-              className={`font-caslon-italic text-3xl leading-[1.05] tracking-[-0.035em] text-white transition-all delay-600 duration-1000 sm:text-5xl lg:text-6xl ${
-                inView ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
-              }`}
-            >
-              Every Occasion
-            </h2>
-          </div>
+      <div className="mx-auto flex max-w-7xl items-center justify-center px-6 py-2 sm:px-12 sm:py-3">
+        <div className="w-full overflow-hidden pb-0.5 text-center sm:pb-1">
+          <h2
+            className={`font-serif text-3xl font-bold leading-[0.95] tracking-[-0.035em] text-white transition-all delay-400 duration-1000 sm:text-5xl lg:text-6xl ${
+              inView ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
+            }`}
+          >
+            Elevating Every Occasion
+          </h2>
         </div>
       </div>
     </section>
