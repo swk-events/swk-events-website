@@ -118,8 +118,7 @@ export default function GalleryClient({ initialItems }: GalleryClientProps) {
                 THE ARCHIVE
               </span>
               <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-black uppercase leading-[1.05]">
-                Visual <br />
-                <span className="font-caslon-italic">Narratives</span>
+                Visual Narratives
               </h1>
             </div>
             <p className="font-sans text-sm text-black/70 font-light leading-relaxed max-w-md">
@@ -201,7 +200,7 @@ export default function GalleryClient({ initialItems }: GalleryClientProps) {
               YOUR EVENT, OUR NEXT FRAME
             </span>
             <h2 className="font-serif text-3xl sm:text-5xl font-bold uppercase leading-tight max-w-3xl mx-auto">
-              Picture your occasion <span className="italic normal-case">here</span>
+              Picture Your Occasion Here
             </h2>
             <div className="mt-10">
               <Link

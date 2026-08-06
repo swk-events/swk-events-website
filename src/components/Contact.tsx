@@ -74,9 +74,7 @@ export default function Contact({ events }: ContactProps) {
               Inquire
             </span>
             <h1 className="font-serif text-5xl sm:text-7xl lg:text-[6.5rem] font-bold text-white uppercase leading-[0.95] max-w-5xl">
-              Start The
-              <br />
-              <span className="font-caslon-italic">Conversation</span>
+              Start The Conversation
             </h1>
             <p className="mt-8 max-w-md font-sans text-sm text-white/70 font-light leading-relaxed">
               Share your occasion with our planning directors. We&apos;ll shape the concept,
@@ -335,7 +333,7 @@ export default function Contact({ events }: ContactProps) {
               Prefer To Browse First
             </span>
             <h2 className="font-serif text-3xl sm:text-5xl font-bold uppercase leading-[1.05] max-w-3xl mx-auto">
-              Explore what we <span className="italic font-light normal-case">specialize</span> in
+              Explore What We Specialize In
             </h2>
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link

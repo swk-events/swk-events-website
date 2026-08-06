@@ -24,7 +24,7 @@ export default function ComingSoonPage() {
         </span>
 
         <h1 className="font-serif text-5xl sm:text-7xl font-bold uppercase leading-[1.05]">
-          Coming <span className="italic normal-case">Soon</span>
+          Coming Soon
         </h1>
 
         <div className="w-px h-12 bg-white/25 mx-auto" aria-hidden="true" />

@@ -114,9 +114,7 @@ export default function AboutPage() {
               About the Studio
             </span>
             <h1 className="font-serif text-5xl sm:text-7xl lg:text-[6.5rem] font-bold text-white uppercase leading-[0.95] max-w-5xl">
-              <span className="normal-case">SwK</span>
-              <br />
-              <span className="font-caslon-italic">Event Planner</span>
+              <span className="normal-case">SwK</span> Event Planner
             </h1>
             <p className="mt-8 max-w-xl font-sans text-sm sm:text-base text-white/75 font-light leading-relaxed">
               Dubai-based architects of occasions. One team, end to end, from the first concept
@@ -370,9 +368,7 @@ export default function AboutPage() {
                 The Signature Pledge
               </span>
               <h2 className="font-serif text-4xl sm:text-6xl font-bold uppercase leading-[1.05]">
-                Last Minute
-                <br />
-                <span className="italic font-light normal-case">Promise</span>
+                Last Minute Promise
               </h2>
               <p className="font-serif text-lg sm:text-xl text-white/85 font-light italic leading-relaxed">
                 &ldquo;Because great events aren&apos;t defined by how much time you have.
@@ -506,8 +502,7 @@ export default function AboutPage() {
             Ready When You Are
           </span>
           <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-black uppercase leading-[1.05] max-w-3xl mx-auto">
-            Let&apos;s write your <span className="italic normal-case font-light">next chapter</span>{' '}
-            together
+            Let&apos;s Write Your Next Chapter Together
           </h2>
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link

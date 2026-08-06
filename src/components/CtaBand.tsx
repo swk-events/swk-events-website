@@ -71,11 +71,7 @@ export default function CtaBand() {
                 READY WHEN YOU ARE
               </span>
               <h2 className="font-serif text-3xl sm:text-5xl font-bold uppercase leading-[1.12]">
-                Let&apos;s Craft Your Next
-                <span className="block font-caslon-italic normal-case">
-                  unforgettable
-                </span>
-                Experience
+                Let&apos;s Craft Your Next Unforgettable Experience
               </h2>
               <p className="font-sans text-xs tracking-widest text-white/55 uppercase font-light mt-6 max-w-md leading-relaxed">
                 Tell us about your vision and receive a tailored event proposal from our planning team.

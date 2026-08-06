@@ -48,7 +48,7 @@ h6.font-serif {
   text-transform: none;
 }
 
-/* Italic heading accents stay Caslon (allow oblique from Medium upright) */
+/* Headings never italic — brand face only (same as landing banners) */
 h1.italic,
 h2.italic,
 h3.italic,
@@ -64,9 +64,9 @@ h6 .italic,
 .font-caslon-italic,
 .font-cormorant-italic {
   font-family: "Big Caslon Medium", var(--font-big-caslon), Georgia, "Times New Roman", serif !important;
-  font-style: italic;
+  font-style: normal;
   font-weight: 500;
-  font-synthesis: style;
+  font-synthesis: none;
   text-transform: none;
 }
 

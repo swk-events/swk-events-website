@@ -5,6 +5,7 @@ import Link from 'next/link';
 import InquiryModal from '@/components/InquiryModal';
 import Reveal from '@/components/Reveal';
 import { EventOffer } from '@/lib/db';
+import eventHeroImage from '@/assets/images/event.jpg';
 
 interface EventsClientProps {
   initialEvents: EventOffer[];
@@ -15,7 +16,6 @@ export default function EventsClient({ initialEvents }: EventsClientProps) {
   const [activeEventId, setActiveEventId] = useState<string | null>(
     initialEvents[0]?.id ?? null
   );
-  const heroImage = initialEvents[0]?.image;
 
   useEffect(() => {
     if (initialEvents.length === 0) return;
@@ -63,18 +63,14 @@ export default function EventsClient({ initialEvents }: EventsClientProps) {
 
   return (
     <div className="bg-background">
-      {/* 1. Full-bleed hero */}
+      {/* 1. Full-bleed hero — dedicated visual, not reused from event cards below */}
       <section className="relative min-h-[70vh] sm:min-h-[85vh] flex items-end overflow-hidden">
-        {heroImage ? (
-          <img
-            src={heroImage}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        ) : (
-          <div className="absolute inset-0 bg-black" />
-        )}
+        <img
+          src={eventHeroImage.src}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/30" />
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 pb-6 sm:pb-8 pt-32">
@@ -83,9 +79,7 @@ export default function EventsClient({ initialEvents }: EventsClientProps) {
               The Portfolio
             </span>
             <h1 className="font-serif text-5xl sm:text-7xl lg:text-[6.5rem] font-bold text-white uppercase leading-[0.95] max-w-5xl">
-              Events We
-              <br />
-              <span className="font-caslon-italic">Specialize In</span>
+              Events We Specialize In
             </h1>
             <div className="mt-8 flex flex-col sm:flex-row sm:items-end gap-6 sm:gap-16">
               <p className="max-w-md font-sans text-sm text-white/70 font-light leading-relaxed">
@@ -274,7 +268,7 @@ export default function EventsClient({ initialEvents }: EventsClientProps) {
                 Beyond The Portfolio
               </span>
               <h2 className="font-serif text-3xl sm:text-5xl font-bold uppercase leading-[1.05]">
-                Don&apos;t see your <span className="italic font-light normal-case">occasion?</span>
+                Don&apos;t See Your Occasion?
               </h2>
               <p className="font-sans text-sm text-white/55 font-light leading-relaxed max-w-xl mx-auto">
                 Every brief is unique. Tell us what you&apos;re imagining and we&apos;ll design it
