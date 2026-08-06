@@ -12,12 +12,23 @@ const montserratMedium = localFont({
 });
 
 const bigCaslon = localFont({
-  src: "../../public/Fonts/BigCaslon.ttf",
+  src: [
+    {
+      path: "../../public/Fonts/BigCaslon.ttf",
+      weight: "500",
+      style: "normal",
+    },
+    // Same Medium file registered as italic so requests don't fall back to Georgia
+    {
+      path: "../../public/Fonts/BigCaslon.ttf",
+      weight: "500",
+      style: "italic",
+    },
+  ],
   variable: "--font-big-caslon",
   display: "swap",
-  weight: "500",
-  style: "normal",
   fallback: ["Georgia", "Times New Roman", "serif"],
+  adjustFontFallback: "Times New Roman",
 });
 
 const cormorant = Cormorant_Garamond({

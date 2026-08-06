@@ -76,7 +76,7 @@ export default function Contact({ events }: ContactProps) {
             <h1 className="font-serif text-5xl sm:text-7xl lg:text-[6.5rem] font-bold text-white uppercase leading-[0.95] max-w-5xl">
               Start The
               <br />
-              <span className="font-cormorant-italic">Conversation</span>
+              <span className="font-caslon-italic">Conversation</span>
             </h1>
             <p className="mt-8 max-w-md font-sans text-sm text-white/70 font-light leading-relaxed">
               Share your occasion with our planning directors. We&apos;ll shape the concept,

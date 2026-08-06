@@ -116,7 +116,7 @@ export default function AboutPage() {
             <h1 className="font-serif text-5xl sm:text-7xl lg:text-[6.5rem] font-bold text-white uppercase leading-[0.95] max-w-5xl">
               <span className="normal-case">SwK</span>
               <br />
-              <span className="font-cormorant-italic">Event Planner</span>
+              <span className="font-caslon-italic">Event Planner</span>
             </h1>
             <p className="mt-8 max-w-xl font-sans text-sm sm:text-base text-white/75 font-light leading-relaxed">
               Dubai-based architects of occasions. One team, end to end, from the first concept

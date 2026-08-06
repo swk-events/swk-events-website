@@ -72,7 +72,7 @@ export default function CtaBand() {
               </span>
               <h2 className="font-serif text-3xl sm:text-5xl font-bold uppercase leading-[1.12]">
                 Let&apos;s Craft Your Next
-                <span className="block italic normal-case font-serif">
+                <span className="block font-caslon-italic normal-case">
                   unforgettable
                 </span>
                 Experience

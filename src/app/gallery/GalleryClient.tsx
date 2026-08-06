@@ -119,7 +119,7 @@ export default function GalleryClient({ initialItems }: GalleryClientProps) {
               </span>
               <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-black uppercase leading-[1.05]">
                 Visual <br />
-                <span className="font-cormorant-italic">Narratives</span>
+                <span className="font-caslon-italic">Narratives</span>
               </h1>
             </div>
             <p className="font-sans text-sm text-black/70 font-light leading-relaxed max-w-md">
