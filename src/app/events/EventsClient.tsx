@@ -5,7 +5,7 @@ import Link from 'next/link';
 import InquiryModal from '@/components/InquiryModal';
 import Reveal from '@/components/Reveal';
 import { EventOffer } from '@/lib/db';
-import eventHeroImage from '@/assets/images/event.jpg';
+import eventHeroImage from '@/assets/images/pre-event-planning.jpg';
 
 interface EventsClientProps {
   initialEvents: EventOffer[];
