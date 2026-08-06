@@ -4,25 +4,11 @@ import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 
 const bigCaslon = localFont({
-  src: [
-    {
-      path: "../../public/Fonts/BigCaslon.ttf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../public/Fonts/BigCaslon.ttf",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../../public/Fonts/BigCaslon.ttf",
-      weight: "700",
-      style: "normal",
-    },
-  ],
+  src: "../../public/Fonts/BigCaslon.ttf",
   variable: "--font-big-caslon",
   display: "swap",
+  weight: "500", // only face in the file: Big Caslon Medium (OS/2 500)
+  style: "normal",
   fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
