@@ -80,8 +80,8 @@ h6 .italic,
     text-transform: none;
   }
 
-  /* Headings + display serif utility → Big Caslon (never Montserrat / Inter) */
-  .font-serif {
+  /* Display serif → Big Caslon (quotes/italics excluded — Cormorant below) */
+  .font-serif:not(.italic) {
     font-family: "Big Caslon Medium", var(--font-big-caslon), Georgia, "Times New Roman", serif !important;
     font-synthesis: none;
   }
@@ -141,25 +141,32 @@ h6 .italic,
   h4.font-black,
   h5.font-black,
   h6.font-black,
-  .font-serif.font-thin,
-  .font-serif.font-extralight,
-  .font-serif.font-light,
-  .font-serif.font-normal,
-  .font-serif.font-medium,
-  .font-serif.font-semibold,
-  .font-serif.font-bold,
-  .font-serif.font-extrabold,
-  .font-serif.font-black {
+  .font-serif:not(.italic).font-thin,
+  .font-serif:not(.italic).font-extralight,
+  .font-serif:not(.italic).font-light,
+  .font-serif:not(.italic).font-normal,
+  .font-serif:not(.italic).font-medium,
+  .font-serif:not(.italic).font-semibold,
+  .font-serif:not(.italic).font-bold,
+  .font-serif:not(.italic).font-extrabold,
+  .font-serif:not(.italic).font-black {
     font-weight: 500;
   }
 }
 
-/* Body/quote italics in paragraphs keep Cormorant Garamond */
+/* Quote / body italics — Cormorant Garamond (original accent face) */
 p.italic,
 p .italic,
 p.font-serif.italic,
-p.italic.font-serif {
-  font-family: var(--font-cormorant), ui-serif, Georgia, serif;
+p.italic.font-serif,
+blockquote.italic,
+blockquote .italic,
+blockquote p.italic {
+  font-family: var(--font-cormorant), ui-serif, Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 300;
+  font-synthesis: style weight;
+  text-transform: none;
 }
 
 /* Prevent horizontal scroll on mobile: overflow must be cut on <html>,
