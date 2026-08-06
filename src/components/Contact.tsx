@@ -73,7 +73,7 @@ export default function Contact({ events }: ContactProps) {
             <span className="block font-sans text-[10px] tracking-[0.4em] text-white/55 uppercase mb-6">
               Inquire
             </span>
-            <h1 className="font-serif text-5xl sm:text-7xl lg:text-[6.5rem] font-bold text-white uppercase leading-[0.95] max-w-5xl">
+            <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-white uppercase leading-[1.1] tracking-wide max-w-5xl">
               Start The Conversation
             </h1>
             <p className="mt-8 max-w-md font-sans text-sm text-white/70 font-light leading-relaxed">

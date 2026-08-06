@@ -117,7 +117,7 @@ export default function GalleryClient({ initialItems }: GalleryClientProps) {
               <span className="block font-sans text-xs tracking-[0.3em] text-black/50 uppercase mb-4">
                 THE ARCHIVE
               </span>
-              <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-black uppercase leading-[1.05]">
+              <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-black uppercase leading-[1.1] tracking-wide">
                 Visual Narratives
               </h1>
             </div>

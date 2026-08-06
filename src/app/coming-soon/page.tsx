@@ -23,7 +23,7 @@ export default function ComingSoonPage() {
           Under Construction
         </span>
 
-        <h1 className="font-serif text-5xl sm:text-7xl font-bold uppercase leading-[1.05]">
+        <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-bold uppercase leading-[1.1] tracking-wide">
           Coming Soon
         </h1>
 

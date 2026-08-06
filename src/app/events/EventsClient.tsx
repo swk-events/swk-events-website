@@ -89,7 +89,7 @@ export default function EventsClient({ initialEvents }: EventsClientProps) {
                 Dubai · Worldwide
               </span>
 
-              <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white uppercase leading-[0.95] tracking-wide">
+              <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-white uppercase leading-[1.1] tracking-wide">
                 Events We Specialize In
               </h1>
 
