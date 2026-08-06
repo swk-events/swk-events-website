@@ -5,11 +5,11 @@
   --foreground: #0A0A0A;
 }
 
-/* Big Caslon Medium — explicit faces so italic headings don't fall back to Georgia */
+/* Big Caslon Medium — map common weights to the single Medium file so font-bold/light never fall back */
 @font-face {
   font-family: "Big Caslon Medium";
   src: url("/Fonts/BigCaslon.ttf") format("truetype");
-  font-weight: 500;
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -17,7 +17,7 @@
 @font-face {
   font-family: "Big Caslon Medium";
   src: url("/Fonts/BigCaslon.ttf") format("truetype");
-  font-weight: 500;
+  font-weight: 100 900;
   font-style: italic;
   font-display: swap;
 }
@@ -26,53 +26,29 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
-  --font-serif: var(--font-montserrat-medium);
+  --font-serif: var(--font-big-caslon);
 }
 
-/* Headings: use Montserrat Medium (non-italic). Italic accents use Big Caslon below. */
+/* All headings: Big Caslon Medium only */
 h1,
 h2,
 h3,
 h4,
 h5,
-h6 {
-  font-family: var(--font-montserrat-medium), sans-serif;
-  font-weight: 500; /* Medium weight */
+h6,
+h1.font-serif,
+h2.font-serif,
+h3.font-serif,
+h4.font-serif,
+h5.font-serif,
+h6.font-serif {
+  font-family: "Big Caslon Medium", var(--font-big-caslon), Georgia, "Times New Roman", serif !important;
+  font-weight: 500;
   font-synthesis: none;
   text-transform: none;
 }
 
-h1.font-caslon-italic,
-h2.font-caslon-italic,
-h3.font-caslon-italic,
-h4.font-caslon-italic,
-h5.font-caslon-italic,
-h6.font-caslon-italic {
-  font-family: "Big Caslon Medium", var(--font-big-caslon), Georgia, "Times New Roman", serif;
-  font-weight: 500;
-  font-style: italic;
-  font-synthesis: style;
-}
-
-@layer utilities {
-  h1.uppercase,
-  h2.uppercase,
-  h3.uppercase,
-  h4.uppercase,
-  h5.uppercase,
-  h6.uppercase {
-    text-transform: none;
-  }
-
-  .font-serif {
-    font-family: var(--font-montserrat-medium), sans-serif;
-    font-synthesis: none;
-  }
-}
-
-/* Italic heading accents — Big Caslon Medium (not Cormorant) */
-.font-caslon-italic,
-.font-cormorant-italic,
+/* Italic heading accents stay Caslon (allow oblique from Medium upright) */
 h1.italic,
 h2.italic,
 h3.italic,
@@ -85,23 +61,97 @@ h3 .italic,
 h4 .italic,
 h5 .italic,
 h6 .italic,
-h1 span.italic,
-h2 span.italic,
-h3 span.italic,
-h4 span.italic,
-h5 span.italic,
-h6 span.italic,
-h1 .font-serif.italic,
-h2 .font-serif.italic,
-h3 .font-serif.italic,
-h4 .font-serif.italic,
-h5 .font-serif.italic,
-h6 .font-serif.italic {
+.font-caslon-italic,
+.font-cormorant-italic {
   font-family: "Big Caslon Medium", var(--font-big-caslon), Georgia, "Times New Roman", serif !important;
   font-style: italic;
-  font-weight: 500 !important; /* must match BigCaslon.ttf @font-face weight */
-  font-synthesis: style; /* override heading font-synthesis:none; allow oblique */
+  font-weight: 500;
+  font-synthesis: style;
   text-transform: none;
+}
+
+@layer utilities {
+  h1.uppercase,
+  h2.uppercase,
+  h3.uppercase,
+  h4.uppercase,
+  h5.uppercase,
+  h6.uppercase {
+    text-transform: none;
+  }
+
+  /* Headings + display serif utility → Big Caslon (never Montserrat / Inter) */
+  .font-serif {
+    font-family: "Big Caslon Medium", var(--font-big-caslon), Georgia, "Times New Roman", serif !important;
+    font-synthesis: none;
+  }
+
+  /* Keep Medium face: don't let Tailwind weight utilities swap to a missing bold/light file */
+  h1.font-thin,
+  h2.font-thin,
+  h3.font-thin,
+  h4.font-thin,
+  h5.font-thin,
+  h6.font-thin,
+  h1.font-extralight,
+  h2.font-extralight,
+  h3.font-extralight,
+  h4.font-extralight,
+  h5.font-extralight,
+  h6.font-extralight,
+  h1.font-light,
+  h2.font-light,
+  h3.font-light,
+  h4.font-light,
+  h5.font-light,
+  h6.font-light,
+  h1.font-normal,
+  h2.font-normal,
+  h3.font-normal,
+  h4.font-normal,
+  h5.font-normal,
+  h6.font-normal,
+  h1.font-medium,
+  h2.font-medium,
+  h3.font-medium,
+  h4.font-medium,
+  h5.font-medium,
+  h6.font-medium,
+  h1.font-semibold,
+  h2.font-semibold,
+  h3.font-semibold,
+  h4.font-semibold,
+  h5.font-semibold,
+  h6.font-semibold,
+  h1.font-bold,
+  h2.font-bold,
+  h3.font-bold,
+  h4.font-bold,
+  h5.font-bold,
+  h6.font-bold,
+  h1.font-extrabold,
+  h2.font-extrabold,
+  h3.font-extrabold,
+  h4.font-extrabold,
+  h5.font-extrabold,
+  h6.font-extrabold,
+  h1.font-black,
+  h2.font-black,
+  h3.font-black,
+  h4.font-black,
+  h5.font-black,
+  h6.font-black,
+  .font-serif.font-thin,
+  .font-serif.font-extralight,
+  .font-serif.font-light,
+  .font-serif.font-normal,
+  .font-serif.font-medium,
+  .font-serif.font-semibold,
+  .font-serif.font-bold,
+  .font-serif.font-extrabold,
+  .font-serif.font-black {
+    font-weight: 500;
+  }
 }
 
 /* Body/quote italics in paragraphs keep Cormorant Garamond */

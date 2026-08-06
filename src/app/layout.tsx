@@ -18,7 +18,6 @@ const bigCaslon = localFont({
       weight: "500",
       style: "normal",
     },
-    // Same Medium file registered as italic so requests don't fall back to Georgia
     {
       path: "../../public/Fonts/BigCaslon.ttf",
       weight: "500",
