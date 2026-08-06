@@ -63,46 +63,96 @@ export default function EventsClient({ initialEvents }: EventsClientProps) {
 
   return (
     <div className="bg-background">
-      {/* 1. Full-bleed hero — dedicated visual, not reused from event cards below */}
-      <section className="relative min-h-[70vh] sm:min-h-[85vh] flex items-end overflow-hidden">
+      {/* 1. Cinematic centered hero — distinct from About/Contact bottom-left layout */}
+      <section className="relative min-h-[78vh] sm:min-h-[92vh] flex flex-col overflow-hidden bg-black">
         <img
           src={eventHeroImage.src}
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/40 to-black/85" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(0,0,0,0.45)_100%)]" />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 pb-6 sm:pb-8 pt-32">
+        {/* Vertical edge label */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-4 top-1/2 z-10 hidden origin-center -translate-y-1/2 -rotate-90 font-sans text-[10px] tracking-[0.45em] text-white/35 uppercase sm:left-8 lg:block"
+        >
+          The Portfolio
+        </span>
+
+        <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pb-16 pt-32 text-center sm:px-12">
           <Reveal>
-            <span className="block font-sans text-[10px] tracking-[0.4em] text-white/55 uppercase mb-6">
-              The Portfolio
-            </span>
-            <h1 className="font-serif text-5xl sm:text-7xl lg:text-[6.5rem] font-bold text-white uppercase leading-[0.95] max-w-5xl">
-              Events We Specialize In
-            </h1>
-            <div className="mt-8 flex flex-col sm:flex-row sm:items-end gap-6 sm:gap-16">
-              <p className="max-w-md font-sans text-sm text-white/70 font-light leading-relaxed">
+            <div className="mx-auto max-w-4xl space-y-7">
+              <span className="block font-sans text-[10px] tracking-[0.4em] text-white/60 uppercase sm:text-xs">
+                Dubai · Worldwide
+              </span>
+
+              <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white uppercase leading-[0.95] tracking-wide">
+                Events We Specialize In
+              </h1>
+
+              <div className="mx-auto h-px w-16 bg-white/35" aria-hidden="true" />
+
+              <p className="mx-auto max-w-lg font-sans text-sm text-white/70 font-light leading-relaxed">
                 Tailored architecture, production, and direction for high-concept gatherings,
                 delivered end to end by one dedicated team.
               </p>
-              <span className="font-sans text-[10px] tracking-[0.3em] text-white/45 uppercase shrink-0">
-                {String(initialEvents.length).padStart(2, '0')} Disciplines · Dubai & Worldwide
-              </span>
+
+              <div className="flex flex-col items-center justify-center gap-4 pt-2 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const first = initialEvents[0]?.id;
+                    if (first) scrollToEvent(first);
+                    else document.getElementById('events-listing')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="w-full sm:w-auto bg-white text-black text-xs font-sans tracking-[0.25em] font-semibold py-4 px-10 border border-white hover:bg-transparent hover:text-white transition-all duration-300 uppercase"
+                >
+                  Browse Disciplines
+                </button>
+                <Link
+                  href="/contact"
+                  className="w-full sm:w-auto bg-transparent text-white text-xs font-sans tracking-[0.25em] font-semibold py-4 px-10 border border-white/30 hover:border-white hover:bg-white/10 transition-all duration-300 uppercase text-center"
+                >
+                  Start Planning
+                </Link>
+              </div>
             </div>
           </Reveal>
+        </div>
+
+        <div className="relative z-10 border-t border-white/15">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-4 sm:flex-row sm:px-12">
+            <span className="font-sans text-[10px] tracking-[0.3em] text-white/45 uppercase">
+              {String(initialEvents.length).padStart(2, '0')} Disciplines
+            </span>
+            <span className="hidden font-sans text-[10px] tracking-[0.3em] text-white/35 uppercase sm:block">
+              Architecture · Production · Direction
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                document.getElementById('events-listing')?.scrollIntoView({ behavior: 'smooth' })
+              }
+              className="font-sans text-[10px] tracking-[0.3em] text-white/55 uppercase hover:text-white transition-colors"
+            >
+              Scroll to explore
+            </button>
+          </div>
         </div>
       </section>
 
       {/* 2. Listing — sticky index + alternating cases */}
       {initialEvents.length === 0 ? (
-        <section className="max-w-7xl mx-auto px-6 sm:px-12 py-10 text-center">
+        <section id="events-listing" className="max-w-7xl mx-auto px-6 sm:px-12 py-10 text-center">
           <p className="font-sans text-xs uppercase tracking-widest text-black/40">
             Our event listings are being updated. Please check back shortly.
           </p>
         </section>
       ) : (
-        <section className="max-w-7xl mx-auto px-6 sm:px-12 py-6 sm:py-12">
+        <section id="events-listing" className="max-w-7xl mx-auto px-6 sm:px-12 py-6 sm:py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Sticky index */}
             <aside className="hidden lg:block lg:col-span-3 lg:sticky lg:top-28">
