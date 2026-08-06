@@ -12,15 +12,15 @@
   --font-serif: var(--font-big-caslon);
 }
 
-/* All heading tags use Big Caslon in normal/title case, lighter weight */
+/* All heading tags use Big Caslon — weight must match @font-face or browsers fall back */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-big-caslon), ui-serif, Georgia, serif;
-  font-weight: 400;
+  font-family: var(--font-big-caslon), Georgia, "Times New Roman", serif;
+  font-weight: 500;
   text-transform: none;
 }
 
@@ -34,6 +34,7 @@ h6 {
     text-transform: none;
   }
 
+  /* Keep heading weight on the Big Caslon Medium face (avoid 700 → Inter fallback) */
   h1.font-bold,
   h2.font-bold,
   h3.font-bold,
@@ -45,8 +46,14 @@ h6 {
   h3.font-semibold,
   h4.font-semibold,
   h5.font-semibold,
-  h6.font-semibold {
-    font-weight: 400;
+  h6.font-semibold,
+  .font-serif.font-bold,
+  .font-serif.font-semibold {
+    font-weight: 500;
+  }
+
+  .font-serif {
+    font-family: var(--font-big-caslon), Georgia, "Times New Roman", serif;
   }
 }
 
