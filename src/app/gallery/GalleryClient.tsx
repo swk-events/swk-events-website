@@ -23,12 +23,16 @@ export default function GalleryClient({ initialItems }: GalleryClientProps) {
     [initialItems]
   );
 
+  const resolvedCategory = useMemo(() => {
+    return activeCategory !== 'ALL' && !categories.includes(activeCategory) ? 'ALL' : activeCategory;
+  }, [activeCategory, categories]);
+
   const visibleItems = useMemo(
     () =>
-      activeCategory === 'ALL'
+      resolvedCategory === 'ALL'
         ? initialItems
-        : initialItems.filter((i) => i.category === activeCategory),
-    [activeCategory, initialItems]
+        : initialItems.filter((i) => i.category === resolvedCategory),
+    [resolvedCategory, initialItems]
   );
 
   // Initial page loader — only the first visit this session
@@ -38,8 +42,10 @@ export default function GalleryClient({ initialItems }: GalleryClientProps) {
     const alreadySeen = sessionStorage.getItem(LOADER_SESSION_KEY) === '1';
     if (alreadySeen) return;
 
-    setLoaderGone(false);
-    setShowLoader(true);
+    const t = setTimeout(() => {
+      setLoaderGone(false);
+      setShowLoader(true);
+    }, 0);
 
     const holdTimer = window.setTimeout(() => {
       sessionStorage.setItem(LOADER_SESSION_KEY, '1');
@@ -48,16 +54,11 @@ export default function GalleryClient({ initialItems }: GalleryClientProps) {
     }, 1200);
 
     return () => {
+      clearTimeout(t);
       window.clearTimeout(holdTimer);
       if (fadeTimer) window.clearTimeout(fadeTimer);
     };
   }, []);
-
-  useEffect(() => {
-    if (activeCategory !== 'ALL' && !categories.includes(activeCategory)) {
-      setActiveCategory('ALL');
-    }
-  }, [activeCategory, categories]);
 
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
 
@@ -137,7 +138,7 @@ export default function GalleryClient({ initialItems }: GalleryClientProps) {
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
                 className={`font-sans text-[10px] tracking-[0.25em] uppercase px-5 py-2.5 border transition-all duration-300 ${
-                  activeCategory === cat
+                  resolvedCategory === cat
                     ? 'bg-black text-white border-black'
                     : 'bg-transparent text-black/60 border-black/15 hover:border-black hover:text-black'
                 }`}
@@ -150,7 +151,7 @@ export default function GalleryClient({ initialItems }: GalleryClientProps) {
       </section>
 
       <section className="max-w-7xl mx-auto px-6 sm:px-12 py-6 sm:py-8">
-        <div key={activeCategory} className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+        <div key={resolvedCategory} className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
           {visibleItems.map((item, index) => (
             <Reveal key={item.id} delay={(index % 3) * 80} className="break-inside-avoid mb-6">
               <figure

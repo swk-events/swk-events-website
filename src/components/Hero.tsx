@@ -61,69 +61,75 @@ export default function Hero({ initialBanners }: HeroProps) {
     window.scrollTo(0, 0);
     clearTimers();
     introDoneRef.current = false;
-    setMaskGone(false);
-    setUiReady(false);
-
-    const first = banners[0];
-    if (!first) return;
-
-    if (first.type !== 'video') {
-      setMaskGone(true);
-      setUiReady(true);
-      introDoneRef.current = true;
-      return;
-    }
 
     let cancelled = false;
-    let attempts = 0;
 
-    const tryReveal = () => {
-      if (cancelled || introDoneRef.current) return;
-      const video = videoRefs.current[0];
+    // Defer state updates to prevent React 19 synchronous setState warnings
+    const t = setTimeout(() => {
+      setMaskGone(false);
+      setUiReady(false);
 
-      if (!video) {
-        if (attempts++ < 40) {
-          timersRef.current.push(window.setTimeout(tryReveal, 50));
-        } else {
-          // Give up on waiting for the element — don't leave a permanent black screen
-          finishIntroAndPlay(null);
+      const first = banners[0];
+      if (!first) return;
+
+      if (first.type !== 'video') {
+        setMaskGone(true);
+        setUiReady(true);
+        introDoneRef.current = true;
+        return;
+      }
+
+      let attempts = 0;
+
+      const tryReveal = () => {
+        if (cancelled || introDoneRef.current) return;
+        const video = videoRefs.current[0];
+
+        if (!video) {
+          if (attempts++ < 40) {
+            timersRef.current.push(window.setTimeout(tryReveal, 50));
+          } else {
+            // Give up on waiting for the element — don't leave a permanent black screen
+            finishIntroAndPlay(null);
+          }
+          return;
         }
-        return;
-      }
 
-      const reveal = () => {
-        if (cancelled) return;
-        finishIntroAndPlay(video);
-      };
+        const reveal = () => {
+          if (cancelled) return;
+          finishIntroAndPlay(video);
+        };
 
-      if (video.readyState >= 3) {
-        reveal();
-        return;
-      }
+        if (video.readyState >= 3) {
+          reveal();
+          return;
+        }
 
-      const onCanPlay = () => {
-        video.removeEventListener('canplay', onCanPlay);
-        video.removeEventListener('loadeddata', onCanPlay);
-        reveal();
-      };
-
-      video.addEventListener('canplay', onCanPlay);
-      video.addEventListener('loadeddata', onCanPlay);
-
-      // Safety: never stay masked longer than 2.5s
-      timersRef.current.push(
-        window.setTimeout(() => {
+        const onCanPlay = () => {
           video.removeEventListener('canplay', onCanPlay);
           video.removeEventListener('loadeddata', onCanPlay);
           reveal();
-        }, 2500)
-      );
-    };
+        };
 
-    tryReveal();
+        video.addEventListener('canplay', onCanPlay);
+        video.addEventListener('loadeddata', onCanPlay);
+
+        // Safety: never stay masked longer than 2.5s
+        timersRef.current.push(
+          window.setTimeout(() => {
+            video.removeEventListener('canplay', onCanPlay);
+            video.removeEventListener('loadeddata', onCanPlay);
+            reveal();
+          }, 2500)
+        );
+      };
+
+      tryReveal();
+    }, 0);
 
     return () => {
       cancelled = true;
+      clearTimeout(t);
       clearTimers();
     };
     // Only run the intro once when banners first load

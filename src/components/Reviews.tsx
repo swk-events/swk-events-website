@@ -1,17 +1,19 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Review } from '@/lib/db';
-import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
+import { Star, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface ReviewsProps {
   reviews: Review[];
 }
 
 export default function Reviews({ reviews }: ReviewsProps) {
+  // Only display approved reviews
   const approvedReviews = reviews.filter((r) => r.approved);
-  const [perPage, setPerPage] = useState(1);
+
   const [page, setPage] = useState(0);
+  const [perPage, setPerPage] = useState(3);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
@@ -26,24 +28,31 @@ export default function Reviews({ reviews }: ReviewsProps) {
   }, []);
 
   const totalPages = Math.max(1, Math.ceil(approvedReviews.length / perPage));
-
-  useEffect(() => {
-    setPage((prev) => Math.min(prev, totalPages - 1));
-  }, [totalPages]);
+  const currentPage = Math.max(0, Math.min(page, totalPages - 1));
 
   // Auto-advance every 5s; pause while hovering or when only one page
   useEffect(() => {
     if (paused || totalPages <= 1) return;
     const id = window.setInterval(() => {
-      setPage((prev) => (prev + 1) % totalPages);
+      setPage((prev) => {
+        const next = prev + 1;
+        return next >= totalPages ? 0 : next;
+      });
     }, 5000);
     return () => window.clearInterval(id);
   }, [paused, totalPages]);
 
-  const goPrev = () => setPage((prev) => (prev - 1 + totalPages) % totalPages);
-  const goNext = () => setPage((prev) => (prev + 1) % totalPages);
+  const goPrev = () => setPage((prev) => {
+    const prevPage = prev - 1;
+    return prevPage < 0 ? totalPages - 1 : prevPage;
+  });
 
-  const visibleReviews = approvedReviews.slice(page * perPage, page * perPage + perPage);
+  const goNext = () => setPage((prev) => {
+    const nextPage = prev + 1;
+    return nextPage >= totalPages ? 0 : nextPage;
+  });
+
+  const visibleReviews = approvedReviews.slice(currentPage * perPage, currentPage * perPage + perPage);
 
   return (
     <section
@@ -83,7 +92,7 @@ export default function Reviews({ reviews }: ReviewsProps) {
                 <ChevronLeft size={18} />
               </button>
               <span className="font-serif text-sm text-black/50 tabular-nums min-w-[3.5rem] text-center">
-                {String(page + 1).padStart(2, '0')} / {String(totalPages).padStart(2, '0')}
+                {String(currentPage + 1).padStart(2, '0')} / {String(totalPages).padStart(2, '0')}
               </span>
               <button
                 type="button"
@@ -104,7 +113,7 @@ export default function Reviews({ reviews }: ReviewsProps) {
         ) : (
           <div className="relative">
             <div
-              key={`${page}-${perPage}`}
+              key={`${currentPage}-${perPage}`}
               className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 animate-fade-in"
             >
               {visibleReviews.map((review) => (
@@ -132,7 +141,7 @@ export default function Reviews({ reviews }: ReviewsProps) {
 
                   <div className="pt-4 border-t border-black/5">
                     <span className="block font-sans text-[10px] tracking-[0.2em] text-black/60 uppercase">
-                      {review.company}
+                      — {review.company}
                     </span>
                   </div>
                 </article>
@@ -155,7 +164,7 @@ export default function Reviews({ reviews }: ReviewsProps) {
                     onClick={() => setPage(i)}
                     aria-label={`Go to review page ${i + 1}`}
                     className={`h-[3px] rounded-full transition-all duration-300 ${
-                      i === page ? 'w-8 bg-black' : 'w-2 bg-black/25 hover:bg-black/50'
+                      i === currentPage ? 'w-8 bg-black' : 'w-2 bg-black/25 hover:bg-black/50'
                     }`}
                   />
                 ))}
