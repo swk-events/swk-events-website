@@ -13,10 +13,19 @@ import {
   deleteDoc,
   doc,
   writeBatch,
+  deleteField,
 } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { getDb, getStorageClient } from './firebase';
-import { Banner, EventOffer, Review, MessageInquiry, GalleryItem, sortBanners } from './db';
+import {
+  Banner,
+  EventOffer,
+  Review,
+  MessageInquiry,
+  GalleryItem,
+  sortBanners,
+  sortFeaturedGalleryItems,
+} from './db';
 import { optimizeImageForUpload } from './optimizeImage';
 
 function requireDb() {
@@ -124,13 +133,44 @@ export async function addGalleryItem(
 
 export async function updateGalleryItem(
   id: string,
-  data: Omit<GalleryItem, 'id' | 'createdAt'>
+  data: Partial<Omit<GalleryItem, 'id' | 'createdAt'>>
 ): Promise<void> {
   await updateDoc(doc(requireDb(), 'gallery', id), { ...data });
 }
 
 export async function setGalleryFeatured(id: string, featured: boolean): Promise<void> {
-  await updateDoc(doc(requireDb(), 'gallery', id), { featured });
+  if (!featured) {
+    await updateDoc(doc(requireDb(), 'gallery', id), {
+      featured: false,
+      featuredOrder: deleteField(),
+    });
+    return;
+  }
+
+  const featuredItems = sortFeaturedGalleryItems(await listGallery());
+  const nextOrder =
+    featuredItems.length === 0
+      ? 0
+      : Math.max(
+          ...featuredItems.map((item) =>
+            typeof item.featuredOrder === 'number' ? item.featuredOrder : 0
+          )
+        ) + 1;
+
+  await updateDoc(doc(requireDb(), 'gallery', id), {
+    featured: true,
+    featuredOrder: nextOrder,
+  });
+}
+
+/** Persist homepage featured order from an ordered list of gallery ids. */
+export async function reorderFeaturedGallery(orderedIds: string[]): Promise<void> {
+  const db = requireDb();
+  await Promise.all(
+    orderedIds.map((id, index) =>
+      updateDoc(doc(db, 'gallery', id), { featured: true, featuredOrder: index })
+    )
+  );
 }
 
 export async function deleteGalleryItem(id: string): Promise<void> {

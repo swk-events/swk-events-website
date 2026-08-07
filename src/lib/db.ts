@@ -46,13 +46,26 @@ export interface GalleryItem {
   category: string;
   title: string;
   featured?: boolean;
+  /** Homepage featured order (lower = earlier). Only meaningful when featured. */
+  featuredOrder?: number;
   createdAt?: number;
 }
 
 export const MAX_FEATURED_GALLERY = 6;
 
+export function sortFeaturedGalleryItems(items: GalleryItem[]): GalleryItem[] {
+  return [...items]
+    .filter((item) => item.featured)
+    .sort((a, b) => {
+      const ao = typeof a.featuredOrder === 'number' ? a.featuredOrder : Number.MAX_SAFE_INTEGER;
+      const bo = typeof b.featuredOrder === 'number' ? b.featuredOrder : Number.MAX_SAFE_INTEGER;
+      if (ao !== bo) return ao - bo;
+      return (a.createdAt ?? 0) - (b.createdAt ?? 0);
+    });
+}
+
 export function getFeaturedGalleryItems(items: GalleryItem[]): GalleryItem[] {
-  return items.filter((item) => item.featured).slice(0, MAX_FEATURED_GALLERY);
+  return sortFeaturedGalleryItems(items).slice(0, MAX_FEATURED_GALLERY);
 }
 
 export interface Database {

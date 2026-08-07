@@ -4,12 +4,12 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
-import { Banner, EventOffer, Review, MessageInquiry, GalleryItem, MAX_FEATURED_GALLERY } from '@/lib/db';
+import { Banner, EventOffer, Review, MessageInquiry, GalleryItem, MAX_FEATURED_GALLERY, sortFeaturedGalleryItems } from '@/lib/db';
 import { getAuthClient, isFirebaseConfigured } from '@/lib/firebase';
 import {
   listBanners, addBanner, updateBanner, deleteBanner, reorderBanners,
   listEvents, addEvent, updateEvent, deleteEvent,
-  listGallery, addGalleryItem, updateGalleryItem, deleteGalleryItem, deleteGalleryItems, setGalleryFeatured,
+  listGallery, addGalleryItem, updateGalleryItem, deleteGalleryItem, deleteGalleryItems, setGalleryFeatured, reorderFeaturedGallery,
   listReviews, addReview, updateReview, setReviewApproval, deleteReview,
   listInquiries, deleteInquiry,
   uploadMedia,
@@ -62,6 +62,7 @@ export default function AdminDashboard() {
   const [galleryUploading, setGalleryUploading] = useState(false);
   const [selectedGalleryIds, setSelectedGalleryIds] = useState<string[]>([]);
   const [galleryBulkDeleting, setGalleryBulkDeleting] = useState(false);
+  const [galleryFilter, setGalleryFilter] = useState<'all' | 'featured' | string>('all');
 
   // Form States - Review
   const [editReviewId, setEditReviewId] = useState<string | null>(null);
@@ -339,6 +340,9 @@ export default function AdminDashboard() {
           category,
           title,
           featured: existing?.featured ?? false,
+          ...(typeof existing?.featuredOrder === 'number'
+            ? { featuredOrder: existing.featuredOrder }
+            : {}),
         });
         resetGalleryForm();
         await fetchData();
@@ -399,12 +403,33 @@ export default function AdminDashboard() {
     );
   };
 
+  const featuredGalleryItems = sortFeaturedGalleryItems(galleryItems);
+  const featuredCount = featuredGalleryItems.length;
+  const galleryCategories = Array.from(
+    new Set(galleryItems.map((item) => item.category).filter(Boolean))
+  ).sort((a, b) => a.localeCompare(b));
+
+  const filteredGalleryItems =
+    galleryFilter === 'all'
+      ? galleryItems
+      : galleryFilter === 'featured'
+        ? featuredGalleryItems
+        : galleryItems.filter((item) => item.category === galleryFilter);
+
+  const allFilteredSelected =
+    filteredGalleryItems.length > 0 &&
+    filteredGalleryItems.every((item) => selectedGalleryIds.includes(item.id));
+
   const toggleSelectAllGallery = () => {
-    if (selectedGalleryIds.length === galleryItems.length) {
-      setSelectedGalleryIds([]);
+    if (allFilteredSelected) {
+      setSelectedGalleryIds((prev) =>
+        prev.filter((id) => !filteredGalleryItems.some((item) => item.id === id))
+      );
       return;
     }
-    setSelectedGalleryIds(galleryItems.map((item) => item.id));
+    setSelectedGalleryIds((prev) => [
+      ...new Set([...prev, ...filteredGalleryItems.map((item) => item.id)]),
+    ]);
   };
 
   const handleBulkDeleteGallery = async () => {
@@ -433,8 +458,6 @@ export default function AdminDashboard() {
     }
   };
 
-  const featuredCount = galleryItems.filter((item) => item.featured).length;
-
   const handleToggleGalleryFeatured = async (item: GalleryItem) => {
     if (!item.featured && featuredCount >= MAX_FEATURED_GALLERY) {
       showStatus(`Maximum ${MAX_FEATURED_GALLERY} featured photos allowed on the homepage.`, true);
@@ -454,6 +477,35 @@ export default function AdminDashboard() {
     }
   };
 
+  const handleMoveFeaturedGallery = async (id: string, direction: -1 | 1) => {
+    const index = featuredGalleryItems.findIndex((item) => item.id === id);
+    const target = index + direction;
+    if (index < 0 || target < 0 || target >= featuredGalleryItems.length) return;
+
+    const next = [...featuredGalleryItems];
+    const [item] = next.splice(index, 1);
+    next.splice(target, 0, item);
+    const withOrder = next.map((entry, i) => ({ ...entry, featuredOrder: i }));
+
+    setGalleryItems((prev) =>
+      prev.map((entry) => {
+        const updated = withOrder.find((f) => f.id === entry.id);
+        return updated
+          ? { ...entry, featured: true, featuredOrder: updated.featuredOrder }
+          : entry;
+      })
+    );
+
+    try {
+      await reorderFeaturedGallery(withOrder.map((entry) => entry.id));
+      showStatus('Featured order updated.');
+    } catch {
+      fetchData();
+      showStatus('Error updating featured order.', true);
+    }
+  };
+
+  // CRUD Review
   // CRUD Review
   const resetReviewForm = () => {
     setEditReviewId(null);
@@ -1204,7 +1256,8 @@ export default function AdminDashboard() {
                   <div className="flex flex-col gap-4">
                     <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
                       <h3 className="font-serif text-xl font-bold uppercase tracking-wider">
-                        Gallery Photos ({galleryItems.length})
+                        Gallery Photos ({filteredGalleryItems.length}
+                        {galleryFilter !== 'all' ? ` / ${galleryItems.length}` : ''})
                       </h3>
                       <p className="font-sans text-[10px] tracking-widest text-black/50 uppercase">
                         Featured on homepage: {featuredCount}/{MAX_FEATURED_GALLERY}
@@ -1212,21 +1265,48 @@ export default function AdminDashboard() {
                     </div>
 
                     {galleryItems.length > 0 && (
+                      <div className="flex flex-wrap gap-2">
+                        {[
+                          { id: 'all', label: 'All' },
+                          { id: 'featured', label: `Featured (${featuredCount})` },
+                          ...galleryCategories.map((cat) => ({ id: cat, label: cat })),
+                        ].map((filter) => {
+                          const active = galleryFilter === filter.id;
+                          return (
+                            <button
+                              key={filter.id}
+                              type="button"
+                              onClick={() => setGalleryFilter(filter.id)}
+                              className={`text-[10px] tracking-widest uppercase py-2 px-3 border transition-colors ${
+                                active
+                                  ? 'bg-black text-white border-black'
+                                  : 'border-black/15 text-black/60 hover:border-black hover:text-black'
+                              }`}
+                            >
+                              {filter.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {galleryFilter === 'featured' && featuredCount > 1 && (
+                      <p className="font-sans text-[10px] tracking-widest text-black/45 uppercase">
+                        Use arrows on each card to set homepage display order
+                      </p>
+                    )}
+
+                    {galleryItems.length > 0 && (
                       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border border-black/10 bg-white/30 px-4 py-3">
                         <label className="inline-flex items-center gap-3 cursor-pointer select-none">
                           <input
                             type="checkbox"
-                            checked={
-                              galleryItems.length > 0 &&
-                              selectedGalleryIds.length === galleryItems.length
-                            }
+                            checked={allFilteredSelected}
                             onChange={toggleSelectAllGallery}
                             className="size-4 accent-black"
                           />
                           <span className="font-sans text-[10px] tracking-widest text-black/70 uppercase">
-                            {selectedGalleryIds.length === galleryItems.length
-                              ? 'Deselect all'
-                              : 'Select all'}
+                            {allFilteredSelected ? 'Deselect visible' : 'Select visible'}
                             {selectedGalleryIds.length > 0
                               ? ` · ${selectedGalleryIds.length} selected`
                               : ''}
@@ -1252,10 +1332,17 @@ export default function AdminDashboard() {
 
                   {galleryItems.length === 0 ? (
                     <p className="text-sm font-light text-black/40">No gallery photos uploaded yet.</p>
+                  ) : filteredGalleryItems.length === 0 ? (
+                    <p className="text-sm font-light text-black/40">
+                      No photos match this filter.
+                    </p>
                   ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      {galleryItems.map((item) => {
+                      {filteredGalleryItems.map((item) => {
                         const isSelected = selectedGalleryIds.includes(item.id);
+                        const featuredIndex = item.featured
+                          ? featuredGalleryItems.findIndex((f) => f.id === item.id)
+                          : -1;
                         return (
                         <div
                           key={item.id}
@@ -1268,14 +1355,18 @@ export default function AdminDashboard() {
                           }`}
                         >
                           <div className="relative aspect-video w-full overflow-hidden bg-black border border-black/10">
-                            <img src={item.url} alt={item.title} className="w-full h-full object-cover" />
+                            <img
+                              src={item.url}
+                              alt={item.title || item.category || 'Gallery photo'}
+                              className="w-full h-full object-cover"
+                            />
                             <label className="absolute top-2 left-2 z-10 flex items-center justify-center size-7 bg-white/95 border border-black/15 cursor-pointer">
                               <input
                                 type="checkbox"
                                 checked={isSelected}
                                 onChange={() => toggleGallerySelection(item.id)}
                                 className="size-3.5 accent-black"
-                                aria-label={`Select ${item.title}`}
+                                aria-label={`Select ${item.title || item.category}`}
                               />
                             </label>
                             <span className="absolute top-2 left-11 bg-black text-white text-[8px] tracking-widest py-1 px-2 uppercase">
@@ -1285,14 +1376,42 @@ export default function AdminDashboard() {
                               <span className="absolute top-2 right-2 flex items-center gap-1 bg-white text-black text-[8px] tracking-widest py-1 px-2 uppercase">
                                 <Star size={10} className="fill-black" />
                                 Featured
+                                {featuredIndex >= 0 ? ` · ${String(featuredIndex + 1).padStart(2, '0')}` : ''}
                               </span>
                             )}
                           </div>
 
                           <div className="space-y-1">
-                            <h4 className="font-serif text-sm font-semibold uppercase">{item.title}</h4>
+                            <h4 className="font-serif text-sm font-semibold uppercase">
+                              {item.title || 'Untitled'}
+                            </h4>
                             <p className="text-[10px] tracking-wide text-black/60 uppercase">{item.category}</p>
                           </div>
+
+                          {item.featured && featuredCount > 1 && (
+                            <div className="grid grid-cols-2 gap-2">
+                              <button
+                                type="button"
+                                onClick={() => handleMoveFeaturedGallery(item.id, -1)}
+                                disabled={featuredIndex <= 0}
+                                className="flex items-center justify-center gap-1 text-[10px] tracking-widest uppercase py-2 border border-black/20 hover:border-black disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                                aria-label="Move featured photo earlier"
+                              >
+                                <ChevronUp size={12} />
+                                Earlier
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleMoveFeaturedGallery(item.id, 1)}
+                                disabled={featuredIndex < 0 || featuredIndex >= featuredCount - 1}
+                                className="flex items-center justify-center gap-1 text-[10px] tracking-widest uppercase py-2 border border-black/20 hover:border-black disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                                aria-label="Move featured photo later"
+                              >
+                                Later
+                                <ChevronDown size={12} />
+                              </button>
+                            </div>
+                          )}
 
                           <button
                             onClick={() => handleToggleGalleryFeatured(item)}
@@ -1329,7 +1448,8 @@ export default function AdminDashboard() {
                       })}
                     </div>
                   )}
-                </div>              </div>
+                </div>
+              </div>
             )}
 
             {/* TAB: INQUIRIES LOG */}
