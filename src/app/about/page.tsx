@@ -214,9 +214,9 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2">
           <Reveal from="left" className="relative min-h-[420px] sm:min-h-[560px] lg:min-h-[640px]">
             <img
-              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=85"
-              alt="Suzan Kouli, Founder of SwK Event Planner"
-              className="absolute inset-0 h-full w-full object-cover"
+              src="/Suzan-Profile-Pic.jpg"
+              alt="Suzan Kouli, Managing Director of SwK Event Planner"
+              className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-black/10" />
             <div className="absolute bottom-0 left-0 p-8 sm:p-12">
@@ -224,7 +224,7 @@ export default function AboutPage() {
                 Suzan Kouli
               </span>
               <span className="block font-sans text-[10px] tracking-[0.3em] text-white/65 uppercase mt-2">
-                Founder & Creative Director
+                Managing Director
               </span>
             </div>
           </Reveal>
