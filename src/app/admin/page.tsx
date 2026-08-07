@@ -1072,8 +1072,8 @@ export default function AdminDashboard() {
 
             {/* TAB: GALLERY */}
             {activeTab === 'gallery' && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                <div id="gallery-form-top" className="lg:col-span-5 border border-black/10 p-8 bg-black/2.5">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div id="gallery-form-top" className="lg:col-span-5 self-start h-fit border border-black/10 p-8 bg-black/2.5">
                   <h3 className="font-serif text-xl font-bold uppercase tracking-wider mb-6">
                     {editGalleryId ? 'Edit Gallery Photo' : 'Add Gallery Photos'}
                   </h3>
