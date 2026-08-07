@@ -77,7 +77,7 @@ export default function Gallery({ items }: GalleryProps) {
               >
                 <img
                   src={item.url}
-                  alt={item.title}
+                  alt={item.title || item.category || 'Gallery photo'}
                   className="w-full object-cover group-hover:scale-[1.03] transition-all duration-[800ms] ease-out"
                   loading="lazy"
                 />
@@ -86,9 +86,11 @@ export default function Gallery({ items }: GalleryProps) {
                   <span className="font-sans text-[9px] tracking-[0.3em] text-white/70 uppercase mb-2">
                     {item.category}
                   </span>
-                  <h4 className="font-serif text-lg text-white font-bold uppercase tracking-wider">
-                    {item.title}
-                  </h4>
+                  {item.title ? (
+                    <h4 className="font-serif text-lg text-white font-bold uppercase tracking-wider">
+                      {item.title}
+                    </h4>
+                  ) : null}
                 </div>
               </div>
             ))}
@@ -138,7 +140,11 @@ export default function Gallery({ items }: GalleryProps) {
           <div className="max-w-5xl max-h-[80vh] flex flex-col items-center justify-center text-center space-y-4">
             <img
               src={previewItems[lightboxIndex].url}
-              alt={previewItems[lightboxIndex].title}
+              alt={
+                previewItems[lightboxIndex].title ||
+                previewItems[lightboxIndex].category ||
+                'Gallery photo'
+              }
               className="max-h-[70vh] max-w-full object-contain border border-white/10"
               onClick={(e) => e.stopPropagation()}
             />
@@ -147,9 +153,11 @@ export default function Gallery({ items }: GalleryProps) {
               <span className="font-sans text-[10px] tracking-[0.3em] text-white/60 uppercase">
                 {previewItems[lightboxIndex].category}
               </span>
-              <h3 className="font-serif text-lg text-white font-bold tracking-wide uppercase">
-                {previewItems[lightboxIndex].title}
-              </h3>
+              {previewItems[lightboxIndex].title ? (
+                <h3 className="font-serif text-lg text-white font-bold tracking-wide uppercase">
+                  {previewItems[lightboxIndex].title}
+                </h3>
+              ) : null}
             </div>
           </div>
         </div>

@@ -159,16 +159,18 @@ export default function GalleryClient({ initialItems }: GalleryClientProps) {
               >
                 <img
                   src={item.url}
-                  alt={item.title}
+                  alt={item.title || item.category || 'Gallery photo'}
                   className="w-full object-cover group-hover:scale-[1.04] transition-transform duration-[900ms] ease-out"
                 />
                 <figcaption className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
                   <span className="font-sans text-[9px] tracking-[0.3em] text-white/70 uppercase mb-2 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
                     {item.category}
                   </span>
-                  <h2 className="font-serif text-lg text-white font-bold uppercase tracking-wider translate-y-2 group-hover:translate-y-0 transition-transform duration-500 delay-75">
-                    {item.title}
-                  </h2>
+                  {item.title ? (
+                    <h2 className="font-serif text-lg text-white font-bold uppercase tracking-wider translate-y-2 group-hover:translate-y-0 transition-transform duration-500 delay-75">
+                      {item.title}
+                    </h2>
+                  ) : null}
                 </figcaption>
                 <span className="absolute top-4 right-4 font-serif text-sm text-white/0 group-hover:text-white/60 transition-colors duration-500 select-none">
                   {String(index + 1).padStart(2, '0')}
@@ -252,7 +254,11 @@ export default function GalleryClient({ initialItems }: GalleryClientProps) {
           <div className="max-w-5xl max-h-[85vh] flex flex-col items-center justify-center text-center space-y-5">
             <img
               src={visibleItems[lightboxIndex].url}
-              alt={visibleItems[lightboxIndex].title}
+              alt={
+                visibleItems[lightboxIndex].title ||
+                visibleItems[lightboxIndex].category ||
+                'Gallery photo'
+              }
               className="max-h-[70vh] max-w-full object-contain border border-white/10"
               onClick={(e) => e.stopPropagation()}
             />
@@ -260,9 +266,11 @@ export default function GalleryClient({ initialItems }: GalleryClientProps) {
               <span className="font-sans text-[10px] tracking-[0.3em] text-white/60 uppercase">
                 {visibleItems[lightboxIndex].category}
               </span>
-              <h3 className="font-serif text-lg text-white font-bold tracking-wide uppercase">
-                {visibleItems[lightboxIndex].title}
-              </h3>
+              {visibleItems[lightboxIndex].title ? (
+                <h3 className="font-serif text-lg text-white font-bold tracking-wide uppercase">
+                  {visibleItems[lightboxIndex].title}
+                </h3>
+              ) : null}
               <span className="block font-serif text-sm text-white/40 pt-1">
                 {String(lightboxIndex + 1).padStart(2, '0')} /{' '}
                 {String(visibleItems.length).padStart(2, '0')}

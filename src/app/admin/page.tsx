@@ -320,7 +320,7 @@ export default function AdminDashboard() {
 
   const handleSaveGallery = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!galleryCategory.trim() || !galleryTitle.trim()) return;
+    if (!galleryCategory.trim()) return;
     if (!galleryUrl && galleryFiles.length === 0) return;
 
     try {
@@ -1101,11 +1101,10 @@ export default function AdminDashboard() {
                     </div>
 
                     <div>
-                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Event Name *</label>
+                      <label className="block text-[10px] tracking-wider text-black/60 uppercase mb-2">Event Name</label>
                       <input
                         type="text"
-                        required
-                        placeholder="e.g. Grand Ballroom Entrance"
+                        placeholder="e.g. Grand Ballroom Entrance (optional)"
                         value={galleryTitle}
                         onChange={(e) => setGalleryTitle(e.target.value)}
                         className="w-full bg-transparent border-b border-black/20 focus:border-black py-2 text-sm focus:outline-none placeholder:text-black/30 transition-colors"
