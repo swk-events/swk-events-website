@@ -9,7 +9,7 @@ import { getAuthClient, isFirebaseConfigured } from '@/lib/firebase';
 import {
   listBanners, addBanner, updateBanner, deleteBanner, reorderBanners,
   listEvents, addEvent, updateEvent, deleteEvent,
-  listGallery, addGalleryItem, updateGalleryItem, deleteGalleryItem, setGalleryFeatured,
+  listGallery, addGalleryItem, updateGalleryItem, deleteGalleryItem, deleteGalleryItems, setGalleryFeatured,
   listReviews, addReview, updateReview, setReviewApproval, deleteReview,
   listInquiries, deleteInquiry,
   uploadMedia,
@@ -60,6 +60,8 @@ export default function AdminDashboard() {
   const [galleryUrl, setGalleryUrl] = useState('');
   const [galleryFiles, setGalleryFiles] = useState<File[]>([]);
   const [galleryUploading, setGalleryUploading] = useState(false);
+  const [selectedGalleryIds, setSelectedGalleryIds] = useState<string[]>([]);
+  const [galleryBulkDeleting, setGalleryBulkDeleting] = useState(false);
 
   // Form States - Review
   const [editReviewId, setEditReviewId] = useState<string | null>(null);
@@ -383,10 +385,51 @@ export default function AdminDashboard() {
     if (!confirm('Remove this photo from the public gallery?')) return;
     try {
       await deleteGalleryItem(id);
+      setSelectedGalleryIds((prev) => prev.filter((selectedId) => selectedId !== id));
       fetchData();
       showStatus('Gallery photo removed.');
     } catch {
       showStatus('Error removing gallery photo.', true);
+    }
+  };
+
+  const toggleGallerySelection = (id: string) => {
+    setSelectedGalleryIds((prev) =>
+      prev.includes(id) ? prev.filter((selectedId) => selectedId !== id) : [...prev, id]
+    );
+  };
+
+  const toggleSelectAllGallery = () => {
+    if (selectedGalleryIds.length === galleryItems.length) {
+      setSelectedGalleryIds([]);
+      return;
+    }
+    setSelectedGalleryIds(galleryItems.map((item) => item.id));
+  };
+
+  const handleBulkDeleteGallery = async () => {
+    if (selectedGalleryIds.length === 0) return;
+    const count = selectedGalleryIds.length;
+    if (
+      !confirm(
+        `Remove ${count} selected photo${count === 1 ? '' : 's'} from the public gallery? This cannot be undone.`
+      )
+    ) {
+      return;
+    }
+
+    try {
+      setGalleryBulkDeleting(true);
+      await deleteGalleryItems(selectedGalleryIds);
+      setSelectedGalleryIds([]);
+      fetchData();
+      showStatus(
+        count === 1 ? 'Gallery photo removed.' : `${count} gallery photos removed.`
+      );
+    } catch {
+      showStatus('Error removing selected gallery photos.', true);
+    } finally {
+      setGalleryBulkDeleting(false);
     }
   };
 
@@ -1159,28 +1202,84 @@ export default function AdminDashboard() {
                 </div>
 
                 <div className="lg:col-span-7 space-y-6">
-                  <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-                    <h3 className="font-serif text-xl font-bold uppercase tracking-wider">
-                      Gallery Photos ({galleryItems.length})
-                    </h3>
-                    <p className="font-sans text-[10px] tracking-widest text-black/50 uppercase">
-                      Featured on homepage: {featuredCount}/{MAX_FEATURED_GALLERY}
-                    </p>
+                  <div className="flex flex-col gap-4">
+                    <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+                      <h3 className="font-serif text-xl font-bold uppercase tracking-wider">
+                        Gallery Photos ({galleryItems.length})
+                      </h3>
+                      <p className="font-sans text-[10px] tracking-widest text-black/50 uppercase">
+                        Featured on homepage: {featuredCount}/{MAX_FEATURED_GALLERY}
+                      </p>
+                    </div>
+
+                    {galleryItems.length > 0 && (
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border border-black/10 bg-white/30 px-4 py-3">
+                        <label className="inline-flex items-center gap-3 cursor-pointer select-none">
+                          <input
+                            type="checkbox"
+                            checked={
+                              galleryItems.length > 0 &&
+                              selectedGalleryIds.length === galleryItems.length
+                            }
+                            onChange={toggleSelectAllGallery}
+                            className="size-4 accent-black"
+                          />
+                          <span className="font-sans text-[10px] tracking-widest text-black/70 uppercase">
+                            {selectedGalleryIds.length === galleryItems.length
+                              ? 'Deselect all'
+                              : 'Select all'}
+                            {selectedGalleryIds.length > 0
+                              ? ` · ${selectedGalleryIds.length} selected`
+                              : ''}
+                          </span>
+                        </label>
+
+                        <button
+                          type="button"
+                          onClick={handleBulkDeleteGallery}
+                          disabled={selectedGalleryIds.length === 0 || galleryBulkDeleting}
+                          className="inline-flex items-center justify-center gap-2 text-[10px] tracking-widest uppercase py-2 px-4 border border-red-900/40 text-red-950 hover:bg-red-900 hover:text-white transition-all disabled:opacity-40 disabled:pointer-events-none"
+                        >
+                          <Trash2 size={12} />
+                          {galleryBulkDeleting
+                            ? 'Removing...'
+                            : selectedGalleryIds.length > 0
+                              ? `Delete selected (${selectedGalleryIds.length})`
+                              : 'Delete selected'}
+                        </button>
+                      </div>
+                    )}
                   </div>
+
                   {galleryItems.length === 0 ? (
                     <p className="text-sm font-light text-black/40">No gallery photos uploaded yet.</p>
                   ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      {galleryItems.map((item) => (
+                      {galleryItems.map((item) => {
+                        const isSelected = selectedGalleryIds.includes(item.id);
+                        return (
                         <div
                           key={item.id}
                           className={`border p-4 bg-white/20 flex flex-col justify-between space-y-4 ${
-                            item.featured ? 'border-black' : 'border-black/10'
+                            isSelected
+                              ? 'border-black ring-1 ring-black/20'
+                              : item.featured
+                                ? 'border-black'
+                                : 'border-black/10'
                           }`}
                         >
                           <div className="relative aspect-video w-full overflow-hidden bg-black border border-black/10">
                             <img src={item.url} alt={item.title} className="w-full h-full object-cover" />
-                            <span className="absolute top-2 left-2 bg-black text-white text-[8px] tracking-widest py-1 px-2 uppercase">
+                            <label className="absolute top-2 left-2 z-10 flex items-center justify-center size-7 bg-white/95 border border-black/15 cursor-pointer">
+                              <input
+                                type="checkbox"
+                                checked={isSelected}
+                                onChange={() => toggleGallerySelection(item.id)}
+                                className="size-3.5 accent-black"
+                                aria-label={`Select ${item.title}`}
+                              />
+                            </label>
+                            <span className="absolute top-2 left-11 bg-black text-white text-[8px] tracking-widest py-1 px-2 uppercase">
                               {item.category}
                             </span>
                             {item.featured && (
@@ -1227,11 +1326,11 @@ export default function AdminDashboard() {
                             </button>
                           </div>
                         </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   )}
-                </div>
-              </div>
+                </div>              </div>
             )}
 
             {/* TAB: INQUIRIES LOG */}

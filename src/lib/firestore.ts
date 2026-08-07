@@ -12,6 +12,7 @@ import {
   updateDoc,
   deleteDoc,
   doc,
+  writeBatch,
 } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { getDb, getStorageClient } from './firebase';
@@ -134,6 +135,21 @@ export async function setGalleryFeatured(id: string, featured: boolean): Promise
 
 export async function deleteGalleryItem(id: string): Promise<void> {
   await deleteDoc(doc(requireDb(), 'gallery', id));
+}
+
+/** Delete many gallery docs. Chunks writeBatch (max 500 ops). */
+export async function deleteGalleryItems(ids: string[]): Promise<void> {
+  const uniqueIds = [...new Set(ids.filter(Boolean))];
+  if (uniqueIds.length === 0) return;
+
+  const db = requireDb();
+  const CHUNK = 450;
+  for (let i = 0; i < uniqueIds.length; i += CHUNK) {
+    const chunk = uniqueIds.slice(i, i + CHUNK);
+    const batch = writeBatch(db);
+    chunk.forEach((id) => batch.delete(doc(db, 'gallery', id)));
+    await batch.commit();
+  }
 }
 
 /* ---------- Reviews ---------- */
