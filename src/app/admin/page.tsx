@@ -3,17 +3,17 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { Banner, EventOffer, Review, MessageInquiry, GalleryItem, MAX_FEATURED_GALLERY, sortFeaturedGalleryItems } from '@/lib/db';
-import { getAuthClient, isFirebaseConfigured } from '@/lib/firebase';
 import {
+  apiMe,
+  apiLogout,
   listBanners, addBanner, updateBanner, deleteBanner, reorderBanners,
   listEvents, addEvent, updateEvent, deleteEvent,
   listGallery, addGalleryItem, updateGalleryItem, deleteGalleryItem, deleteGalleryItems, setGalleryFeatured, reorderFeaturedGallery,
   listReviews, addReview, updateReview, setReviewApproval, deleteReview,
   listInquiries, deleteInquiry,
   uploadMedia,
-} from '@/lib/firestore';
+} from '@/lib/adminApi';
 import { 
   Trash2, Plus, LogOut, CheckCircle, XCircle, Eye, 
   Settings, Image as ImageIcon, Briefcase, Star, MessageSquare, Images,
@@ -105,7 +105,7 @@ export default function AdminDashboard() {
       setReviews(reviewsData);
       setMessages(inquiriesData);
     } catch {
-      showStatus('Error pulling fresh state from Firestore.', true);
+      showStatus('Error loading admin data.', true);
     } finally {
       setLoading(false);
     }
@@ -113,38 +113,24 @@ export default function AdminDashboard() {
 
   // Auth checking
   useEffect(() => {
-    if (isFirebaseConfigured) {
-      const authClient = getAuthClient();
-      if (!authClient) return;
-      const unsubscribe = onAuthStateChanged(authClient, (user) => {
-        if (!user) {
-          router.push('/admin/login');
-        } else {
-          setAuth(true);
-          fetchData();
-        }
-      });
-      return () => unsubscribe();
-    }
-
-    // Legacy mock session (only while Firebase is not configured)
-    const token = localStorage.getItem('swk_admin_token');
-    if (token !== 'authenticated') {
-      router.push('/admin/login');
-    } else {
-      setTimeout(() => {
-        setAuth(true);
-        fetchData();
-      }, 0);
-    }
+    let cancelled = false;
+    (async () => {
+      const ok = await apiMe();
+      if (cancelled) return;
+      if (!ok) {
+        router.push('/admin/login');
+        return;
+      }
+      setAuth(true);
+      fetchData();
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [router]);
 
   const handleLogout = async () => {
-    if (isFirebaseConfigured) {
-      const authClient = getAuthClient();
-      if (authClient) await signOut(authClient);
-    }
-    localStorage.removeItem('swk_admin_token');
+    await apiLogout();
     router.push('/admin/login');
   };
 
@@ -715,7 +701,7 @@ export default function AdminDashboard() {
                         onChange={(e) => setBannerFile(e.target.files?.[0] || null)}
                         className="w-full text-xs text-black/70 file:mr-4 file:py-2 file:px-4 file:border file:border-black/20 file:bg-transparent file:text-[10px] file:tracking-widest file:uppercase file:cursor-pointer hover:file:border-black transition-colors"
                       />
-                      <p className="mt-1 text-[9px] text-black/40 tracking-wide uppercase">Images compressed to WebP · Stored in Firebase Storage</p>
+                      <p className="mt-1 text-[9px] text-black/40 tracking-wide uppercase">Images compressed to WebP · Stored on server</p>
                     </div>
 
                     <div>
@@ -884,7 +870,7 @@ export default function AdminDashboard() {
                         onChange={(e) => setEventFile(e.target.files?.[0] || null)}
                         className="w-full text-xs text-black/70 file:mr-4 file:py-2 file:px-4 file:border file:border-black/20 file:bg-transparent file:text-[10px] file:tracking-widest file:uppercase file:cursor-pointer hover:file:border-black transition-colors"
                       />
-                      <p className="mt-1 text-[9px] text-black/40 tracking-wide uppercase">Images compressed to WebP · Stored in Firebase Storage</p>
+                      <p className="mt-1 text-[9px] text-black/40 tracking-wide uppercase">Images compressed to WebP · Stored on server</p>
                     </div>
 
                     <div>
@@ -1206,8 +1192,8 @@ export default function AdminDashboard() {
                       )}
                       <p className="mt-1 text-[9px] text-black/40 tracking-wide uppercase">
                         {editGalleryId
-                          ? 'Images compressed to WebP · Stored in Firebase Storage'
-                          : 'Select multiple images · Compressed to WebP · Stored in Firebase Storage'}
+                          ? 'Images compressed to WebP · Stored on server'
+                          : 'Select multiple images · Compressed to WebP · Stored on server'}
                       </p>
                     </div>
 

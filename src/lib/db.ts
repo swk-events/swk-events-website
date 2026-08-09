@@ -1,5 +1,4 @@
-import { collection, getDocs } from 'firebase/firestore';
-import { getDb, isFirebaseConfigured } from './firebase';
+import { prisma } from './prisma';
 
 export interface Banner {
   id: string;
@@ -101,58 +100,145 @@ export function sortBanners(banners: Banner[]): Banner[] {
   });
 }
 
-/** Convert Firestore Timestamps to millis so data can cross the server/client boundary. */
-function toPlain(value: unknown): unknown {
-  if (value && typeof value === 'object') {
-    if (typeof (value as { toMillis?: unknown }).toMillis === 'function') {
-      return (value as { toMillis: () => number }).toMillis();
-    }
-    if (Array.isArray(value)) return value.map(toPlain);
-    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, toPlain(v)]));
-  }
-  return value;
+function mapBanner(row: {
+  id: string;
+  url: string;
+  title: string;
+  subtitle: string;
+  type: string;
+  sortOrder: number | null;
+  createdAt: Date;
+}): Banner {
+  return {
+    id: row.id,
+    url: row.url,
+    title: row.title,
+    subtitle: row.subtitle,
+    type: row.type === 'video' ? 'video' : 'image',
+    order: row.sortOrder ?? undefined,
+    createdAt: row.createdAt.getTime(),
+  };
 }
 
-async function fetchCollection<T>(name: string, requiredField: string): Promise<T[]> {
-  const db = getDb();
-  if (!db) return [];
-  const snapshot = await getDocs(collection(db, name));
-  return snapshot.docs
-    // The Firebase project is shared with another app; skip documents that
-    // don't have this site's shape.
-    .filter((d) => d.data()[requiredField] !== undefined)
-    .map((d) => ({ id: d.id, ...(toPlain(d.data()) as object) })) as T[];
+function mapEvent(row: {
+  id: string;
+  title: string;
+  image: string;
+  description: string;
+  scope: string;
+  createdAt: Date;
+}): EventOffer {
+  return {
+    id: row.id,
+    title: row.title,
+    image: row.image,
+    description: row.description,
+    scope: row.scope,
+    createdAt: row.createdAt.getTime(),
+  };
 }
+
+function mapGallery(row: {
+  id: string;
+  url: string;
+  category: string;
+  title: string;
+  featured: boolean;
+  featuredOrder: number | null;
+  createdAt: Date;
+}): GalleryItem {
+  return {
+    id: row.id,
+    url: row.url,
+    category: row.category,
+    title: row.title,
+    featured: row.featured,
+    featuredOrder: row.featuredOrder ?? undefined,
+    createdAt: row.createdAt.getTime(),
+  };
+}
+
+function mapReview(row: {
+  id: string;
+  company: string;
+  rating: number;
+  text: string;
+  approved: boolean;
+  createdAt: Date;
+}): Review {
+  return {
+    id: row.id,
+    company: row.company,
+    rating: row.rating,
+    text: row.text,
+    approved: row.approved,
+    createdAt: row.createdAt.getTime(),
+  };
+}
+
+function mapInquiry(row: {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  event: string;
+  message: string;
+  createdAt: Date;
+}): MessageInquiry {
+  return {
+    id: row.id,
+    name: row.name,
+    email: row.email,
+    phone: row.phone,
+    event: row.event,
+    message: row.message,
+    date: row.createdAt.toISOString(),
+  };
+}
+
+export {
+  mapBanner,
+  mapEvent,
+  mapGallery,
+  mapReview,
+  mapInquiry,
+};
 
 /**
- * Reads all public site content from Firestore.
- * Only the publicly readable collections are fetched here; inquiries are
- * admin-only (protected by security rules) and are loaded client-side in the
- * admin console via listInquiries().
+ * Reads all public site content from MySQL.
+ * Inquiries are admin-only and loaded via the admin API.
  */
 export async function readDb(): Promise<Database> {
-  if (!isFirebaseConfigured) {
-    console.error('[db] Firebase is not configured — set NEXT_PUBLIC_FIREBASE_* in .env.local');
+  const databaseUrl = process.env.DATABASE_URL?.trim();
+  if (!databaseUrl || databaseUrl.includes('@HOST:') || databaseUrl.includes('@HOST/')) {
+    console.error(
+      '[db] DATABASE_URL is missing or still uses placeholder HOST — set srv1666.hstgr.io in .env.local'
+    );
     return EMPTY_DB;
   }
 
   try {
     const [banners, events, reviews, gallery] = await Promise.all([
-      fetchCollection<Banner>('banners', 'url'),
-      fetchCollection<EventOffer>('events', 'title'),
-      fetchCollection<Review>('reviews', 'company'),
-      fetchCollection<GalleryItem>('gallery', 'url'),
+      prisma.banner.findMany(),
+      prisma.event.findMany(),
+      prisma.review.findMany(),
+      prisma.galleryItem.findMany(),
     ]);
 
-    banners.sort(byCreatedAtAsc);
-    const sortedBanners = sortBanners(banners);
-    events.sort(byCreatedAtAsc);
-    reviews.sort(byCreatedAtAsc);
-    gallery.sort(byCreatedAtAsc);
+    const mappedBanners = sortBanners(banners.map(mapBanner));
+    const mappedEvents = events.map(mapEvent).sort(byCreatedAtAsc);
+    const mappedReviews = reviews.map(mapReview).sort(byCreatedAtAsc);
+    const mappedGallery = gallery.map(mapGallery).sort(byCreatedAtAsc);
 
-    return { banners: sortedBanners, events, reviews, messages: [], gallery };
+    return {
+      banners: mappedBanners,
+      events: mappedEvents,
+      reviews: mappedReviews,
+      messages: [],
+      gallery: mappedGallery,
+    };
   } catch (error) {
-    console.error('[db] Error reading from Firestore:', error);
+    console.error('[db] Error reading from MySQL:', error);
     return EMPTY_DB;
   }
 }

@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Banner {
+  id        String   @id @default(cuid())
+  url       String   @db.Text
+  title     String
+  subtitle  String   @default("") @db.Text
+  type      String
+  sortOrder Int?     @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("banners")
+}
+
+model Event {
+  id          String   @id @default(cuid())
+  title       String
+  image       String   @db.Text
+  description String   @db.Text
+  scope       String   @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("events")
+}
+
+model GalleryItem {
+  id            String   @id @default(cuid())
+  url           String   @db.Text
+  category      String
+  title         String   @default("")
+  featured      Boolean  @default(false)
+  featuredOrder Int?     @map("featured_order")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@map("gallery_items")
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  company   String
+  rating    Int      @default(5)
+  text      String   @db.Text
+  approved  Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("reviews")
+}
+
+model Inquiry {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String   @default("")
+  event     String   @default("General Inquiry")
+  message   String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("inquiries")
+}

@@ -1,29 +1,35 @@
 'use client';
 
-import { addInquiry } from '@/lib/firestore';
-import { sendInquiryEmail, type InquiryEmailPayload } from '@/lib/emailjs';
+export type InquiryEmailPayload = {
+  name: string;
+  email: string;
+  phone?: string;
+  event: string;
+  message: string;
+  source?: string;
+};
 
 /**
- * Saves the inquiry to Firestore, then notifies via EmailJS.
- * DB save is required; email is best-effort if EmailJS env is configured.
+ * Saves the inquiry via API (MySQL + EmailJS on the server).
  */
-export async function submitInquiry(
-  data: InquiryEmailPayload
-): Promise<void> {
+export async function submitInquiry(data: InquiryEmailPayload): Promise<void> {
   const payload = {
     name: data.name.trim(),
     email: data.email.trim(),
     phone: data.phone?.trim() || '',
     event: data.event.trim() || 'General Inquiry',
     message: data.message.trim(),
+    source: data.source,
   };
 
-  await addInquiry(payload);
+  const response = await fetch('/api/inquiries', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
 
-  try {
-    await sendInquiryEmail({ ...payload, source: data.source });
-  } catch (error) {
-    console.error('[EmailJS] Failed to send inquiry email:', error);
-    // Inquiry is already saved — do not fail the form for notification issues.
+  if (!response.ok) {
+    const body = (await response.json().catch(() => null)) as { error?: string } | null;
+    throw new Error(body?.error || 'Unable to send inquiry');
   }
 }

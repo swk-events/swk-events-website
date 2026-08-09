@@ -1,7 +1,3 @@
-'use client';
-
-import emailjs from '@emailjs/browser';
-
 export type InquiryEmailPayload = {
   name: string;
   email: string;
@@ -24,10 +20,17 @@ function getEmailJsConfig() {
   return { serviceId, templateId, publicKey };
 }
 
+function formatInquiryTime(): string {
+  return new Intl.DateTimeFormat('en-GB', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: 'Asia/Dubai',
+  }).format(new Date());
+}
+
 /**
- * Sends an inquiry notification via EmailJS.
- * Template variables expected in your EmailJS template:
- *   {{name}}, {{email}}, {{phone}}, {{event}}, {{message}}, {{source}}, {{reply_to}}
+ * Sends an inquiry notification via EmailJS REST API (works on server and client).
+ * Template variables: {{name}} {{email}} {{reply_to}} {{phone}} {{event}} {{message}} {{source}} {{time}}
  */
 export async function sendInquiryEmail(data: InquiryEmailPayload): Promise<void> {
   const config = getEmailJsConfig();
@@ -38,18 +41,28 @@ export async function sendInquiryEmail(data: InquiryEmailPayload): Promise<void>
     return;
   }
 
-  await emailjs.send(
-    config.serviceId,
-    config.templateId,
-    {
-      name: data.name,
-      email: data.email,
-      reply_to: data.email,
-      phone: data.phone?.trim() || 'Not provided',
-      event: data.event,
-      message: data.message,
-      source: data.source || 'Website inquiry',
-    },
-    { publicKey: config.publicKey }
-  );
+  const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      service_id: config.serviceId,
+      template_id: config.templateId,
+      user_id: config.publicKey,
+      template_params: {
+        name: data.name,
+        email: data.email,
+        reply_to: data.email,
+        phone: data.phone?.trim() || 'Not provided',
+        event: data.event,
+        message: data.message,
+        source: data.source || 'Website inquiry',
+        time: formatInquiryTime(),
+      },
+    }),
+  });
+
+  if (!response.ok) {
+    const text = await response.text().catch(() => '');
+    throw new Error(`EmailJS failed (${response.status}): ${text}`);
+  }
 }
