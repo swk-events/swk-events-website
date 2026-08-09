@@ -3,7 +3,43 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, MessageCircle } from 'lucide-react';
+
+function InstagramIcon({ size = 15 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+function FacebookIcon({ size = 15 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  );
+}
+
+const SOCIAL_LINKS = [
+  {
+    name: 'Instagram',
+    href: 'https://instagram.com/swkeventplanner',
+    icon: InstagramIcon,
+  },
+  {
+    name: 'Facebook',
+    href: 'https://facebook.com/swkeventplanner',
+    icon: FacebookIcon,
+  },
+  {
+    name: 'WhatsApp',
+    href: 'https://wa.me/971506746177',
+    icon: MessageCircle,
+  },
+] as const;
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -33,8 +69,6 @@ export default function Navbar() {
     };
   }, [isOpen]);
 
-
-
   if (isAdmin) return null;
 
   const navItems = [
@@ -56,6 +90,10 @@ export default function Navbar() {
   // or while the mobile drawer is open (white background needs dark header content)
   const solid = scrolled || pathname !== '/' || isOpen;
 
+  const socialLinkClass = solid
+    ? 'border-black/15 text-black/55 hover:bg-black hover:text-white hover:border-black'
+    : 'border-white/25 text-white/70 hover:bg-white hover:text-black hover:border-white';
+
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
@@ -68,9 +106,9 @@ export default function Navbar() {
           : 'bg-transparent py-6'
       }`}
     >
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 flex justify-between items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 flex justify-between items-center gap-6">
         {/* Brand Logo */}
-        <Link href="/" className="group flex items-center select-none">
+        <Link href="/" className="group flex items-center select-none shrink-0">
           <span className="relative block h-9 sm:h-11 w-[140px] sm:w-[180px]">
             {/* Black wordmark for solid/light header */}
             <img
@@ -92,35 +130,68 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* Desktop Navigation Links */}
-        <div className="hidden md:flex items-center space-x-10">
-          {navItems.map((item) => {
-            const active = isActive(item.href);
-            return (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={`font-sans text-xs tracking-[0.2em] relative py-1 transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:transition-transform after:duration-300 ${
-                  solid ? 'after:bg-black' : 'after:bg-white'
-                } ${
-                  active
-                    ? `font-semibold after:scale-x-100 ${solid ? 'text-black' : 'text-white'}`
-                    : `after:scale-x-0 hover:after:scale-x-100 after:origin-right hover:after:origin-left ${
-                        solid ? 'text-black/60 hover:text-black' : 'text-white/75 hover:text-white'
-                      }`
-                }`}
+        {/* Desktop Navigation + Socials */}
+        <div className="hidden md:flex items-center gap-8 lg:gap-10">
+          <div className="flex items-center space-x-8 lg:space-x-10">
+            {navItems.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className={`font-sans text-xs tracking-[0.2em] relative py-1 transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:transition-transform after:duration-300 ${
+                    solid ? 'after:bg-black' : 'after:bg-white'
+                  } ${
+                    active
+                      ? `font-semibold after:scale-x-100 ${solid ? 'text-black' : 'text-white'}`
+                      : `after:scale-x-0 hover:after:scale-x-100 after:origin-right hover:after:origin-left ${
+                          solid ? 'text-black/60 hover:text-black' : 'text-white/75 hover:text-white'
+                        }`
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
+          </div>
+
+          <div
+            className={`flex items-center gap-2 pl-6 border-l ${
+              solid ? 'border-black/10' : 'border-white/20'
+            }`}
+          >
+            {SOCIAL_LINKS.map(({ name, href, icon: Icon }) => (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={name}
+                className={`w-9 h-9 border flex items-center justify-center transition-all duration-300 ${socialLinkClass}`}
               >
-                {item.name}
-              </Link>
-            );
-          })}
+                <Icon size={15} />
+              </a>
+            ))}
+          </div>
         </div>
 
-        {/* Mobile Menu Button */}
-        <div className="md:hidden flex items-center">
+        {/* Mobile: socials + menu */}
+        <div className="md:hidden flex items-center gap-2">
+          {SOCIAL_LINKS.map(({ name, href, icon: Icon }) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={name}
+              className={`w-8 h-8 border flex items-center justify-center transition-all duration-300 ${socialLinkClass}`}
+            >
+              <Icon size={14} />
+            </a>
+          ))}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className={`focus:outline-none transition-colors duration-300 ${
+            className={`ml-1 focus:outline-none transition-colors duration-300 ${
               isOpen || solid ? 'text-black hover:text-neutral-700' : 'text-white hover:text-white/80'
             }`}
             aria-label="Toggle menu"
