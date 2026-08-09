@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Check, MessageCircle, Send } from 'lucide-react';
-import { addInquiry } from '@/lib/firestore';
+import { submitInquiry } from '@/lib/submitInquiry';
 import Reveal from './Reveal';
 
 export default function CtaBand() {
@@ -33,9 +33,10 @@ export default function CtaBand() {
     setError('');
 
     try {
-      await addInquiry({
+      await submitInquiry({
         ...form,
         event: form.event.trim() || 'General Inquiry',
+        source: 'Homepage CTA',
       });
       setForm({ name: '', email: '', phone: '', event: '', message: '' });
       setSuccess(true);

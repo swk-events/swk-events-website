@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, Check } from 'lucide-react';
 import { EventOffer } from '@/lib/db';
-import { addInquiry } from '@/lib/firestore';
+import { submitInquiry } from '@/lib/submitInquiry';
 
 interface InquiryModalProps {
   event: EventOffer;
@@ -51,12 +51,13 @@ export default function InquiryModal({ event, onClose, eventOptions }: InquiryMo
     const eventName = selectedEvent ? selectedEvent.title : 'General Inquiry';
 
     try {
-      await addInquiry({
+      await submitInquiry({
         name,
         email,
         phone,
         event: eventName,
         message,
+        source: 'Event inquiry modal',
       });
       setSuccess(true);
       setName('');

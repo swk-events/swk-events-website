@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Check, MessageCircle } from 'lucide-react';
 import Reveal from '@/components/Reveal';
 import { EventOffer } from '@/lib/db';
-import { addInquiry } from '@/lib/firestore';
+import { submitInquiry } from '@/lib/submitInquiry';
 import celebrate from '@/assets/images/celebrate.jpg';
 
 interface ContactProps {
@@ -33,12 +33,13 @@ export default function Contact({ events }: ContactProps) {
     setError('');
 
     try {
-      await addInquiry({
+      await submitInquiry({
         name,
         email,
         phone,
         event: selectedEventName || 'General Inquiry',
         message,
+        source: 'Contact page',
       });
       setSuccess(true);
       setName('');
