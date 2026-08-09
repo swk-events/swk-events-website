@@ -205,7 +205,7 @@ export default function EventsClient({ initialEvents }: EventsClientProps) {
             </aside>
 
             {/* Cases */}
-            <div className="lg:col-span-9 space-y-20 sm:space-y-28">
+            <div className="lg:col-span-9 space-y-10 sm:space-y-14">
               {initialEvents.map((event, index) => {
                 const scopeItems = (event.scope || '')
                   .split('•')
