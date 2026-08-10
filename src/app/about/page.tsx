@@ -10,11 +10,14 @@ import execute from '@/assets/images/execute.jpg';
 import celebrate from '@/assets/images/celebrate.jpg';
 import endToEnd from '@/assets/images/end-to-end.jpg';
 
-export const metadata = {
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
   title: 'About Us | SwK Event Planner Dubai',
   description:
     "Learn about SwK Event Planner's philosophy of execution excellence, led by founder Suzan Kouli. Discover our mission, values, Last Minute Promise, and 5-step event planning process.",
-};
+  path: '/about',
+});
 
 const VALUES = [
   {

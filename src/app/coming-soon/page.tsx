@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { ArrowLeft, MessageCircle } from 'lucide-react';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Coming Soon | SwK Event Planner Dubai',
   description: 'This page is under construction. Check back soon.',
-  robots: { index: false, follow: false },
-};
+  path: '/coming-soon',
+  noIndex: true,
+});
 
 export default function ComingSoonPage() {
   return (
