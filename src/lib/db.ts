@@ -1,4 +1,4 @@
-import { prisma } from './prisma';
+import { prisma, resolveDatabaseUrl } from './prisma';
 
 export interface Banner {
   id: string;
@@ -209,16 +209,10 @@ export {
  * Inquiries are admin-only and loaded via the admin API.
  */
 export async function readDb(): Promise<Database> {
-  const databaseUrl =
-    process.env.POSTGRES_PRISMA_URL?.trim() || process.env.DATABASE_URL?.trim();
-  if (
-    !databaseUrl ||
-    databaseUrl.includes('USER:PASSWORD') ||
-    databaseUrl.includes('@HOST:') ||
-    databaseUrl.includes('@HOST/')
-  ) {
+  const databaseUrl = resolveDatabaseUrl();
+  if (!databaseUrl) {
     console.error(
-      '[db] POSTGRES_PRISMA_URL is missing — pull env from Vercel (Storage → swk-db) or run vercel env pull'
+      '[db] No Neon URL found. On Vercel, set POSTGRES_PRISMA_URL (or remove custom prefix so it is not swk_events_POSTGRES_PRISMA_URL only).'
     );
     return EMPTY_DB;
   }
@@ -244,7 +238,7 @@ export async function readDb(): Promise<Database> {
       gallery: mappedGallery,
     };
   } catch (error) {
-    console.error('[db] Error reading from MySQL:', error);
+    console.error('[db] Error reading from Neon:', error);
     return EMPTY_DB;
   }
 }
