@@ -24,7 +24,7 @@
 .DS_Store
 *.pem
 
-# local media uploads (Hostinger / server disk)
+# local media uploads (legacy; production uses Vercel Blob)
 /public/uploads/**
 !/public/uploads/**/.gitkeep
 

@@ -1,11 +1,17 @@
-import { mkdir, writeFile } from 'fs/promises';
-import path from 'path';
+import { put } from '@vercel/blob';
 import { NextResponse } from 'next/server';
 
 const FOLDERS = new Set(['banners', 'events', 'gallery']);
 
 export async function POST(request: Request) {
   try {
+    if (!process.env.BLOB_READ_WRITE_TOKEN?.trim()) {
+      return NextResponse.json(
+        { error: 'BLOB_READ_WRITE_TOKEN is not configured' },
+        { status: 500 }
+      );
+    }
+
     const form = await request.formData();
     const file = form.get('file');
     const folderRaw = String(form.get('folder') || 'gallery');
@@ -20,15 +26,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'File too large (max 50MB)' }, { status: 400 });
     }
 
-    const bytes = Buffer.from(await file.arrayBuffer());
     const original = file.name.replace(/[^a-zA-Z0-9._-]/g, '_') || 'upload';
-    const filename = `${Date.now()}-${original}`;
-    const dir = path.join(process.cwd(), 'public', 'uploads', folderRaw);
-    await mkdir(dir, { recursive: true });
-    await writeFile(path.join(dir, filename), bytes);
+    const pathname = `${folderRaw}/${Date.now()}-${original}`;
 
-    const url = `/uploads/${folderRaw}/${filename}`;
-    return NextResponse.json({ url });
+    const blob = await put(pathname, file, {
+      access: 'public',
+      addRandomSuffix: true,
+      contentType: file.type || undefined,
+    });
+
+    return NextResponse.json({ url: blob.url });
   } catch (error) {
     console.error('[upload]', error);
     return NextResponse.json({ error: 'Upload failed' }, { status: 500 });

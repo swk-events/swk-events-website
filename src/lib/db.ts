@@ -205,14 +205,20 @@ export {
 };
 
 /**
- * Reads all public site content from MySQL.
+ * Reads all public site content from Neon Postgres.
  * Inquiries are admin-only and loaded via the admin API.
  */
 export async function readDb(): Promise<Database> {
-  const databaseUrl = process.env.DATABASE_URL?.trim();
-  if (!databaseUrl || databaseUrl.includes('@HOST:') || databaseUrl.includes('@HOST/')) {
+  const databaseUrl =
+    process.env.POSTGRES_PRISMA_URL?.trim() || process.env.DATABASE_URL?.trim();
+  if (
+    !databaseUrl ||
+    databaseUrl.includes('USER:PASSWORD') ||
+    databaseUrl.includes('@HOST:') ||
+    databaseUrl.includes('@HOST/')
+  ) {
     console.error(
-      '[db] DATABASE_URL is missing or still uses placeholder HOST — set srv1666.hstgr.io in .env.local'
+      '[db] POSTGRES_PRISMA_URL is missing — pull env from Vercel (Storage → swk-db) or run vercel env pull'
     );
     return EMPTY_DB;
   }

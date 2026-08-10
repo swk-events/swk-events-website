@@ -1,6 +1,6 @@
 /**
- * Seed MySQL from src/data/db.json
- * Usage: DATABASE_URL=... node scripts/seed-mysql.mjs
+ * Seed Neon Postgres from src/data/db.json
+ * Usage: npm run seed
  */
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
@@ -13,7 +13,7 @@ const prisma = new PrismaClient();
 const raw = JSON.parse(readFileSync(join(__dirname, '../src/data/db.json'), 'utf8'));
 
 async function main() {
-  console.log('Seeding MySQL...');
+  console.log('Seeding Neon Postgres...');
 
   for (const [index, banner] of (raw.banners || []).entries()) {
     await prisma.banner.upsert({

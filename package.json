@@ -4,15 +4,17 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
-    "seed": "node scripts/seed-mysql.mjs",
+    "postinstall": "prisma generate",
+    "seed": "node scripts/seed.mjs",
     "db:push": "prisma db push",
     "db:studio": "prisma studio"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
+    "@vercel/blob": "^2.7.0",
     "jose": "^6.2.8",
     "lucide-react": "^1.24.0",
     "next": "16.2.10",

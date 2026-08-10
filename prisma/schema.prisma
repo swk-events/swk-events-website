@@ -3,15 +3,17 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  // Vercel Neon integration names (Storage → swk-db)
+  url       = env("POSTGRES_PRISMA_URL")
+  directUrl = env("POSTGRES_URL_NON_POOLING")
 }
 
 model Banner {
   id        String   @id @default(cuid())
-  url       String   @db.Text
+  url       String
   title     String
-  subtitle  String   @default("") @db.Text
+  subtitle  String   @default("")
   type      String
   sortOrder Int?     @map("sort_order")
   createdAt DateTime @default(now()) @map("created_at")
@@ -22,9 +24,9 @@ model Banner {
 model Event {
   id          String   @id @default(cuid())
   title       String
-  image       String   @db.Text
-  description String   @db.Text
-  scope       String   @db.Text
+  image       String
+  description String
+  scope       String
   createdAt   DateTime @default(now()) @map("created_at")
 
   @@map("events")
@@ -32,7 +34,7 @@ model Event {
 
 model GalleryItem {
   id            String   @id @default(cuid())
-  url           String   @db.Text
+  url           String
   category      String
   title         String   @default("")
   featured      Boolean  @default(false)
@@ -46,7 +48,7 @@ model Review {
   id        String   @id @default(cuid())
   company   String
   rating    Int      @default(5)
-  text      String   @db.Text
+  text      String
   approved  Boolean  @default(true)
   createdAt DateTime @default(now()) @map("created_at")
 
@@ -59,7 +61,7 @@ model Inquiry {
   email     String
   phone     String   @default("")
   event     String   @default("General Inquiry")
-  message   String   @db.Text
+  message   String
   createdAt DateTime @default(now()) @map("created_at")
 
   @@map("inquiries")
